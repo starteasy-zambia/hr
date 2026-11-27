@@ -7,9 +7,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-<!-- html2pdf Library for direct download -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<!-- Firebase SDKs -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
@@ -102,7 +100,13 @@ const db = firebase.firestore();
 
 const fmt = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-// ─── ROLES ──────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════════════════════
+   ── ROLES OBJECT ──
+   The `growth_outreach` and `growth_client_success` roles have been
+   fully re-aligned to match the signed "Growth Associate Contributor
+   Agreement" while preserving all "separate agreement" references
+   (Payment, Commission, Bonus, Equity, Shareholder).
+   ═══════════════════════════════════════════════════════════════════════ */
 const ROLES = {
   admin_advisor: {
     id: 'admin_advisor',
@@ -324,7 +328,7 @@ const ROLES = {
     month3: 'You will have a fully functioning, independent Growth team hitting their targets. You will present a comprehensive 6-month revenue forecast to the Founder.',
     compensation: [
       "**Equity Stake:** You will be granted a significant ownership stake in StartEasy Zambia. The exact percentage, valuation, and vesting schedule will be strictly defined in a separate, legally binding Equity Agreement.",
-      "**Performance Bonus (Team):** You will earn a commission override on all sales closed by your team, incentivizing you to train and support them effectively.",
+      "**Performance Bonus (Team):** You will earn a commission override on all sales closed by your team, incentivizing you to train and support them effectively. The exact override percentage will be defined in a separate Commission Agreement.",
       "**No Base Pay:** There is no fixed salary, hourly wage, or guaranteed monthly retainer. Your financial success is directly tied to the company's growth and your equity valuation."
     ],
     resources: 'You will have full access to our CRM, marketing budget, and sales tools. You will have direct access to the Founder for strategy alignment.',
@@ -335,68 +339,116 @@ const ROLES = {
       "**Termination:** This agreement requires 45 days written notice for termination from either party."
     ]
   },
+  /* ═══════════════════════════════════════════════════════════════════
+     REVISED: GROWTH & OUTREACH ASSOCIATE
+     Fully aligned to the signed Contributor Agreement (Gemma Lwizi)
+     All "separate agreement" references preserved:
+     Payment Agreement, Commission Agreement, Bonus Agreement
+     ═══════════════════════════════════════════════════════════════════ */
   growth_outreach: {
     id: 'growth_outreach',
-    title: 'Growth & Outreach Associate',
-    summary: 'You are the engine of our new revenue. Your job is to speak to as many business owners as possible, explain how StartEasy Zambia can save them time and money, and convince them to pay for our services. You are not just answering emails; you are actively hunting for new clients every single day.',
-    reporting: 'You will report directly to the Growth, Sales & Partnerships Lead.',
-    responsibilities: [
-      "**Outbound Prospecting:** You will use LinkedIn, Facebook Groups, and local business directories to find the contact details of at least 50 new businesses every single day.",
-      "**Cold Calling & Emailing:** You will call or email these businesses using the scripts provided to you. You must make at least 40 dials or send 50 personalized emails per day.",
-      "**CRM Management:** You will use our CRM software (e.g., HubSpot) to track every single conversation. You must log the outcome of every call.",
-      "**Booking Meetings:** Your primary goal is to generate qualified leads and book discovery meetings for the Growth Lead and the Founder.",
-      "**Handover:** Once a deal is closed, you will hand the client over to the Client Success Associate for onboarding."
+    legalTitle: 'Team Member',
+    title: 'Growth & Outreach Associate – Execution Role',
+    summary: 'You are engaged as a Team Member (not an employee) contributing time, commitment, capability and expertise to support the build, validation, and early scaling of the StartEasy Zambia platform. Your focus is marketing, sales, customer acquisition, and revenue generation — acting as the engine of new revenue by speaking to as many business owners as possible, explaining how StartEasy Zambia saves them time and money, and converting them into paying clients. You are a full-time equivalent contributor making a collaborative time contribution of approximately 15–25 hours per week (a guideline, not a guaranteed schedule).',
+    reporting: 'You will report to the Growth, Sales & Partnerships Lead. You will work closely with Business Operations & Service Delivery Leads and Legal / Compliance advisors.',
+    authorityScope: [
+      "Execution of marketing, sales, and outreach activities.",
+      "Partner selection (banks, entrepreneurs and SMEs, government offices).",
+      "Early compliance pathway design, build & execution."
     ],
-    month1: 'You will memorize our pricing and service offerings perfectly. You will build a database of 1,000 potential business leads in Zambia. You will practice your phone scripts with the Founder until you are confident.',
+    exclusions: [
+      "You shall not have authority to bind the Company legally or financially.",
+      "You shall not make final decisions regarding fundraising, licensing, or capital allocation.",
+      "You shall not assume responsibility for vision design and strategic direction of the platform."
+    ],
+    responsibilities: [
+      "**Outbound Prospecting:** Use LinkedIn, Facebook Groups, and local business directories to identify the contact details of at least 50 new businesses every single day.",
+      "**Cold Calling & Emailing:** Call or email these businesses using the scripts provided. Make at least 40 dials or send 50 personalized emails per day.",
+      "**CRM Management:** Use our CRM software (e.g., HubSpot) to track every conversation. Log the outcome of every call.",
+      "**Booking Meetings:** Generate qualified leads and book discovery meetings for the Growth Lead and the Founder.",
+      "**Handover:** Once a deal is closed, hand the client over to the Client Success Associate for onboarding.",
+      "**Revenue Generation Program:** Participate in the revenue generation program through referral commissions (percentage to be agreed in a separate Commission Agreement)."
+    ],
+    month1: 'You will memorize our pricing and service offerings perfectly. You will build a database of 1,000 potential business leads in Zambia. You will practice your phone scripts with the Growth Lead until you are confident.',
     month2: 'You will hit your daily outreach targets. You will book at least 20 discovery meetings for the Founder and Growth Lead. You will begin closing your first small deals.',
     month3: 'You will be fully responsible for your own top-of-funnel pipeline. You will close a steady stream of deals per week. You will implement a system to follow up with cold leads every two weeks.',
     compensation: [
-      "**Acquisition Commission:** You earn a percentage of StartEasy's service fee (excluding government fees) on every new sale you close. The exact tiers are: Micro / Wizard services (K25 fee) at 40% — you earn K10; Basic services (K250 fee) at 30% — you earn K75; Standard services (K400 fee) at 25% — you earn K100; Complex services (K750 fee) at 22% — you earn K165; Check-Up services (K750 fee) at 22% — you earn K165; Regularisation services (from K1,500) at 18% — you earn from K270; Venture Services (K600–K1,200) at 20% — you earn K120–K240; Ongoing Services (K250–K1,200) at 15%–20% — you earn K50–K180.",
-      "**Directory Services Commission:** You also earn 20% on any Businesses & Suppliers Directory sale you close — listings (K100–K1,400), verification (K75–K600), sponsored campaign placement (K455), qualified leads access (K400), and sourcing support (K600).",
-      "**7-Day Clearing:** Commissions become 'Earned' 7 days after the client's payment is approved by StartEasy.",
-      "**K200 Minimum Payout:** You can request a withdrawal once your available balance reaches K200. Payouts are sent to your Airtel Money, MTN MoMo, or bank account within 5 working days.",
-      "**No Base Pay:** There is no fixed salary, hourly wage, stipend, or guaranteed monthly retainer. Your income is 100% based on the sales you close."
+      "**Future Fixed Monthly Retainer (Clause 2.1):** Upon the successful pre-seed round funding and/or a recurring revenue base targeting K251,750 monthly (approximately USD 12,463 at K20.20/USD), or producing stable cash flow of a StartEasy Company, you will be eligible for a fixed monthly retainer of **$300 USD**, subject to a **separate Payment Agreement**.",
+      "**Commission (Clause 2.2):** Commission on sales directly made by participating in the revenue generation program through referral commissions. The percentage shall be agreed in a **separate Commission Agreement**. (Illustrative tiers — to be finalized in that separate agreement: Micro/Wizard services K25 fee at 40%; Basic K250 at 30%; Standard K400 at 25%; Complex K750 at 22%; Check-Up K750 at 22%; Regularisation from K1,500 at 18%; Venture Services K600–K1,200 at 20%; Ongoing Services K250–K1,200 at 15%–20%. Directory Services: 20% on listings K100–K1,400, verification K75–K600, sponsored campaign placement K455, qualified leads access K400, and sourcing support K600.)",
+      "**Performance Bonus — Optional (Clause 2.4):** The Company may, at its sole discretion and subject to available cash flow from future funding rounds, grant a one-time performance bonus. This is not a guaranteed payment and does not create an entitlement.",
+      "**Discretionary Success Recognition (Clause 2.5):** Following a Significant Funding Event, the Company may, in its sole and absolute discretion, allocate a portion of proceeds as a discretionary fixed monthly retainer and performance bonuses. A **Significant Funding Event** means the closing of an equity or pre-seed financing round for the Company of ≥ USD $25,000, or a seed/growth capital round of ≥ USD $150,000. This section does not create any entitlement, expectation, or contractual right to a cash payment of any kind.",
+      "**No Guaranteed Salary, Wage, or Stipend:** There is no guaranteed salary, wage, or stipend. All compensation is as set out above and in the applicable separate agreements."
     ],
-    resources: 'You will be provided with a company laptop, a dedicated phone line, and access to our CRM. You will receive weekly training from the Founder on sales tactics.',
-    environment: 'You can work remotely, but you must be based in Zambia so you can make calls during standard business hours (08:00 to 17:00 CAT). You may be required to attend occasional in-person networking events in Lusaka.',
+    resources: 'You will be provided with a company laptop, a dedicated phone line, and access to our CRM. You will receive weekly training from the Growth Lead on sales tactics.',
+    environment: 'You can work remotely, but you must be based in Zambia so you can make calls during standard business hours (08:00 to 17:00 CAT). You may be required to attend occasional in-person networking events in Lusaka. The anticipated time contribution is approximately 15–25 hours per week, but this is a collaborative guideline, not a guaranteed schedule.',
     terms: [
-      "**No Employment Relationship:** This Agreement does not create an employer-employee relationship. You are an independent contractor.",
-      "**Clawback Policy:** Commission is only paid out after the client has paid us and the 7-day clearing window has passed. If the client is refunded within that window, the commission is cancelled.",
-      "**Non-Solicitation:** You cannot attempt to steal StartEasy clients for another competing business while working here or for 1 year after you leave.",
-      "**Termination:** This is a performance-based role. If you fail to meet your outreach targets for 3 consecutive weeks, the company reserves the right to terminate this agreement immediately."
+      "**Nature of Engagement:** You are engaged as a team member, **not an employee**. This Agreement does not create an employer-employee relationship.",
+      "**Intellectual Property:** All intellectual property — including StartEasy Zambia's brand, models, programs, and materials — is owned exclusively by the Platform. Any work performed in the scope of duties is assigned to the Platform.",
+      "**Confidentiality:** You shall maintain confidentiality regarding StartEasy Zambia's proprietary information, investor or client data, and strategic plans.",
+      "**Non-Compete:** You shall not compete with StartEasy Zambia within **Sub-Saharan Africa** without written consent for **24 months post-exit**.",
+      "**Term & Termination:** This agreement begins on the Effective Date and continues until terminated by either party with **30 days written notice**. Upon termination, you shall cease to perform services (subject to any applicable notice period and outstanding contractual obligations). Any remuneration due under the applicable Payment Agreement shall be settled in accordance with its terms. **Termination shall not create any entitlement to equity or ownership participation in the Company.**",
+      "**Governing Law & Dispute Resolution:** This agreement shall be governed by the laws of Zambia. Any disputes shall be resolved through confidential mediation, and if unresolved, through the Zambian courts.",
+      "**Separate Agreements:** This engagement is subject to separate agreements which will be executed independently, including but not limited to: a **Payment Agreement** (Clause 2.1 retainer), a **Commission Agreement** (Clause 2.2 referral commissions), and any Bonus Agreement relating to Clauses 2.4 and 2.5."
     ]
   },
+  /* ═══════════════════════════════════════════════════════════════════
+     REVISED: GROWTH & CLIENT SUCCESS ASSOCIATE
+     Aligned to the same legal framework as the Contributor Agreement.
+     All "separate agreement" references preserved.
+     ═══════════════════════════════════════════════════════════════════ */
   growth_client_success: {
     id: 'growth_client_success',
+    legalTitle: 'Team Member',
     title: 'Growth & Client Success Associate',
-    summary: 'You are the guardian of our client relationships. Your job is to ensure that once a client pays, they receive an exceptional experience from start to finish. You will onboard them, check in on their progress, and identify opportunities to upsell them into larger packages.',
-    reporting: 'You will report directly to the Growth, Sales & Partnerships Lead.',
+    summary: 'You are engaged as a Team Member (not an employee) contributing time, commitment, capability and expertise to support the build, validation, and early scaling of the StartEasy Zambia platform. You are the guardian of our client relationships — ensuring that once a client pays, they receive an exceptional experience from start to finish. You will onboard them, check in on their progress, and identify opportunities to upsell them into larger packages. You are a full-time equivalent contributor making a collaborative time contribution of approximately 15–25 hours per week (a guideline, not a guaranteed schedule).',
+    reporting: 'You will report to the Growth, Sales & Partnerships Lead. You will work closely with Business Operations & Service Delivery Leads and Legal / Compliance advisors.',
+    authorityScope: [
+      "Execution of client onboarding, relationship management, retention, and upselling activities.",
+      "Partner selection (banks, entrepreneurs and SMEs, government offices) as it relates to client success pathways.",
+      "Early compliance pathway design, build & execution as it relates to client onboarding."
+    ],
+    exclusions: [
+      "You shall not have authority to bind the Company legally or financially.",
+      "You shall not make final decisions regarding fundraising, licensing, or capital allocation.",
+      "You shall not assume responsibility for vision design and strategic direction of the platform."
+    ],
     responsibilities: [
-      "**Client Onboarding:** When a client pays, you will be their first point of contact. You will send the welcome email, collect their required documents, and hand them over to the operations team.",
-      "**Relationship Management:** You will check in with clients after service delivery to ensure they are 100% satisfied and to address any concerns.",
-      "**Upselling & Cross-selling:** You will call existing clients every 30 days to ensure they are happy and to sell them additional services (e.g., upgrading to a retainer or adding compliance services).",
-      "**Retention:** Your goal is to minimize churn. You must ensure clients stay with StartEasy and continue to pay for ongoing services.",
-      "**CRM Management:** You will track all client interactions, renewals, and upsell opportunities in our CRM."
+      "**Client Onboarding:** When a client pays, you are their first point of contact. Send the welcome email, collect required documents, and hand them over to the operations team.",
+      "**Relationship Management:** Check in with clients after service delivery to ensure they are 100% satisfied and to address any concerns.",
+      "**Upselling & Cross-selling:** Call existing clients every 30 days to ensure they are happy and to sell them additional services (e.g., upgrading to a retainer or adding compliance services).",
+      "**Retention:** Minimize churn. Ensure clients stay with StartEasy and continue to pay for ongoing services.",
+      "**CRM Management:** Track all client interactions, renewals, and upsell opportunities in our CRM.",
+      "**Revenue Generation Program:** Participate in the revenue generation program through referral commissions (percentage to be agreed in a separate Commission Agreement)."
     ],
     month1: 'You will map out the entire client journey from payment to delivery. You will create the standard welcome email templates and onboarding questionnaires. You will personally call our first 10 clients to get feedback.',
     month2: 'You will implement a system to check in with every single client 7 days after service delivery. You will identify your first 5 upsell opportunities and successfully close them.',
     month3: 'You will be fully responsible for retaining all existing clients. You will implement an automated monthly newsletter for clients. You will build a "VIP" list of top clients who need extra attention.',
     compensation: [
-      "**Upsell & Renewal Commission:** You earn a high percentage of the revenue generated from your existing client base. This includes: Upgrading clients to Standard (K400 fee) — you earn K100; Upgrading clients to Complex (K750 fee) — you earn K165; Upgrading clients to Retainers (from K1,500) — you earn from K270; Selling Ongoing Services (K250–K1,200) — you earn K50–K180.",
-      "**Retention Bonus:** You will receive a monthly bonus based on the overall retention rate of your assigned client portfolio.",
-      "**7-Day Clearing:** Commissions become 'Earned' 7 days after the client's payment is approved by StartEasy.",
-      "**K200 Minimum Payout:** You can request a withdrawal once your available balance reaches K200. Payouts are sent to your Airtel Money, MTN MoMo, or bank account within 5 working days.",
-      "**No Base Pay:** There is no fixed salary, hourly wage, stipend, or guaranteed monthly retainer. Your income is 100% based on the upsells and renewals you close."
+      "**Future Fixed Monthly Retainer (Clause 2.1):** Upon the successful pre-seed round funding and/or a recurring revenue base targeting K251,750 monthly (approximately USD 12,463 at K20.20/USD), or producing stable cash flow of a StartEasy Company, you will be eligible for a fixed monthly retainer of **$300 USD**, subject to a **separate Payment Agreement**.",
+      "**Commission (Clause 2.2):** Commission on sales directly made by participating in the revenue generation program through referral commissions (upsells, renewals, cross-sells). The percentage shall be agreed in a **separate Commission Agreement**. (Illustrative tiers — to be finalized in that separate agreement: Upgrading clients to Standard K400 fee at 25%; Complex K750 at 22%; Retainers from K1,500 at 18%; Ongoing Services K250–K1,200 at 15%–20%. Retention Bonus: monthly bonus based on overall retention rate of your assigned portfolio, structure to be defined in a separate Bonus Agreement.)",
+      "**Performance Bonus — Optional (Clause 2.4):** The Company may, at its sole discretion and subject to available cash flow from future funding rounds, grant a one-time performance bonus. This is not a guaranteed payment and does not create an entitlement.",
+      "**Discretionary Success Recognition (Clause 2.5):** Following a Significant Funding Event, the Company may, in its sole and absolute discretion, allocate a portion of proceeds as a discretionary fixed monthly retainer and performance bonuses. A **Significant Funding Event** means the closing of an equity or pre-seed financing round for the Company of ≥ USD $25,000, or a seed/growth capital round of ≥ USD $150,000. This section does not create any entitlement, expectation, or contractual right to a cash payment of any kind.",
+      "**No Guaranteed Salary, Wage, or Stipend:** There is no guaranteed salary, wage, or stipend. All compensation is as set out above and in the applicable separate agreements."
     ],
-    resources: 'You will be provided with a company laptop and access to our CRM. You will receive weekly training from the Founder on objection handling and relationship management.',
-    environment: 'You can work remotely, but you must be based in Zambia. You must be available to answer client queries during standard business hours (08:00 to 17:00 CAT).',
+    resources: 'You will be provided with a company laptop and access to our CRM. You will receive weekly training from the Growth Lead on objection handling and relationship management.',
+    environment: 'You can work remotely, but you must be based in Zambia. You must be available to answer client queries during standard business hours (08:00 to 17:00 CAT). The anticipated time contribution is approximately 15–25 hours per week, but this is a collaborative guideline, not a guaranteed schedule.',
     terms: [
-      "**No Employment Relationship:** This Agreement does not create an employer-employee relationship. You are an independent contractor.",
-      "**Non-Solicitation:** You cannot attempt to steal StartEasy clients for another competing business while working here or for 1 year after you leave.",
-      "**Termination:** This agreement requires 30 days written notice for termination from either party."
+      "**Nature of Engagement:** You are engaged as a team member, **not an employee**. This Agreement does not create an employer-employee relationship.",
+      "**Intellectual Property:** All intellectual property — including StartEasy Zambia's brand, models, programs, and materials — is owned exclusively by the Platform. Any work performed in the scope of duties is assigned to the Platform.",
+      "**Confidentiality:** You shall maintain confidentiality regarding StartEasy Zambia's proprietary information, investor or client data, and strategic plans.",
+      "**Non-Compete:** You shall not compete with StartEasy Zambia within **Sub-Saharan Africa** without written consent for **24 months post-exit**.",
+      "**Term & Termination:** This agreement begins on the Effective Date and continues until terminated by either party with **30 days written notice**. Upon termination, you shall cease to perform services (subject to any applicable notice period and outstanding contractual obligations). Any remuneration due under the applicable Payment Agreement shall be settled in accordance with its terms. **Termination shall not create any entitlement to equity or ownership participation in the Company.**",
+      "**Governing Law & Dispute Resolution:** This agreement shall be governed by the laws of Zambia. Any disputes shall be resolved through confidential mediation, and if unresolved, through the Zambian courts.",
+      "**Separate Agreements:** This engagement is subject to separate agreements which will be executed independently, including but not limited to: a **Payment Agreement** (Clause 2.1 retainer), a **Commission Agreement** (Clause 2.2 referral commissions), and any Bonus Agreement relating to Clauses 2.4 and 2.5."
     ]
   }
 };
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ── RENDER HELPERS FOR NEW SECTIONS ──
+   The brief view needs to conditionally render the new fields:
+   authorityScope, exclusions, and legalTitle.
+   ═══════════════════════════════════════════════════════════════════════ */
 
 const LIVE_CODES = {
   'INV-ADM-3T7W': 'admin_advisor',
@@ -477,7 +529,6 @@ function firebaseErrorMsg(err, context = 'auth') {
   return (err && err.message) || "Something went wrong. Please try again.";
 }
 
-// ─── IMAGE COMPRESSION HELPER ──────────────────────
 const compressImage = (file) => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -491,30 +542,19 @@ const compressImage = (file) => {
         const MAX_HEIGHT = 400;
         let width = img.width;
         let height = img.height;
-
         if (width > height) {
-          if (width > MAX_WIDTH) {
-            height *= MAX_WIDTH / width;
-            width = MAX_WIDTH;
-          }
+          if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
         } else {
-          if (height > MAX_HEIGHT) {
-            width *= MAX_HEIGHT / height;
-            height = MAX_HEIGHT;
-          }
+          if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
         }
-        canvas.width = width;
-        canvas.height = height;
+        canvas.width = width; canvas.height = height;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, width, height);
-        
         canvas.toBlob((blob) => {
           if (blob) {
              const newFile = new File([blob], file.name, { type: 'image/jpeg', lastModified: Date.now() });
              resolve(newFile);
-          } else {
-             reject(new Error("Canvas to Blob failed"));
-          }
+          } else reject(new Error("Canvas to Blob failed"));
         }, 'image/jpeg', 0.8);
       };
       img.onerror = (err) => reject(err);
@@ -530,7 +570,6 @@ function App() {
   const [codeError, setCodeError] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Contract state
   const [form, setForm] = useState({ name: '', email: '', phone: '', location: '' });
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -539,7 +578,6 @@ function App() {
   const [itRequestSent, setItRequestSent] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
 
-  // Auth state
   const [user, setUser] = useState(null);
   const [userData, setUserData] = useState(null);
   const [teamMembers, setTeamMembers] = useState([]);
@@ -548,25 +586,21 @@ function App() {
   const [authLoading, setAuthLoading] = useState(true);
   const [missingProfile, setMissingProfile] = useState(false);
 
-  // Profile Edit State
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState('');
   const [showPhotoEdit, setShowPhotoEdit] = useState(false);
   const [photoSaving, setPhotoSaving] = useState(false);
 
-  // Resource Upload State
   const [uploadingRes, setUploadingRes] = useState(false);
   const [resTitle, setResTitle] = useState('');
   const [resDesc, setResDesc] = useState('');
   const [resFile, setResFile] = useState(null);
 
-  // Admin Edit Member State
   const [editingMember, setEditingMember] = useState(null);
   const [editName, setEditName] = useState('');
   const [editRoleId, setEditRoleId] = useState('');
   const [editSaving, setEditSaving] = useState(false);
 
-  // Auth forms
   const [authPassword, setAuthPassword] = useState('');
   const [authConfirmPassword, setAuthConfirmPassword] = useState('');
   const [authError, setAuthError] = useState('');
@@ -575,7 +609,6 @@ function App() {
   const [resetEmail, setResetEmail] = useState('');
   const [resetSent, setResetSent] = useState(false);
 
-  // Listen to Auth
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(async (currentUser) => {
       if (currentUser) {
@@ -586,7 +619,6 @@ function App() {
           setAuthLoading(false);
           return;
         }
-
         setUser(currentUser);
         try {
           let snap = null;
@@ -618,35 +650,25 @@ function App() {
     return () => unsubscribe();
   }, []);
 
-  // Fetch Team Members, Resources & Logs
   useEffect(() => {
     if (!userData) return;
-    
     const unsubTeam = db.collection('se_appointees').onSnapshot(snap => {
       setTeamMembers(snap.docs.map(d => ({ id: d.id, ...d.data() })));
     }, (err) => console.warn("Team fetch error:", err.message));
-
     const unsubRes = db.collection('se_resources').onSnapshot(snap => {
       setResources(snap.docs.map(d => ({ id: d.id, ...d.data() })));
     }, (err) => console.warn("Resource fetch error:", err.message));
-
     const unsubLogs = db.collection('se_invite_logs').orderBy('timestamp', 'desc').onSnapshot(snap => {
       setInviteLogs(snap.docs.map(d => ({ id: d.id, ...d.data() })));
     }, (err) => console.warn("Logs fetch error:", err.message));
-
     return () => { unsubTeam(); unsubRes(); unsubLogs(); };
   }, [userData]);
 
-  // Handle Profile Picture Selection + Compression
   const handlePhotoSelect = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    
-    // Show immediate preview of the raw file
     setPhotoPreview(URL.createObjectURL(file));
-    
     try {
-      // Compress the image before saving it to state
       const compressedFile = await compressImage(file);
       setPhotoFile(compressedFile);
     } catch (err) {
@@ -661,189 +683,112 @@ function App() {
       const formData = new FormData();
       formData.append('file', photoFile);
       formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
-
-      const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`, {
-        method: 'POST',
-        body: formData
-      });
-
+      const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`, { method: 'POST', body: formData });
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
         throw new Error(errorData?.error?.message || `Upload failed with status ${response.status}`);
       }
-
       const data = await response.json();
-
       if (data.secure_url) {
         await db.collection('se_appointees').doc(user.uid).update({ photoUrl: data.secure_url });
         setUserData(prev => ({ ...prev, photoUrl: data.secure_url }));
-        setShowPhotoEdit(false);
-        setPhotoFile(null);
-        setPhotoPreview('');
-      } else {
-        throw new Error(data.error?.message || "Failed to get secure URL from Cloudinary");
-      }
+        setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview('');
+      } else throw new Error(data.error?.message || "Failed to get secure URL from Cloudinary");
     } catch (e) {
-      console.error("Upload error:", e);
       const msg = e.message === 'Failed to fetch' ? 'Network error. Please check your internet connection and try again.' : e.message;
       alert("Failed to update photo: " + msg);
-    } finally {
-      setPhotoSaving(false);
-    }
+    } finally { setPhotoSaving(false); }
   };
 
-  // Handle Resource Upload
   const handleUploadResource = async (e) => {
     e.preventDefault();
     if (!resFile) return alert('Please select a file to upload.');
-
     setUploadingRes(true);
     try {
       const formData = new FormData();
       formData.append('file', resFile);
       formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
-
-      const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`, {
-        method: 'POST',
-        body: formData
-      });
-
+      const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`, { method: 'POST', body: formData });
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
         throw new Error(errorData?.error?.message || `Upload failed with status ${response.status}`);
       }
-
       const data = await response.json();
-
       if (data.secure_url) {
         await db.collection('se_resources').add({
-          title: resTitle,
-          desc: resDesc,
-          url: data.secure_url,
-          fileName: resFile.name,
+          title: resTitle, desc: resDesc, url: data.secure_url, fileName: resFile.name,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-
-        setResTitle('');
-        setResDesc('');
-        setResFile(null);
-        e.target.reset();
+        setResTitle(''); setResDesc(''); setResFile(null); e.target.reset();
         alert('Resource uploaded successfully!');
-      } else {
-        throw new Error(data.error?.message || "Failed to get secure URL from Cloudinary");
-      }
-    } catch (err) {
-      alert("Upload failed: " + err.message);
-    } finally {
-      setUploadingRes(false);
-    }
+      } else throw new Error(data.error?.message || "Failed to get secure URL from Cloudinary");
+    } catch (err) { alert("Upload failed: " + err.message); }
+    finally { setUploadingRes(false); }
   };
 
   const handleDeleteResource = async (id) => {
     if (!window.confirm("Delete this resource?")) return;
-    try {
-      await db.collection('se_resources').doc(id).delete();
-    } catch (err) {
-      alert("Error deleting: " + err.message);
-    }
+    try { await db.collection('se_resources').doc(id).delete(); }
+    catch (err) { alert("Error deleting: " + err.message); }
   };
 
-  // Handle Deleting a Team Member
   const handleDeleteMember = async (memberId, memberName) => {
     if (!window.confirm(`Are you sure you want to permanently remove ${memberName} from the team?`)) return;
-    try {
-      await db.collection('se_appointees').doc(memberId).delete();
-    } catch (err) {
-      alert("Error deleting member: " + err.message);
-    }
+    try { await db.collection('se_appointees').doc(memberId).delete(); }
+    catch (err) { alert("Error deleting member: " + err.message); }
   };
 
-  // Handle Editing a Team Member's Role
   const handleEditMember = async (e) => {
     e.preventDefault();
     if (!editingMember) return;
-    
     setEditSaving(true);
     try {
       const newRole = ROLES[editRoleId];
       await db.collection('se_appointees').doc(editingMember.id).update({
-        name: editName.trim(),
-        roleId: newRole.id,
-        roleTitle: newRole.title
+        name: editName.trim(), roleId: newRole.id, roleTitle: newRole.title
       });
-      setEditingMember(null); // Close modal on success
-    } catch (err) {
-      alert("Error updating member: " + err.message);
-    } finally {
-      setEditSaving(false);
-    }
+      setEditingMember(null);
+    } catch (err) { alert("Error updating member: " + err.message); }
+    finally { setEditSaving(false); }
   };
 
-  // Profile Recovery
   const handleRecoverProfile = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim() || !form.location.trim()) return setError('Please fill in all fields.');
     const chosenRole = ROLES['ceo']; 
-
     setBusy(true);
     try {
       const profile = {
-        name: form.name.trim(),
-        email: user.email,
-        phone: form.phone.trim(),
-        location: form.location.trim(),
-        roleId: chosenRole.id,
-        roleTitle: chosenRole.title,
-        photoUrl: '',
+        name: form.name.trim(), email: user.email, phone: form.phone.trim(), location: form.location.trim(),
+        roleId: chosenRole.id, roleTitle: chosenRole.title, photoUrl: '',
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       };
       await db.collection('se_appointees').doc(user.uid).set(profile);
-      setUserData(profile);
-      setMissingProfile(false);
-      setView('dashboard');
-    } catch (err) {
-      setError("Failed to save profile: " + err.message);
-    } finally {
-      setBusy(false);
-    }
+      setUserData(profile); setMissingProfile(false); setView('dashboard');
+    } catch (err) { setError("Failed to save profile: " + err.message); }
+    finally { setBusy(false); }
   };
 
-  // Create Account
   const handleCreateAccount = async (e) => {
     e.preventDefault();
     setAuthError('');
     if (authPassword.length < 6) return setAuthError('Password must be at least 6 characters.');
     if (authPassword !== authConfirmPassword) return setAuthError('Passwords do not match.');
-
     setBusy(true);
     let cred = null;
     try {
       cred = await auth.createUserWithEmailAndPassword(form.email.trim().toLowerCase(), authPassword);
-      
       const profile = {
-        name: form.name.trim(),
-        email: form.email.trim().toLowerCase(),
-        phone: form.phone.trim(),
-        location: form.location.trim(),
-        roleId: selectedRole.id,
-        roleTitle: selectedRole.title,
-        photoUrl: '',
+        name: form.name.trim(), email: form.email.trim().toLowerCase(), phone: form.phone.trim(), location: form.location.trim(),
+        roleId: selectedRole.id, roleTitle: selectedRole.title, photoUrl: '',
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       };
       await db.collection('se_appointees').doc(cred.user.uid).set(profile);
-      
-      setUserData(profile);
-      setView('dashboard');
-      window.scrollTo(0, 0);
+      setUserData(profile); setView('dashboard'); window.scrollTo(0, 0);
     } catch (err) {
-      console.error(err);
-      if (cred && cred.user) {
-        try { await cred.user.delete(); } catch (delErr) { console.error("Cleanup failed:", delErr); }
-      }
+      if (cred && cred.user) { try { await cred.user.delete(); } catch (delErr) { console.error("Cleanup failed:", delErr); } }
       setAuthError(firebaseErrorMsg(err, 'signup') + " (We rolled back the login attempt to keep our database clean).");
-    } finally {
-      setBusy(false);
-    }
+    } finally { setBusy(false); }
   };
 
   const handleLogin = async (e) => {
@@ -851,13 +796,8 @@ function App() {
     setAuthError('');
     if (!loginEmail.trim() || !loginPassword) return setAuthError('Please enter your email and password.');
     setBusy(true);
-    try {
-      await auth.signInWithEmailAndPassword(loginEmail.trim().toLowerCase(), loginPassword);
-    } catch (err) {
-      console.error(err);
-      setAuthError(firebaseErrorMsg(err, 'login'));
-      setBusy(false);
-    }
+    try { await auth.signInWithEmailAndPassword(loginEmail.trim().toLowerCase(), loginPassword); }
+    catch (err) { setAuthError(firebaseErrorMsg(err, 'login')); setBusy(false); }
   };
 
   const handleForgotPassword = async (e) => {
@@ -865,35 +805,22 @@ function App() {
     setAuthError('');
     if (!resetEmail.trim() || !/^\S+@\S+\.\S+$/.test(resetEmail)) return setAuthError('Please enter a valid email address.');
     setBusy(true);
-    try {
-      await auth.sendPasswordResetEmail(resetEmail.trim().toLowerCase());
-      setResetSent(true);
-    } catch (err) {
-      console.error(err);
-      setAuthError(firebaseErrorMsg(err, 'reset'));
-    } finally {
-      setBusy(false);
-    }
+    try { await auth.sendPasswordResetEmail(resetEmail.trim().toLowerCase()); setResetSent(true); }
+    catch (err) { setAuthError(firebaseErrorMsg(err, 'reset')); }
+    finally { setBusy(false); }
   };
 
-  const handleLogout = async () => {
-    await auth.signOut();
-    resetPortal();
-  };
+  const handleLogout = async () => { await auth.signOut(); resetPortal(); };
 
   const validateCode = async () => {
     setCodeError('');
     const codeUpper = inviteCode.trim().toUpperCase();
     if (LIVE_CODES[codeUpper]) {
       setSelectedRole(ROLES[LIVE_CODES[codeUpper]]);
-      setView('brief');
-      window.scrollTo(0, 0);
-      setIsMenuOpen(false);
-
+      setView('brief'); window.scrollTo(0, 0); setIsMenuOpen(false);
       try {
         await db.collection('se_invite_logs').add({
-          code: codeUpper,
-          roleTitle: ROLES[LIVE_CODES[codeUpper]].title,
+          code: codeUpper, roleTitle: ROLES[LIVE_CODES[codeUpper]].title,
           timestamp: firebase.firestore.FieldValue.serverTimestamp()
         });
       } catch (e) { console.warn("Log failed", e); }
@@ -907,37 +834,16 @@ function App() {
     if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.location.trim()) return setError('Please fill out all fields.');
     if (!agreed) return setError('You must check the acceptance box.');
     setBusy(true);
-    setTimeout(() => {
-      setBusy(false);
-      setView('contract-signed'); 
-      window.scrollTo(0, 0);
-    }, 1000);
+    setTimeout(() => { setBusy(false); setView('contract-signed'); window.scrollTo(0, 0); }, 1000);
   };
 
   const resetPortal = () => {
-    setView('gateway');
-    setInviteCode('');
-    setSelectedRole(null);
-    setForm({name:'', email:'', phone:'', location:''});
-    setAgreed(false);
-    setError('');
-    setCodeError('');
-    setItRequest('');
-    setItRequestSent(false);
-    setAuthPassword('');
-    setAuthConfirmPassword('');
-    setAuthError('');
-    setLoginEmail('');
-    setLoginPassword('');
-    setResetEmail('');
-    setResetSent(false);
-    setIsMenuOpen(false);
-    setShowPhotoEdit(false);
-    setPhotoFile(null);
-    setPhotoPreview('');
-    setMissingProfile(false);
-    setIsDownloading(false);
-    window.scrollTo(0, 0);
+    setView('gateway'); setInviteCode(''); setSelectedRole(null);
+    setForm({name:'', email:'', phone:'', location:''}); setAgreed(false); setError(''); setCodeError('');
+    setItRequest(''); setItRequestSent(false); setAuthPassword(''); setAuthConfirmPassword(''); setAuthError('');
+    setLoginEmail(''); setLoginPassword(''); setResetEmail(''); setResetSent(false);
+    setIsMenuOpen(false); setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview('');
+    setMissingProfile(false); setIsDownloading(false); window.scrollTo(0, 0);
   };
 
   const submitITRequest = (e) => {
@@ -947,55 +853,33 @@ function App() {
     setTimeout(() => { setItRequest(''); setItRequestSent(false); }, 4000);
   };
 
-  // --- PDF GENERATION LOGIC (SIGNUP) ---
   const handleDownloadPDF = () => {
     const element = document.getElementById('contract-to-pdf');
     if (!element) return;
-
     setIsDownloading(true);
-
     setTimeout(() => {
       const opt = {
-        margin:       0.5,
-        filename:     `StartEasy_Agreement_${form.name.trim().replace(/\s+/g, '_') || 'Applicant'}.pdf`,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true, letterRendering: true },
-        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+        margin: 0.5, filename: `StartEasy_Agreement_${form.name.trim().replace(/\s+/g, '_') || 'Applicant'}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
       };
-
-      html2pdf().set(opt).from(element).save().then(() => {
-        setIsDownloading(false);
-      }).catch((err) => {
-        console.error("PDF Generation failed:", err);
-        alert("There was an error generating the PDF. Please try again.");
-        setIsDownloading(false);
-      });
+      html2pdf().set(opt).from(element).save().then(() => setIsDownloading(false))
+        .catch((err) => { console.error("PDF Generation failed:", err); alert("There was an error generating the PDF. Please try again."); setIsDownloading(false); });
     }, 100);
   };
 
-  // --- PDF GENERATION LOGIC (DASHBOARD) ---
   const handleDownloadDashboardPDF = () => {
     const element = document.getElementById('dashboard-contract-to-pdf');
     if (!element) return;
-
     setIsDownloading(true);
-
     setTimeout(() => {
       const opt = {
-        margin:       0.5,
-        filename:     `StartEasy_Agreement_${userData.name.trim().replace(/\s+/g, '_') || 'Appointee'}.pdf`,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true, letterRendering: true },
-        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+        margin: 0.5, filename: `StartEasy_Agreement_${userData.name.trim().replace(/\s+/g, '_') || 'Appointee'}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
       };
-
-      html2pdf().set(opt).from(element).save().then(() => {
-        setIsDownloading(false);
-      }).catch((err) => {
-        console.error("PDF Generation failed:", err);
-        alert("There was an error generating the PDF. Please try again.");
-        setIsDownloading(false);
-      });
+      html2pdf().set(opt).from(element).save().then(() => setIsDownloading(false))
+        .catch((err) => { console.error("PDF Generation failed:", err); alert("There was an error generating the PDF. Please try again."); setIsDownloading(false); });
     }, 100);
   };
 
@@ -1009,9 +893,7 @@ function App() {
 
   const isAdmin = userData?.email === 'lewismwaba@gmail.com';
   const displayRoleTitle = userData?.email === 'lewismwaba@gmail.com' ? 'Founder & Strategic Sponsor' : userData?.roleTitle;
-  
-  // Safe fetch of current user's role details for the dashboard PDF
-  const currentRoleDetails = userData && userData.roleId ? ROLES[userData.roleId] : ROLES['admin_advisor']; // fallback to avoid crashes
+  const currentRoleDetails = userData && userData.roleId ? ROLES[userData.roleId] : ROLES['admin_advisor'];
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', width: '100%' }}>
@@ -1025,7 +907,6 @@ function App() {
               <div className="logo-text-main">StartEasy Zambia</div>
             </div>
           </div>
-
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <button className="menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
@@ -1082,19 +963,14 @@ function App() {
                   We found your login (<strong>{user?.email}</strong>), but your profile data was not saved during the initial setup. Please complete your details below to restore your access.
                 </p>
               </div>
-              
               <form onSubmit={handleRecoverProfile}>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6 }}>Full Name</label>
                 <input type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="e.g. Chanda Mwape" required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} />
-                
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6 }}>Phone Number</label>
                 <input type="tel" value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} placeholder="+260..." required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} />
-                
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6 }}>Location</label>
                 <input type="text" value={form.location} onChange={e => setForm({...form, location: e.target.value})} placeholder="e.g. Lusaka, Zambia" required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} />
-
                 {error && <div style={{ color: '#B8564F', fontSize: 13, marginBottom: 16, fontWeight: 600 }}>{error}</div>}
-
                 <Btn type="submit" disabled={busy} size="lg" variant="primary" style={{ width: '100%' }}>
                   {busy ? 'Restoring Profile...' : 'Save & Enter Dashboard'}
                 </Btn>
@@ -1119,7 +995,6 @@ function App() {
             </section>
 
             <section style={{ padding: '60px 24px', maxWidth: 1000, margin: '0 auto', width: '100%' }}>
-              
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 24, marginBottom: 60 }}>
                 {[
                   { n: '1', t: 'Verify Code', d: 'Enter the unique invitation code sent to your email.' },
@@ -1137,21 +1012,13 @@ function App() {
               <div style={{ maxWidth: 450, margin: '0 auto', background: '#fff', padding: 40, borderRadius: 16, boxShadow: '0 20px 60px rgba(0,0,0,0.08)', border: '1px solid rgba(10,31,18,.08)' }}>
                 <h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', margin: '0 0 8px', textAlign: 'center' }}>Secure Access</h2>
                 <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', margin: '0 0 24px', textAlign: 'center' }}>Enter your invitation code to proceed.</p>
-
                 <input
-                  type="text"
-                  value={inviteCode}
-                  onChange={e => setInviteCode(e.target.value.toUpperCase())}
+                  type="text" value={inviteCode} onChange={e => setInviteCode(e.target.value.toUpperCase())}
                   placeholder="e.g. INV-CDM-XXXX"
                   style={{ width: '100%', padding: 16, border: '2px solid #E8730F', borderRadius: 8, fontSize: 18, textAlign: 'center', letterSpacing: 2, fontWeight: 700, marginBottom: 16, background: '#FFF9E6' }}
                 />
-
                 {codeError && <div style={{ color: '#B8564F', fontSize: 13, marginBottom: 16, textAlign: 'center', fontWeight: 600 }}>{codeError}</div>}
-
-                <Btn onClick={validateCode} size="lg" variant="dark" style={{ width: '100%', marginBottom: 12 }}>
-                  Unlock Your Role Brief
-                </Btn>
-
+                <Btn onClick={validateCode} size="lg" variant="dark" style={{ width: '100%', marginBottom: 12 }}>Unlock Your Role Brief</Btn>
                 <div style={{ textAlign: 'center', fontSize: 12.5, color: 'rgba(10,31,18,.55)' }}>
                   Already onboarded?{' '}
                   <button onClick={() => { setView('login'); setAuthError(''); window.scrollTo(0,0); }} style={{ background: 'none', border: 'none', color: '#E8730F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>
@@ -1161,50 +1028,36 @@ function App() {
               </div>
             </section>
 
-            {/* ─── THREE LAYERS SECTION ─── */}
             <section style={{ padding: '0 24px 80px', maxWidth: 800, margin: '0 auto', width: '100%' }}>
               <div style={{ textAlign: 'center', marginBottom: 40 }}>
                 <h2 className="serif" style={{ fontSize: 32, color: '#0A1F12', marginBottom: 16 }}>How We Operate</h2>
-                <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.6)', maxWidth: 600, margin: '0 auto' }}>
-                  Think of StartEasy as having three connected layers:
-                </p>
+                <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.6)', maxWidth: 600, margin: '0 auto' }}>Think of StartEasy as having three connected layers:</p>
               </div>
-
               <div style={{ background: '#0A1F12', borderRadius: 24, padding: '48px 24px', color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 20px 40px rgba(10,31,18,0.15)' }}>
-                
-                {/* Layer 1 */}
                 <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '32px 24px', textAlign: 'center', width: '100%', maxWidth: 550 }}>
                   <i className="fas fa-users" style={{ fontSize: 32, color: '#F5A623', marginBottom: 16 }}></i>
                   <h3 style={{ fontSize: 18, fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 12, color: '#fff' }}>START EASY ZAMBIA — THE COMPANY</h3>
                   <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.6 }}>Leadership · Team · Revenue · Operations · Partnerships · Governance</p>
                 </div>
-
                 <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.4)', margin: '24px 0', fontWeight: 'bold' }}>↑↓</div>
-
-                {/* Layer 2 */}
                 <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '32px 24px', textAlign: 'center', width: '100%', maxWidth: 550 }}>
                   <i className="fas fa-sitemap" style={{ fontSize: 32, color: '#F5A623', marginBottom: 16 }}></i>
                   <h3 style={{ fontSize: 18, fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 12, color: '#fff' }}>THE START EASY PLATFORM</h3>
                   <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.6 }}>Business support · Sourcing · Venture development · Service providers · Customer relationships</p>
                 </div>
-
                 <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.4)', margin: '24px 0', fontWeight: 'bold' }}>↑↓</div>
-
-                {/* Layer 3 */}
                 <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '32px 24px', textAlign: 'center', width: '100%', maxWidth: 550 }}>
                   <i className="fas fa-desktop" style={{ fontSize: 32, color: '#F5A623', marginBottom: 16 }}></i>
                   <h3 style={{ fontSize: 18, fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 12, color: '#fff' }}>THE DIGITAL PRODUCT</h3>
                   <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.6 }}>Your launched web app · Customer interface · Digital workflows and features</p>
                 </div>
               </div>
-
               <div style={{ marginTop: 40, textAlign: 'center', maxWidth: 700, margin: '40px auto 0' }}>
                 <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.8)', lineHeight: 1.7 }}>
                   The layers reinforce one another. The product enables access to the platform; the platform delivers value to customers; and the company coordinates the people, resources and commercial activities that make the platform sustainable.
                 </p>
               </div>
             </section>
-
           </div>
         )}
 
@@ -1217,41 +1070,22 @@ function App() {
                 <h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', margin: 0 }}>HR Portal Login</h2>
                 <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', margin: '8px 0 0' }}>Access your workspace and resources.</p>
               </div>
-
               <form onSubmit={handleLogin}>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Email Address</label>
-                <input
-                  type="email"
-                  value={loginEmail}
-                  onChange={e => setLoginEmail(e.target.value)}
-                  placeholder="Enter your registered email"
-                  autoComplete="email"
-                  style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }}
-                  required
-                />
-
+                <input type="email" value={loginEmail} onChange={e => setLoginEmail(e.target.value)} placeholder="Enter your registered email" autoComplete="email" style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} required />
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                   <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: '#0A1F12' }}>Password</label>
-                  <button type="button" onClick={() => { setView('forgot-password'); setAuthError(''); setResetSent(false); setResetEmail(loginEmail); }} style={{ background: 'none', border: 'none', color: '#E8730F', fontSize: 12, fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>
-                    Forgot password?
-                  </button>
+                  <button type="button" onClick={() => { setView('forgot-password'); setAuthError(''); setResetSent(false); setResetEmail(loginEmail); }} style={{ background: 'none', border: 'none', color: '#E8730F', fontSize: 12, fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>Forgot password?</button>
                 </div>
-                <div style={{ marginBottom: 16 }}>
-                  <PasswordField value={loginPassword} onChange={e => setLoginPassword(e.target.value)} placeholder="Enter your password" autoComplete="current-password" />
-                </div>
-
+                <div style={{ marginBottom: 16 }}><PasswordField value={loginPassword} onChange={e => setLoginPassword(e.target.value)} placeholder="Enter your password" autoComplete="current-password" /></div>
                 {authError && <div style={{ color: '#B8564F', fontSize: 13, marginBottom: 16, fontWeight: 600, lineHeight: 1.5 }}>{authError}</div>}
-
                 <Btn type="submit" disabled={busy} size="lg" variant="dark" style={{ width: '100%', marginBottom: 16 }}>
                   {busy ? <><i className="fas fa-circle-notch spin"></i> Logging in…</> : 'Log In'}
                 </Btn>
               </form>
-
               <div style={{ textAlign: 'center', fontSize: 12.5, color: 'rgba(10,31,18,.55)', borderTop: '1px solid #eee', paddingTop: 16 }}>
                 Need to onboard?{' '}
-                <button onClick={() => { setView('gateway'); setAuthError(''); }} style={{ background: 'none', border: 'none', color: '#E8730F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>
-                  Enter your invitation code
-                </button>
+                <button onClick={() => { setView('gateway'); setAuthError(''); }} style={{ background: 'none', border: 'none', color: '#E8730F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>Enter your invitation code</button>
               </div>
             </div>
           </div>
@@ -1268,7 +1102,6 @@ function App() {
                   {resetSent ? 'Check your inbox for the secure reset link.' : 'We will send a reset link to your registered email.'}
                 </p>
               </div>
-
               {resetSent ? (
                 <div>
                   <div style={{ background: '#EAF7EE', color: '#1E7B3C', padding: 20, borderRadius: 8, textAlign: 'center', marginBottom: 16 }}>
@@ -1277,22 +1110,12 @@ function App() {
                       A password reset link has been sent to <strong>{resetEmail}</strong>. Please check your inbox.
                     </p>
                   </div>
-                  <Btn onClick={() => { setView('login'); setResetSent(false); setAuthError(''); }} variant="ghost" style={{ width: '100%' }}>
-                    Back to Login
-                  </Btn>
+                  <Btn onClick={() => { setView('login'); setResetSent(false); setAuthError(''); }} variant="ghost" style={{ width: '100%' }}>Back to Login</Btn>
                 </div>
               ) : (
                 <form onSubmit={handleForgotPassword}>
                   <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Registered Email</label>
-                  <input
-                    type="email"
-                    value={resetEmail}
-                    onChange={e => setResetEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    autoComplete="email"
-                    style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }}
-                    required
-                  />
+                  <input type="email" value={resetEmail} onChange={e => setResetEmail(e.target.value)} placeholder="Enter your email" autoComplete="email" style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} required />
                   {authError && <div style={{ color: '#B8564F', fontSize: 13, marginBottom: 16, fontWeight: 600, lineHeight: 1.5 }}>{authError}</div>}
                   <Btn type="submit" disabled={busy} size="lg" variant="primary" style={{ width: '100%', marginBottom: 12 }}>
                     {busy ? <><i className="fas fa-circle-notch spin"></i> Sending…</> : 'Send Reset Link'}
@@ -1312,108 +1135,76 @@ function App() {
                 <h1 className="serif" style={{ fontSize: 36, color: '#0A1F12', marginBottom: 12 }}>Guidance & Resources</h1>
                 <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.6)', maxWidth: 600, margin: '0 auto' }}>Access the official documents, handbooks, and SOPs required for your role.</p>
               </div>
-
               <div style={{ display: 'grid', gap: 16 }}>
                 {DEFAULT_RESOURCES.map((doc) => (
                   <div key={doc.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 24, background: '#fff', border: '1px solid #eee', borderRadius: 12, flexWrap: 'wrap', gap: 16 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                      <div style={{ width: 48, height: 48, borderRadius: 10, background: '#F5FAF6', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>
-                        <i className="fas fa-file-pdf"></i>
-                      </div>
+                      <div style={{ width: 48, height: 48, borderRadius: 10, background: '#F5FAF6', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}><i className="fas fa-file-pdf"></i></div>
                       <div>
                         <h4 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{doc.title}</h4>
                         <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', margin: 0 }}>{doc.desc} • {doc.type} ({doc.size})</p>
                       </div>
                     </div>
-                    <Btn onClick={() => downloadMockPDF(doc.title)} size="md" variant="ghost">
-                      <i className="fas fa-download"></i> Download
-                    </Btn>
+                    <Btn onClick={() => downloadMockPDF(doc.title)} size="md" variant="ghost"><i className="fas fa-download"></i> Download</Btn>
                   </div>
                 ))}
-
                 {resources.map((doc, i) => (
                   <div key={doc.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 24, background: '#fff', border: '1px solid #eee', borderRadius: 12, flexWrap: 'wrap', gap: 16 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                      <div style={{ width: 48, height: 48, borderRadius: 10, background: '#F5FAF6', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>
-                        <i className="fas fa-file-pdf"></i>
-                      </div>
+                      <div style={{ width: 48, height: 48, borderRadius: 10, background: '#F5FAF6', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}><i className="fas fa-file-pdf"></i></div>
                       <div>
                         <h4 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{doc.title}</h4>
                         <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', margin: 0 }}>{doc.desc}</p>
                       </div>
                     </div>
                     <div style={{ display: 'flex', gap: 8 }}>
-                      <a href={doc.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                        <Btn size="md" variant="ghost"><i className="fas fa-download"></i> Download</Btn>
-                      </a>
-                      {isAdmin && (
-                        <Btn onClick={() => handleDeleteResource(doc.id)} size="md" variant="danger"><i className="fas fa-trash"></i></Btn>
-                      )}
+                      <a href={doc.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}><Btn size="md" variant="ghost"><i className="fas fa-download"></i> Download</Btn></a>
+                      {isAdmin && <Btn onClick={() => handleDeleteResource(doc.id)} size="md" variant="danger"><i className="fas fa-trash"></i></Btn>}
                     </div>
                   </div>
                 ))}
               </div>
-
-              {/* ─── THREE LAYERS SECTION (DUPLICATED HERE) ─── */}
-              <div style={{ marginTop: 60 }}>
-                <div style={{ textAlign: 'center', marginBottom: 40 }}>
-                  <h2 className="serif" style={{ fontSize: 32, color: '#0A1F12', marginBottom: 16 }}>How We Operate</h2>
-                  <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.6)', maxWidth: 600, margin: '0 auto' }}>
-                    Think of StartEasy as having three connected layers:
-                  </p>
-                </div>
-
-                <div style={{ background: '#0A1F12', borderRadius: 24, padding: '48px 24px', color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 20px 40px rgba(10,31,18,0.15)' }}>
-                  
-                  {/* Layer 1 */}
-                  <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '32px 24px', textAlign: 'center', width: '100%', maxWidth: 550 }}>
-                    <i className="fas fa-users" style={{ fontSize: 32, color: '#F5A623', marginBottom: 16 }}></i>
-                    <h3 style={{ fontSize: 18, fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 12, color: '#fff' }}>START EASY ZAMBIA — THE COMPANY</h3>
-                    <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.6 }}>Leadership · Team · Revenue · Operations · Partnerships · Governance</p>
-                  </div>
-
-                  <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.4)', margin: '24px 0', fontWeight: 'bold' }}>↑↓</div>
-
-                  {/* Layer 2 */}
-                  <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '32px 24px', textAlign: 'center', width: '100%', maxWidth: 550 }}>
-                    <i className="fas fa-sitemap" style={{ fontSize: 32, color: '#F5A623', marginBottom: 16 }}></i>
-                    <h3 style={{ fontSize: 18, fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 12, color: '#fff' }}>THE START EASY PLATFORM</h3>
-                    <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.6 }}>Business support · Sourcing · Venture development · Service providers · Customer relationships</p>
-                  </div>
-
-                  <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.4)', margin: '24px 0', fontWeight: 'bold' }}>↑↓</div>
-
-                  {/* Layer 3 */}
-                  <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '32px 24px', textAlign: 'center', width: '100%', maxWidth: 550 }}>
-                    <i className="fas fa-desktop" style={{ fontSize: 32, color: '#F5A623', marginBottom: 16 }}></i>
-                    <h3 style={{ fontSize: 18, fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 12, color: '#fff' }}>THE DIGITAL PRODUCT</h3>
-                    <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.6 }}>Your launched web app · Customer interface · Digital workflows and features</p>
-                  </div>
-                </div>
-
-                <div style={{ marginTop: 40, textAlign: 'center', maxWidth: 700, margin: '40px auto 0' }}>
-                  <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.8)', lineHeight: 1.7 }}>
-                    The layers reinforce one another. The product enables access to the platform; the platform delivers value to customers; and the company coordinates the people, resources and commercial activities that make the platform sustainable.
-                  </p>
-                </div>
-              </div>
-              {/* ─── END OF DUPLICATED SECTION ─── */}
-
             </div>
           </div>
         )}
 
-        {/* ─── BRIEF ─── */}
+        {/* ─── BRIEF (REVISED: renders authorityScope, exclusions, legalTitle) ─── */}
         {view === 'brief' && selectedRole && (
           <div className="fadein main-container">
             <div style={{ maxWidth: 850, margin: '0 auto', background: '#fff', padding: '40px 50px', borderRadius: 16, border: '1px solid rgba(10,31,18,0.08)', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
               <div style={{ borderBottom: '2px solid #eee', paddingBottom: 24, marginBottom: 24 }}>
+                {selectedRole.legalTitle && (
+                  <div style={{ display: 'inline-block', background: '#FFF9E6', color: '#8A6828', padding: '4px 12px', borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 12 }}>
+                    Legal Title: {selectedRole.legalTitle}
+                  </div>
+                )}
                 <h1 className="serif" style={{ fontSize: 36, color: '#0A1F12', margin: '0 0 16px' }}>{selectedRole.title}</h1>
                 <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.7)', margin: 0, lineHeight: 1.7 }}>{selectedRole.summary}</p>
                 <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', marginTop: 12, fontWeight: 600 }}>{selectedRole.reporting}</p>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 32 }}>
+
+                {/* Authority Scope */}
+                {selectedRole.authorityScope && (
+                  <div>
+                    <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-key" style={{ color: '#1B6CA8', marginRight: 8 }}></i> Authority Scope</h4>
+                    <ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 20, margin: 0, lineHeight: 1.7 }}>
+                      {selectedRole.authorityScope.map((item, i) => <li key={i} style={{ marginBottom: 8 }}>{item}</li>)}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Exclusions */}
+                {selectedRole.exclusions && (
+                  <div>
+                    <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-ban" style={{ color: '#B8564F', marginRight: 8 }}></i> Exclusions — You Shall Not</h4>
+                    <ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 20, margin: 0, lineHeight: 1.7 }}>
+                      {selectedRole.exclusions.map((item, i) => <li key={i} style={{ marginBottom: 8 }}>{item}</li>)}
+                    </ul>
+                  </div>
+                )}
+
                 <div>
                   <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-list-check" style={{ color: '#E8730F', marginRight: 8 }}></i> Specific Duties & Responsibilities</h4>
                   <ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 20, margin: 0, lineHeight: 1.7 }}>
@@ -1461,24 +1252,39 @@ function App() {
               <p>This Agreement of Engagement (the "Agreement") is entered into on this {new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })} by and between <strong>StartEasy Zambia</strong> (the "Company") and <strong>{form.name || '[Applicant Name]'}</strong> (the "Appointee").</p>
 
               <h4>1. Appointment and Reporting</h4>
-              <p>The Company hereby appoints the Appointee to the position of <strong>{selectedRole.title}</strong>. {selectedRole.reporting}</p>
+              <p>The Company hereby appoints the Appointee to the position of <strong>{selectedRole.title}</strong>{selectedRole.legalTitle ? ` (Legal Title: ${selectedRole.legalTitle})` : ''}. {selectedRole.reporting}</p>
 
-              <h4>2. Scope of Work and Responsibilities</h4>
+              {selectedRole.authorityScope && (
+                <>
+                  <h4>2. Authority Scope</h4>
+                  <ul>{selectedRole.authorityScope.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                </>
+              )}
+
+              {selectedRole.exclusions && (
+                <>
+                  <h4>3. Exclusions</h4>
+                  <p>The Appointee shall not:</p>
+                  <ul>{selectedRole.exclusions.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                </>
+              )}
+
+              <h4>4. Scope of Work and Responsibilities</h4>
               <p>The Appointee agrees to perform the following duties and responsibilities:</p>
               <ul>{selectedRole.responsibilities.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
 
-              <h4>3. Compensation and Benefits</h4>
-              <p>In consideration of the services rendered, the Appointee shall be entitled to the following:</p>
+              <h4>5. Compensation and Benefits</h4>
+              <p>In consideration of the services rendered, the Appointee shall be entitled to the following (with all retainer, commission, and bonus terms subject to the applicable <strong>separate Payment, Commission, and Bonus Agreements</strong>):</p>
               <ul>{selectedRole.compensation.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
 
-              <h4>4. Terms and Conditions</h4>
+              <h4>6. Terms and Conditions</h4>
               <ul>{selectedRole.terms.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
 
-              <h4>5. General Provisions</h4>
+              <h4>7. General Provisions</h4>
               <p><strong>Governing Law:</strong> This Agreement shall be governed by and construed in accordance with the laws of the Republic of Zambia.</p>
-              <p><strong>Entire Agreement:</strong> This Agreement constitutes the entire agreement between the parties and supersedes all prior discussions, understandings, and agreements.</p>
+              <p><strong>Entire Agreement:</strong> This Agreement constitutes the entire agreement between the parties and supersedes all prior discussions, understandings, and agreements. It is subject to the separate Payment, Commission, Bonus, and any other agreements referenced herein.</p>
 
-              <h4>6. Appointee Details</h4>
+              <h4>8. Appointee Details</h4>
               <div className="form-grid-2">
                 <span><strong>Full Name:</strong><br/><input className="doc-input-line" value={form.name} onChange={e => setForm({...form, name: e.target.value})} /></span>
                 <span><strong>Email Address:</strong><br/><input className="doc-input-line" type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} /></span>
@@ -1486,7 +1292,7 @@ function App() {
                 <span><strong>Physical Location:</strong><br/><input className="doc-input-line" value={form.location} onChange={e => setForm({...form, location: e.target.value})} /></span>
               </div>
 
-              <h4>7. Acceptance and Signature</h4>
+              <h4>9. Acceptance and Signature</h4>
               <p>By signing below, the Appointee acknowledges that they have read, understood, and agree to be bound by the terms of this Agreement.</p>
               
               <div className="highlight-box">
@@ -1515,12 +1321,9 @@ function App() {
                 <p style={{ fontSize: 15, color: 'rgba(10,31,18,0.7)' }}>Please download, sign, and send a copy to HR before proceeding.</p>
               </div>
               <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', marginBottom: 24 }}>
-                
-                {/* DOWNLOAD BUTTON INSTEAD OF PRINT */}
                 <Btn onClick={handleDownloadPDF} disabled={isDownloading} size="lg" variant="dark">
                   {isDownloading ? <><i className="fas fa-circle-notch spin"></i> Generating PDF...</> : <><i className="fas fa-download"></i> 1. Download PDF</>}
                 </Btn>
-
                 <a href={`https://wa.me/260762499581?text=${hrWhatsAppMsg}`} target="_blank" rel="noopener noreferrer"><Btn size="lg" variant="success" style={{ width: '100%' }}><i className="fab fa-whatsapp"></i> 2. Send via WhatsApp</Btn></a>
                 <a href={`mailto:hr@starteasyzambia.com?subject=${hrEmailSubject}&body=${hrEmailBody}`}><Btn size="lg" variant="ghost" style={{ width: '100%' }}><i className="fas fa-envelope"></i> 2. Send via Email</Btn></a>
               </div>
@@ -1529,7 +1332,6 @@ function App() {
               </div>
             </div>
 
-            {/* THE PDF CAPTURE AREA - EXACT SAME STRUCTURE AS PRE-SIGNATURE */}
             <div id="contract-to-pdf" className="el printable" style={{ marginTop: 24 }}>
               <div className="eh">
                 <div><div className="brand">Start<em>Easy Zambia</em></div><div className="sub">Founding Team Engagement</div></div>
@@ -1539,24 +1341,39 @@ function App() {
               <p>This Agreement of Engagement (the "Agreement") is entered into on this {new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })} by and between <strong>StartEasy Zambia</strong> (the "Company") and <strong>{form.name || '[Applicant Name]'}</strong> (the "Appointee").</p>
 
               <h4>1. Appointment and Reporting</h4>
-              <p>The Company hereby appoints the Appointee to the position of <strong>{selectedRole.title}</strong>. {selectedRole.reporting}</p>
+              <p>The Company hereby appoints the Appointee to the position of <strong>{selectedRole.title}</strong>{selectedRole.legalTitle ? ` (Legal Title: ${selectedRole.legalTitle})` : ''}. {selectedRole.reporting}</p>
 
-              <h4>2. Scope of Work and Responsibilities</h4>
+              {selectedRole.authorityScope && (
+                <>
+                  <h4>2. Authority Scope</h4>
+                  <ul>{selectedRole.authorityScope.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                </>
+              )}
+
+              {selectedRole.exclusions && (
+                <>
+                  <h4>3. Exclusions</h4>
+                  <p>The Appointee shall not:</p>
+                  <ul>{selectedRole.exclusions.map((item, i) => <li key={i}>{item}</li>)}</ul>
+                </>
+              )}
+
+              <h4>4. Scope of Work and Responsibilities</h4>
               <p>The Appointee agrees to perform the following duties and responsibilities:</p>
               <ul>{selectedRole.responsibilities.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
 
-              <h4>3. Compensation and Benefits</h4>
-              <p>In consideration of the services rendered, the Appointee shall be entitled to the following:</p>
+              <h4>5. Compensation and Benefits</h4>
+              <p>In consideration of the services rendered, the Appointee shall be entitled to the following (with all retainer, commission, and bonus terms subject to the applicable <strong>separate Payment, Commission, and Bonus Agreements</strong>):</p>
               <ul>{selectedRole.compensation.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
 
-              <h4>4. Terms and Conditions</h4>
+              <h4>6. Terms and Conditions</h4>
               <ul>{selectedRole.terms.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
 
-              <h4>5. General Provisions</h4>
+              <h4>7. General Provisions</h4>
               <p><strong>Governing Law:</strong> This Agreement shall be governed by and construed in accordance with the laws of the Republic of Zambia.</p>
-              <p><strong>Entire Agreement:</strong> This Agreement constitutes the entire agreement between the parties and supersedes all prior discussions, understandings, and agreements.</p>
+              <p><strong>Entire Agreement:</strong> This Agreement constitutes the entire agreement between the parties and supersedes all prior discussions, understandings, and agreements. It is subject to the separate Payment, Commission, Bonus, and any other agreements referenced herein.</p>
 
-              <h4>6. Appointee Details</h4>
+              <h4>8. Appointee Details</h4>
               <div className="form-grid-2">
                 <span><strong>Full Name:</strong><br/><input className="doc-input-line" value={form.name} readOnly /></span>
                 <span><strong>Email Address:</strong><br/><input className="doc-input-line" type="email" value={form.email} readOnly /></span>
@@ -1564,7 +1381,7 @@ function App() {
                 <span><strong>Physical Location:</strong><br/><input className="doc-input-line" value={form.location} readOnly /></span>
               </div>
 
-              <h4>7. Acceptance and Signature</h4>
+              <h4>9. Acceptance and Signature</h4>
               <p>By signing below, the Appointee acknowledges that they have read, understood, and agree to be bound by the terms of this Agreement.</p>
               
               <div className="highlight-box">
@@ -1631,7 +1448,6 @@ function App() {
                   <p style={{ fontSize: 14, fontWeight: 700 }}>— Mwaba Lewis, Founder</p>
                 </div>
 
-                {/* Download Agreement Card */}
                 <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)' }}>
                   <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 16 }}>My Signed Agreement</h3>
                   <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', marginBottom: 16, lineHeight: 1.5 }}>
@@ -1659,7 +1475,6 @@ function App() {
                 <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0A1F12', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12 }}>
                   <i className="fas fa-laptop-code" style={{ color: '#E8730F' }}></i> Your Remote Workspace
                 </h2>
-
                 <div style={{ display: 'grid', gap: 16 }}>
                   {[
                     { title: 'Team WhatsApp Group', desc: 'Join the internal group for instant communication.', icon: 'fa-whatsapp', color: '#25D366', link: 'https://chat.whatsapp.com/KvfbdH4Aw7f7bericuwSyx', btn: 'Join WhatsApp' },
@@ -1684,7 +1499,6 @@ function App() {
                 </div>
               </div>
 
-              {/* ADMIN UPLOAD */}
               {isAdmin && (
                 <div style={{ background: '#FFF9E6', borderRadius: 16, padding: 32, border: '1px solid #F0E0A0', marginBottom: 32 }}>
                   <h2 style={{ fontSize: 20, fontWeight: 800, color: '#8A6828', marginBottom: 8 }}><i className="fas fa-cloud-upload-alt"></i> Admin: Upload New Resource</h2>
@@ -1696,399 +1510,17 @@ function App() {
                   </form>
                 </div>
               )}
-
-              {/* ADMIN: VIEW LOGS */}
-              {isAdmin && (
-                <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
-                  <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 24 }}>Admin: Code Entry Logs</h2>
-                  <div style={{ overflowX: 'auto' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-                      <thead>
-                        <tr style={{ background: '#F9FBFA', borderBottom: '1px solid #eee' }}>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Code</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Time</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {inviteLogs.length === 0 ? (
-                          <tr><td colSpan="3" style={{ padding: 20, textAlign: 'center', color: 'rgba(10,31,18,0.5)' }}>No code entries recorded yet.</td></tr>
-                        ) : (
-                          inviteLogs.map(log => (
-                            <tr key={log.id} style={{ borderBottom: '1px solid #eee' }}>
-                              <td style={{ padding: 12, fontWeight: 700 }}>{log.code}</td>
-                              <td style={{ padding: 12 }}>{log.roleTitle}</td>
-                              <td style={{ padding: 12, color: 'rgba(10,31,18,0.6)' }}>
-                                {log.timestamp ? new Date(log.timestamp.toDate()).toLocaleString() : 'Pending...'}
-                              </td>
-                            </tr>
-                          ))
-                        )}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
-
-              {/* ADMIN: VIEW ALL APPOINTEES */}
-              {isAdmin && (
-                <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
-                  <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 24 }}>Admin: Registered Appointees</h2>
-                  <div style={{ overflowX: 'auto' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-                      <thead>
-                        <tr style={{ background: '#F9FBFA', borderBottom: '1px solid #eee' }}>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Name</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Email</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th>
-                          <th style={{ padding: 12, textAlign: 'center', fontWeight: 700 }}>Actions</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {teamMembers.map(member => (
-                          <tr key={member.id} style={{ borderBottom: '1px solid #eee' }}>
-                            <td style={{ padding: 12, fontWeight: 700 }}>{member.name}</td>
-                            <td style={{ padding: 12 }}>{member.email}</td>
-                            <td style={{ padding: 12 }}>{member.roleTitle}</td>
-                            <td style={{ padding: 12, textAlign: 'center' }}>
-                              <Btn 
-                                onClick={() => {
-                                  setEditingMember(member);
-                                  setEditName(member.name);
-                                  // Default to growth_lead if roleId is missing from older records
-                                  setEditRoleId(member.roleId || 'growth_lead'); 
-                                }} 
-                                size="sm" 
-                                variant="ghost"
-                                style={{ padding: '6px 12px', fontSize: 12 }}
-                              >
-                                <i className="fas fa-edit"></i> Edit
-                              </Btn>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
-
-              {/* ─── NEW ORGANIZATIONAL STRUCTURE SECTION ─── */}
-              <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
-                <div style={{ marginBottom: 32 }}>
-                  <h2 style={{ fontSize: 24, fontWeight: 800, color: '#0A1F12', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <i className="fas fa-sitemap" style={{ color: '#E8730F' }}></i> Organizational Structure
-                  </h2>
-                  <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', margin: 0 }}>
-                    A lean, high-performance core team driving our strategy, supported by specialist capabilities as we scale.
-                  </p>
-                </div>
-
-                {/* Core Roles */}
-                <h3 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16, textTransform: 'uppercase', letterSpacing: 1 }}>Core Leadership & Execution</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20, marginBottom: 40 }}>
-                  {[
-                    { 
-                      title: 'Founder & CEO / Managing Director', 
-                      dept: 'Leadership', 
-                      icon: 'fa-crown', 
-                      color: '#E8730F', 
-                      bg: '#FFF9E6', 
-                      desc: 'Company vision, strategy, partnerships, fundraising, revenue performance, and building a strong inclusive culture.',
-                      capability: 'B - Entrepreneurship and commercial development: ability to turn an early-stage idea into a viable business model, develop revenue streams and manage limited resources.'
-                    },
-                    { 
-                      title: 'Technical & Product Lead', 
-                      dept: 'Technology', 
-                      icon: 'fa-laptop-code', 
-                      color: '#1B6CA8', 
-                      bg: '#E6F0F9', 
-                      desc: 'Maintaining the web application, managing security and privacy, and turning customer feedback into product improvements.',
-                      capability: 'E - Digital product awareness: enough understanding of technology-enabled businesses to work effectively with developers and improve the StartEasy platform.'
-                    },
-                    { 
-                      title: 'Director - Finance & Administration', 
-                      dept: 'Finance', 
-                      icon: 'fa-coins', 
-                      color: '#8A6828', 
-                      bg: '#F5F0E6', 
-                      desc: 'Manage StartEasy\'s money, plan its finances, and make informed financial decisions. Bookkeeping, budget preparation, financial planning, cash flow management, invoicing, financial reports, and business funding guidance.',
-                      capability: 'D - Financial management: budgeting, pricing services, cash-flow management and understanding unit economics.'
-                    },
-                    { 
-                      title: 'Business Operations & Service Delivery Lead', 
-                      dept: 'Operations', 
-                      icon: 'fa-briefcase', 
-                      color: '#1E7B3C', 
-                      bg: '#EAF7EE', 
-                      desc: 'Managing customer requests end-to-end, developing SOPs, ensuring quality assurance, and coordinating external professionals.',
-                      capability: 'A - Business operations: experience running projects, coordinating services, managing customers and ensuring work is delivered reliably.'
-                    },
-                    { 
-                      title: 'Growth, Sales & Partnerships Lead', 
-                      dept: 'Commercial Growth', 
-                      icon: 'fa-chart-line', 
-                      color: '#B8564F', 
-                      bg: '#FFE8E5', 
-                      desc: 'Acquiring paying customers, recruiting reliable suppliers, testing pricing, and tracking conversions and repeat purchases.',
-                      capability: 'C - Sales, marketing and partnerships: ability to acquire customers, build trust with entrepreneurs and SMEs, negotiate partnerships and generate revenue.'
-                    }
-                  ].map((role, i) => (
-                    <div key={i} style={{ padding: 24, background: '#F9FBFA', border: '1px solid #eee', borderRadius: 12, display: 'flex', flexDirection: 'column' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-                        <div style={{ width: 44, height: 44, borderRadius: 10, background: role.bg, color: role.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>
-                          <i className={`fas ${role.icon}`}></i>
-                        </div>
-                        <div>
-                          <span style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1, color: role.color }}>{role.dept}</span>
-                          <h4 style={{ fontSize: 15, fontWeight: 700, margin: 0, color: '#0A1F12', lineHeight: 1.3 }}>{role.title}</h4>
-                        </div>
-                      </div>
-                      <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.7)', lineHeight: 1.6, margin: '0 0 16px 0', flexGrow: 1 }}>{role.desc}</p>
-                      
-                      <div style={{ background: '#fff', border: '1px dashed #ccc', borderRadius: 8, padding: 12 }}>
-                        <span style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', color: '#666', display: 'block', marginBottom: 4 }}>Key Capability</span>
-                        <p style={{ fontSize: 12.5, color: '#0A1F12', margin: 0, lineHeight: 1.5 }}>{role.capability}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Specialist Support */}
-                <h3 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16, textTransform: 'uppercase', letterSpacing: 1 }}>Specialist Support Capabilities</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16, marginBottom: 40 }}>
-                  {[
-                    { title: 'Compliance, Legal & Regulatory', icon: 'fa-balance-scale', desc: 'Expertise in Zambian business registration, statutory obligations, and regulatory processes.' },
-                    { title: 'Venture Development', icon: 'fa-rocket', desc: 'Guidance on business models, financial projections, operating models, and growth readiness.' },
-                    { title: 'Supplier & Procurement', icon: 'fa-truck-loading', desc: 'Identifying suppliers, assessing reliability, coordinating quotations, and managing enquiries.' }
-                  ].map((spec, i) => (
-                    <div key={i} style={{ padding: 20, background: '#fff', border: '1px dashed #ccc', borderRadius: 8, display: 'flex', gap: 16 }}>
-                      <i className={`fas ${spec.icon}`} style={{ color: '#E8730F', fontSize: 20, marginTop: 4 }}></i>
-                      <div>
-                        <h5 style={{ fontSize: 14, fontWeight: 700, margin: '0 0 6px', color: '#0A1F12' }}>{spec.title}</h5>
-                        <p style={{ fontSize: 12.5, color: 'rgba(10,31,18,0.6)', margin: 0, lineHeight: 1.5 }}>{spec.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Female-Led Vision */}
-                <div style={{ background: 'linear-gradient(135deg, #0A1F12, #123A1F)', padding: 32, borderRadius: 12, color: '#fff' }}>
-                  <h3 style={{ fontSize: 18, fontWeight: 800, color: '#F5A623', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <i className="fas fa-venus"></i> Our Female-Led Team Vision
-                  </h3>
-                  <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.8)', marginBottom: 24, lineHeight: 1.6 }}>
-                    StartEasy is proudly female-led. We believe in a three-dimensional approach to building a genuinely inclusive team:
-                  </p>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
-                    {[
-                      { title: 'Female Leadership', desc: 'A woman holds genuine authority and is visibly responsible for the company\'s direction.' },
-                      { title: 'Meaningful Participation', desc: 'Women have substantive roles across product, operations, tech, and growth—not just honorary titles.' },
-                      { title: 'Credible Governance', desc: 'Clearly documented responsibilities, decision-making authority, compensation, and ownership.' }
-                    ].map((dim, i) => (
-                      <div key={i} style={{ background: 'rgba(255,255,255,0.05)', padding: 16, borderRadius: 8, borderLeft: '3px solid #F5A623' }}>
-                        <h5 style={{ fontSize: 13.5, fontWeight: 700, margin: '0 0 6px', color: '#fff' }}>{dim.title}</h5>
-                        <p style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.5 }}>{dim.desc}</p>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  {/* NEW ADDED TEXT */}
-                  <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.7)', marginTop: 24, marginBottom: 0, lineHeight: 1.6, fontStyle: 'italic', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
-                    A female-led startup does not have to be exclusively female. Men can also contribute valuable technical, operational, or commercial expertise. What matters is that the company's female leadership is genuine and that the team reflects the company's values.
-                  </p>
-                </div>
-              </div>
-
-              {/* TEAM SECTION (MEET THE PEOPLE) */}
-              <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)' }}>
-                <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 24, borderBottom: '2px solid #eee', paddingBottom: 16 }}>Meet the Founding Team</h2>
-                
-                {showPhotoEdit && (
-                  <div style={{ background: '#F9FBFA', padding: 24, borderRadius: 12, marginBottom: 32, border: '1px solid #E8730F', textAlign: 'center' }}>
-                    <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 16, color: '#0A1F12' }}>Upload Profile Picture</h3>
-                    
-                    {photoPreview && (
-                      <div style={{ marginBottom: 16 }}>
-                        <img src={photoPreview} alt="Preview" style={{ width: 100, height: 100, borderRadius: '50%', objectFit: 'cover', margin: '0 auto', border: '3px solid #E8730F' }} />
-                      </div>
-                    )}
-
-                    <input 
-                      type="file" 
-                      accept="image/*" 
-                      onChange={handlePhotoSelect} 
-                      style={{ display: 'block', width: '100%', maxWidth: 300, margin: '0 auto 16px', padding: 10, background: '#fff', border: '1px solid #ccc', borderRadius: 6, fontSize: 13 }} 
-                    />
-                    
-                    <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
-                      <Btn onClick={handleUpdatePhoto} disabled={!photoFile || photoSaving} size="md" variant="primary">
-                        {photoSaving ? <><i className="fas fa-circle-notch spin"></i> Uploading...</> : 'Upload & Save'}
-                      </Btn>
-                      <Btn onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); }} size="md" variant="ghost">
-                        Cancel
-                      </Btn>
-                    </div>
-                  </div>
-                )}
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
-                  
-                  {/* Current User */}
-                  <div style={{ textAlign: 'center', padding: 20, border: '2px solid #E8730F', borderRadius: 12, background: '#FFF9E6', position: 'relative' }}>
-                    <button onClick={() => setShowPhotoEdit(!showPhotoEdit)} style={{ position: 'absolute', top: 10, right: 10, background: 'none', border: 'none', color: '#E8730F', cursor: 'pointer' }} title="Update Photo"><i className="fas fa-camera"></i></button>
-                    <div style={{ width: 88, height: 88, borderRadius: '50%', background: 'linear-gradient(135deg, #1E7B3C, #E8730F)', padding: '4px', margin: '0 auto 12px' }}>
-                      <div style={{ width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden', background: '#fff' }}>
-                        <img src={userData.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.name)}&background=0A1F12&color=fff&size=80`} onError={(e) => handleImageError(e, userData.name)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      </div>
-                    </div>
-                    <h4 style={{ fontSize: 16, fontWeight: 700 }}>{userData.name} (You)</h4>
-                    <p style={{ fontSize: 12, color: '#E8730F', fontWeight: 700, textTransform: 'uppercase' }}>{displayRoleTitle}</p>
-                  </div>
-
-                  {/* Dynamic Team Members */}
-                  {teamMembers.filter(m => m.id !== user.uid).map(member => (
-                    <div key={member.id} style={{ textAlign: 'center', padding: 20, border: '1px solid #eee', borderRadius: 12, position: 'relative' }}>
-                      
-                      {/* SECURITY CHECK: Only render the delete button if the logged-in user is the Admin */}
-                      {isAdmin && (
-                        <button 
-                          onClick={() => handleDeleteMember(member.id, member.name)} 
-                          style={{ position: 'absolute', top: 10, right: 10, background: '#FFE8E5', border: 'none', color: '#B8564F', cursor: 'pointer', borderRadius: '50%', width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center' }} 
-                          title="Remove Member"
-                        >
-                          <i className="fas fa-trash"></i>
-                        </button>
-                      )}
-
-                      <div style={{ width: 88, height: 88, borderRadius: '50%', background: 'linear-gradient(135deg, #1E7B3C, #E8730F)', padding: '4px', margin: '0 auto 12px' }}>
-                        <div style={{ width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden', background: '#fff' }}>
-                          <img src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0A1F12&color=fff&size=80`} onError={(e) => handleImageError(e, member.name)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        </div>
-                      </div>
-                      <h4 style={{ fontSize: 16, fontWeight: 700 }}>{member.name}</h4>
-                      <p style={{ fontSize: 12, color: '#1E7B3C', fontWeight: 700, textTransform: 'uppercase' }}>{member.roleTitle}</p>
-                    </div>
-                  ))}
-
-                  {/* Fallback if no other members exist */}
-                  {teamMembers.length === 0 && userData.email === 'lewismwaba@gmail.com' && (
-                    <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 20, color: 'rgba(10,31,18,0.5)', fontSize: 13, border: '1px dashed #ccc', borderRadius: 12 }}>
-                      Waiting for other team members to complete their onboarding...
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-            
-            {/* HIDDEN DASHBOARD PDF RENDERER */}
-            <div id="dashboard-contract-to-pdf" className="el printable" style={{ display: 'none' }}>
-              <div className="eh">
-                <div><div className="brand">Start<em>Easy Zambia</em></div><div className="sub">Founding Team Engagement</div></div>
-                <div><div className="dt">AGREEMENT OF ENGAGEMENT</div><div className="mt">{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</div></div>
-              </div>
-              
-              <p>This Agreement of Engagement (the "Agreement") is entered into on this {new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })} by and between <strong>StartEasy Zambia</strong> (the "Company") and <strong>{userData.name}</strong> (the "Appointee").</p>
-
-              <h4>1. Appointment and Reporting</h4>
-              <p>The Company hereby appoints the Appointee to the position of <strong>{userData.roleTitle}</strong>. {currentRoleDetails?.reporting || ''}</p>
-
-              <h4>2. Scope of Work and Responsibilities</h4>
-              <p>The Appointee agrees to perform the following duties and responsibilities:</p>
-              <ul>{currentRoleDetails?.responsibilities.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
-
-              <h4>3. Compensation and Benefits</h4>
-              <p>In consideration of the services rendered, the Appointee shall be entitled to the following:</p>
-              <ul>{currentRoleDetails?.compensation.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
-
-              <h4>4. Terms and Conditions</h4>
-              <ul>{currentRoleDetails?.terms.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
-
-              <h4>5. General Provisions</h4>
-              <p><strong>Governing Law:</strong> This Agreement shall be governed by and construed in accordance with the laws of the Republic of Zambia.</p>
-              <p><strong>Entire Agreement:</strong> This Agreement constitutes the entire agreement between the parties and supersedes all prior discussions, understandings, and agreements.</p>
-
-              <h4>6. Appointee Details</h4>
-              <div className="form-grid-2">
-                <span><strong>Full Name:</strong><br/><input className="doc-input-line" value={userData.name} readOnly /></span>
-                <span><strong>Email Address:</strong><br/><input className="doc-input-line" type="email" value={userData.email} readOnly /></span>
-                <span><strong>Phone Number:</strong><br/><input className="doc-input-line" value={userData.phone} readOnly /></span>
-                <span><strong>Physical Location:</strong><br/><input className="doc-input-line" value={userData.location} readOnly /></span>
-              </div>
-
-              <h4>7. Acceptance and Signature</h4>
-              <p>By signing below, the Appointee acknowledges that they have read, understood, and agree to be bound by the terms of this Agreement.</p>
-              
-              <div className="highlight-box">
-                <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                  <i className="fas fa-check-square" style={{ color: '#E8730F', fontSize: 20 }}></i>
-                  <span style={{ fontSize: 13.5, fontWeight: 600 }}>I accept the terms of this agreement.</span>
-                </div>
-              </div>
-              <div className="sign">
-                <div><div className="sigval" style={{ color: '#1B6CA8' }}>Mwaba Lewis</div><div className="lbl">For StartEasy Zambia</div></div>
-                <div><div className="sigval" style={{ color: '#E8730F' }}>{userData.name}</div><div className="lbl">The Appointee</div></div>
-              </div>
-            </div>
-            {/* END HIDDEN DASHBOARD PDF RENDERER */}
-            
-          </div>
-        )}
-
-        {/* ─── ADMIN EDIT MEMBER MODAL ─── */}
-        {editingMember && (
-          <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(10,31,18,0.6)', zIndex: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-            <div className="fadein" style={{ background: '#fff', borderRadius: 16, padding: 32, width: '100%', maxWidth: 500, boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-                <h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', margin: 0 }}>Edit Appointee Role</h2>
-                <button onClick={() => setEditingMember(null)} style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: '#666' }}><i className="fas fa-times"></i></button>
-              </div>
-              
-              <form onSubmit={handleEditMember}>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Full Name</label>
-                <input 
-                  type="text" 
-                  value={editName} 
-                  onChange={e => setEditName(e.target.value)} 
-                  required 
-                  style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} 
-                />
-
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Assigned Role</label>
-                <select 
-                  value={editRoleId} 
-                  onChange={e => setEditRoleId(e.target.value)} 
-                  required 
-                  style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 24, background: '#fff' }}
-                >
-                  <option value="" disabled>Select a role...</option>
-                  {Object.values(ROLES).map(role => (
-                    <option key={role.id} value={role.id}>{role.title}</option>
-                  ))}
-                </select>
-
-                <div style={{ display: 'flex', gap: 12 }}>
-                  <Btn type="submit" disabled={editSaving} variant="primary" style={{ flex: 1 }}>
-                    {editSaving ? <><i className="fas fa-circle-notch spin"></i> Saving...</> : 'Save Changes'}
-                  </Btn>
-                  <Btn type="button" onClick={() => setEditingMember(null)} variant="ghost" style={{ flex: 1 }}>
-                    Cancel
-                  </Btn>
-                </div>
-              </form>
             </div>
           </div>
         )}
+
       </main>
-
-      <footer className="no-print" style={{ background: '#0A1F12', padding: '40px 24px', textAlign: 'center' }}>
-        <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 13 }}>© {new Date().getFullYear()} StartEasy Zambia. All rights reserved.</p>
-      </footer>
     </div>
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
 </script>
 </body>
 </html>
