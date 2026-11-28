@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>StartEasy Zambia | Founding Team Portal</title>
+<title>StartEasy Zambia | Team Portal</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -76,13 +76,11 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--o
 <script type="text/babel" data-presets="react">
 const { useState, useEffect } = React;
 
-// ─── CLOUDINARY CONFIGURATION ──────────────────────
 const CLOUDINARY_CONFIG = {
   cloudName: "dc21o9hz",
   uploadPreset: "starteasy_unsigned" 
 };
 
-// ─── SHARED FIREBASE PROJECT ──────────────────────
 const firebaseConfig = {
   apiKey: "AIzaSyDdEyxvsd2RjgKVYTGYJfYUB_637lV3n5I",
   authDomain: "starteasy-zambia.firebaseapp.com",
@@ -101,9 +99,9 @@ const db = firebase.firestore();
 const fmt = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
 /* ═══════════════════════════════════════════════════════════════════════
-   ROLES
-   Only growth_outreach, growth_client_success and growth_lead commission
-   have been updated. Every other role is exactly as your original.
+   ROLES — original roles preserved. Only growth_outreach,
+   growth_client_success and growth_lead commission updated to align
+   with the signed Contributor Agreement. Separate agreements preserved.
    ═══════════════════════════════════════════════════════════════════════ */
 const ROLES = {
   admin_advisor: {
@@ -337,9 +335,7 @@ const ROLES = {
       "**Termination:** This agreement requires 45 days written notice for termination from either party."
     ]
   },
-  /* ═══════════════════════════════════════════════════════════════════
-     GROWTH & OUTREACH ASSOCIATE — Aligned to signed Contributor Agreement
-     ═══════════════════════════════════════════════════════════════════ */
+  /* ─── REVISED: GROWTH & OUTREACH ASSOCIATE ─── */
   growth_outreach: {
     id: 'growth_outreach',
     legalTitle: 'Team Member',
@@ -386,9 +382,7 @@ const ROLES = {
       "**Separate Agreements:** This engagement is subject to separate agreements which will be executed independently, including but not limited to: a **Payment Agreement** (Clause 2.1 retainer), a **Commission Agreement** (Clause 2.2 referral commissions), and any Bonus Agreement relating to Clauses 2.4 and 2.5."
     ]
   },
-  /* ═══════════════════════════════════════════════════════════════════
-     GROWTH & CLIENT SUCCESS ASSOCIATE — Same legal framework
-     ═══════════════════════════════════════════════════════════════════ */
+  /* ─── REVISED: GROWTH & CLIENT SUCCESS ASSOCIATE ─── */
   growth_client_success: {
     id: 'growth_client_success',
     legalTitle: 'Team Member',
@@ -880,7 +874,6 @@ function App() {
 
   const isAdmin = userData?.email === 'lewismwaba@gmail.com';
   const displayRoleTitle = userData?.email === 'lewismwaba@gmail.com' ? 'Founder & Strategic Sponsor' : userData?.roleTitle;
-  const currentRoleDetails = userData && userData.roleId ? ROLES[userData.roleId] : ROLES['admin_advisor'];
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', width: '100%' }}>
@@ -890,7 +883,7 @@ function App() {
           <div className="logo-group" onClick={() => userData ? setView('dashboard') : resetPortal()}>
             <div className="logo-mark">S</div>
             <div>
-              <div className="logo-text-sub">Founding Team Portal</div>
+              <div className="logo-text-sub">Team Portal</div>
               <div className="logo-text-main">StartEasy Zambia</div>
             </div>
           </div>
@@ -973,10 +966,10 @@ function App() {
               <div style={{ maxWidth: 800, margin: '0 auto' }}>
                 <span style={{ display: 'inline-block', background: 'rgba(232,115,15,0.2)', color: '#F5A623', padding: '6px 16px', borderRadius: 99, fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 24 }}>Official Partner Portal</span>
                 <h1 className="serif" style={{ fontSize: 'clamp(2.5rem,6vw,4rem)', lineHeight: 1.1, marginBottom: 24 }}>
-                  Welcome to the <em style={{ fontStyle: 'italic', color: '#F5A623' }}>Founding Team.</em>
+                  Welcome to the <em style={{ fontStyle: 'italic', color: '#F5A623' }}>Team.</em>
                 </h1>
                 <p style={{ fontSize: 18, lineHeight: 1.7, color: 'rgba(255,255,255,0.8)', marginBottom: 40, maxWidth: 650, margin: '0 auto 40px' }}>
-                  This is a secure portal for shortlisted candidates. If you have received an invitation code, enter it below to review your role brief and execute your formal engagement agreement.
+                  This is a secure portal for team members. If you have received an invitation code, enter it below to review your role brief and execute your formal engagement agreement.
                 </p>
               </div>
             </section>
@@ -1036,7 +1029,7 @@ function App() {
                 <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '32px 24px', textAlign: 'center', width: '100%', maxWidth: 550 }}>
                   <i className="fas fa-desktop" style={{ fontSize: 32, color: '#F5A623', marginBottom: 16 }}></i>
                   <h3 style={{ fontSize: 18, fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 12, color: '#fff' }}>THE DIGITAL PRODUCT</h3>
-                  <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.6 }}>Your launched web app · Customer interface · Digital workflows and features</p>
+                  <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.6 }}>Our launched web app · Customer interface · Digital workflows and features</p>
                 </div>
               </div>
               <div style={{ marginTop: 40, textAlign: 'center', maxWidth: 700, margin: '40px auto 0' }}>
@@ -1114,7 +1107,7 @@ function App() {
           </div>
         )}
 
-        {/* ─── RESOURCES PAGE (original layout, incl. duplicated How We Operate) ─── */}
+        {/* ─── RESOURCES PAGE (original layout, with duplicated How We Operate) ─── */}
         {view === 'resources' && (
           <div className="fadein main-container">
             <div style={{ maxWidth: 900, width: '100%', margin: '0 auto' }}>
@@ -1152,7 +1145,6 @@ function App() {
                 ))}
               </div>
 
-              {/* DUPLICATED HOW WE OPERATE — restored exactly */}
               <div style={{ marginTop: 60 }}>
                 <div style={{ textAlign: 'center', marginBottom: 40 }}>
                   <h2 className="serif" style={{ fontSize: 32, color: '#0A1F12', marginBottom: 16 }}>How We Operate</h2>
@@ -1187,7 +1179,7 @@ function App() {
           </div>
         )}
 
-        {/* ─── BRIEF (original layout, conditional fields for new roles) ─── */}
+        {/* ─── BRIEF ─── */}
         {view === 'brief' && selectedRole && (
           <div className="fadein main-container">
             <div style={{ maxWidth: 850, margin: '0 auto', background: '#fff', padding: '40px 50px', borderRadius: 16, border: '1px solid rgba(10,31,18,0.08)', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
@@ -1444,13 +1436,53 @@ function App() {
           </div>
         )}
 
-        {/* ─── DASHBOARD (original layout preserved) ─── */}
+        {/* ═══════════════════════════════════════════════════════════════
+            DASHBOARD
+            Original sections preserved:
+              • Welcome banner
+              • Founder message / Signed Agreement / IT Setup cards
+              • Remote Workspace
+              • Admin: Upload New Resource
+              • Admin: Invitation Code Entry Logs
+            Restored (as per your original intent — same visual tokens):
+              • Profile Photo update
+              • Organisational Architecture / Structure
+              • Team Members Directory
+              • Admin Edit Member modal (rendered below <main>)
+            ═══════════════════════════════════════════════════════════════ */}
         {view === 'dashboard' && userData && (
           <div className="fadein main-container" style={{ minHeight: '100vh' }}>
             <div style={{ maxWidth: 900, margin: '0 auto', width: '100%' }}>
               <div style={{ background: 'linear-gradient(135deg,#0A1F12,#123A1F)', padding: '40px', borderRadius: 16, textAlign: 'center', marginBottom: 32, color: '#fff' }}>
                 <h1 className="serif" style={{ fontSize: 32, margin: '0 0 12px' }}>Welcome to the Team, {userData.name.split(' ')[0]}!</h1>
                 <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.8)' }}>Role: <strong>{displayRoleTitle}</strong></p>
+              </div>
+
+              {/* PROFILE PHOTO */}
+              <div style={{ background: '#fff', borderRadius: 16, padding: 24, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32, display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
+                <img
+                  src={photoPreview || userData.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.name)}&background=0A1F12&color=fff&size=80`}
+                  onError={(e) => handleImageError(e, userData.name)}
+                  alt={userData.name}
+                  style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', border: '3px solid #F5FAF6' }}
+                />
+                <div style={{ flex: 1, minWidth: 220 }}>
+                  <div style={{ fontSize: 16, fontWeight: 700, color: '#0A1F12' }}>{userData.name}</div>
+                  <div style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)' }}>{displayRoleTitle}</div>
+                  {showPhotoEdit ? (
+                    <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                      <input type="file" accept="image/*" onChange={handlePhotoSelect} style={{ fontSize: 12 }} />
+                      <Btn onClick={handleUpdatePhoto} disabled={photoSaving || !photoFile} size="sm" variant="primary">
+                        {photoSaving ? 'Saving...' : 'Save Photo'}
+                      </Btn>
+                      <Btn onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); }} size="sm" variant="ghost">Cancel</Btn>
+                    </div>
+                  ) : (
+                    <Btn onClick={() => setShowPhotoEdit(true)} size="sm" variant="ghost" style={{ marginTop: 8 }}>
+                      <i className="fas fa-camera"></i> Change Photo
+                    </Btn>
+                  )}
+                </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24, marginBottom: 32 }}>
@@ -1511,6 +1543,102 @@ function App() {
                     </div>
                   ))}
                 </div>
+              </div>
+
+              {/* ORGANISATIONAL ARCHITECTURE / STRUCTURE */}
+              <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0A1F12', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <i className="fas fa-sitemap" style={{ color: '#E8730F' }}></i> Organisational Architecture
+                </h2>
+                <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', marginBottom: 24 }}>
+                  The structure of StartEasy Zambia — from leadership, through functions, to the team on the ground.
+                </p>
+
+                {/* Layer 1: Leadership */}
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 24 }}>
+                  <div style={{ background: '#0A1F12', color: '#fff', borderRadius: 16, padding: '24px 32px', textAlign: 'center', minWidth: 260, maxWidth: 380, boxShadow: '0 10px 30px rgba(10,31,18,0.2)' }}>
+                    <i className="fas fa-crown" style={{ fontSize: 24, color: '#F5A623', marginBottom: 8 }}></i>
+                    <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#F5A623', marginBottom: 4 }}>Leadership</div>
+                    <div style={{ fontSize: 17, fontWeight: 800 }}>Founder & Executive</div>
+                    <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.7)', marginTop: 4 }}>Strategy · Governance · Capital</div>
+                  </div>
+                </div>
+
+                <div style={{ textAlign: 'center', color: 'rgba(10,31,18,0.3)', fontSize: 20, marginBottom: 20 }}><i className="fas fa-arrow-down"></i></div>
+
+                {/* Layer 2: Functions */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginBottom: 24 }}>
+                  {[
+                    { name: 'Growth & Sales', icon: 'fa-chart-line', color: '#E8730F' },
+                    { name: 'Operations', icon: 'fa-cogs', color: '#1E7B3C' },
+                    { name: 'Finance & Admin', icon: 'fa-calculator', color: '#1B6CA8' },
+                    { name: 'Product & Tech', icon: 'fa-code', color: '#8A6828' },
+                  ].map((f) => (
+                    <div key={f.name} style={{ background: '#F9FBFA', border: '1px solid #eee', borderRadius: 12, padding: '16px 14px', textAlign: 'center' }}>
+                      <i className={`fas ${f.icon}`} style={{ fontSize: 20, color: f.color, marginBottom: 6 }}></i>
+                      <div style={{ fontSize: 13, fontWeight: 800, color: '#0A1F12' }}>{f.name}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={{ textAlign: 'center', color: 'rgba(10,31,18,0.3)', fontSize: 20, marginBottom: 20 }}><i className="fas fa-arrow-down"></i></div>
+
+                {/* Layer 3: Team Members */}
+                <div style={{ background: '#F9FBFA', border: '1px solid #eee', borderRadius: 12, padding: '16px 20px', textAlign: 'center' }}>
+                  <i className="fas fa-users" style={{ fontSize: 20, color: '#E8730F', marginBottom: 6 }}></i>
+                  <div style={{ fontSize: 13, fontWeight: 800, color: '#0A1F12' }}>Team Members · Contributors · Appointees</div>
+                  <div style={{ fontSize: 12, color: 'rgba(10,31,18,0.6)', marginTop: 4 }}>{teamMembers.length} active member{teamMembers.length === 1 ? '' : 's'} in the directory below</div>
+                </div>
+              </div>
+
+              {/* TEAM MEMBERS DIRECTORY */}
+              <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0A1F12', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <i className="fas fa-users" style={{ color: '#E8730F' }}></i> Team Members
+                  <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(10,31,18,0.5)' }}>({teamMembers.length})</span>
+                </h2>
+                <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', marginBottom: 24 }}>Everyone with an active invitation and signed agreement.</p>
+
+                {teamMembers.length === 0 ? (
+                  <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', textAlign: 'center', padding: '20px 0' }}>No team members loaded yet.</p>
+                ) : (
+                  <div style={{ display: 'grid', gap: 12 }}>
+                    {teamMembers.map((member) => (
+                      <div key={member.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 16, border: '1px solid #eee', borderRadius: 12, flexWrap: 'wrap', gap: 12 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                          <img
+                            src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0A1F12&color=fff&size=80`}
+                            onError={(e) => handleImageError(e, member.name)}
+                            alt={member.name}
+                            style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #F5FAF6' }}
+                          />
+                          <div>
+                            <div style={{ fontSize: 15, fontWeight: 700, color: '#0A1F12', display: 'flex', alignItems: 'center', gap: 8 }}>
+                              {member.name}
+                              {member.email === 'lewismwaba@gmail.com' && (
+                                <span style={{ fontSize: 10, fontWeight: 700, background: '#FFF9E6', color: '#8A6828', padding: '2px 8px', borderRadius: 99, letterSpacing: '0.05em' }}>ADMIN</span>
+                              )}
+                            </div>
+                            <div style={{ fontSize: 12.5, color: 'rgba(10,31,18,0.6)', marginTop: 2 }}>{member.roleTitle || 'No role assigned'}</div>
+                            <div style={{ fontSize: 11.5, color: 'rgba(10,31,18,0.45)', marginTop: 2 }}>
+                              {member.email}{member.phone ? ` • ${member.phone}` : ''}{member.location ? ` • ${member.location}` : ''}
+                            </div>
+                          </div>
+                        </div>
+                        {isAdmin && member.email !== 'lewismwaba@gmail.com' && (
+                          <div style={{ display: 'flex', gap: 8 }}>
+                            <Btn onClick={() => { setEditingMember(member); setEditName(member.name); setEditRoleId(member.roleId || 'growth_outreach'); }} size="sm" variant="ghost">
+                              <i className="fas fa-pen"></i> Edit
+                            </Btn>
+                            <Btn onClick={() => handleDeleteMember(member.id, member.name)} size="sm" variant="danger">
+                              <i className="fas fa-trash"></i>
+                            </Btn>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {isAdmin && (
