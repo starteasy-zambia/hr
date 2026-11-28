@@ -66,6 +66,14 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 .doc-input-line:focus { background: #fff; border-bottom: 2px solid var(--orange); }
 
 @media (max-width: 600px) { .el { padding: 24px 20px; } .el .eh { flex-direction: column; gap: 12px; } .el .eh .dt, .el .eh .mt { text-align: left; } }
+
+.team-card { position: relative; text-align: center; padding: 24px 20px; background: #F9FBFA; border-radius: 12px; border: 1px solid #eee; transition: all 0.2s; }
+.team-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+.team-avatar-wrap { position: relative; width: 100px; height: 100px; margin: 0 auto 12px; }
+.team-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.team-avatar-edit { position: absolute; bottom: 0; right: 0; width: 32px; height: 32px; border-radius: 50%; background: #E8730F; color: #fff; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 8px rgba(232,115,15,0.4); }
+.team-avatar-edit:hover { background: #F5A623; transform: scale(1.1); }
+.you-badge { display: inline-block; background: #1E7B3C; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -470,7 +478,7 @@ const downloadMockPDF = (filename) => {
 
 const handleImageError = (e, name) => {
   e.target.onerror = null; 
-  e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0A1F12&color=fff&size=80`;
+  e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0A1F12&color=fff&size=120`;
 };
 
 function firebaseErrorMsg(err, context = 'auth') {
@@ -541,6 +549,7 @@ function App() {
   const [photoPreview, setPhotoPreview] = useState('');
   const [showPhotoEdit, setShowPhotoEdit] = useState(false);
   const [photoSaving, setPhotoSaving] = useState(false);
+  const [photoTargetUid, setPhotoTargetUid] = useState(null);
 
   const [uploadingRes, setUploadingRes] = useState(false);
   const [resTitle, setResTitle] = useState('');
@@ -600,6 +609,14 @@ function App() {
     return () => { unsubTeam(); unsubRes(); unsubLogs(); };
   }, [userData]);
 
+  // Open photo editor for a specific member
+  const openPhotoEditor = (targetUid) => {
+    setPhotoTargetUid(targetUid);
+    setPhotoFile(null);
+    setPhotoPreview('');
+    setShowPhotoEdit(true);
+  };
+
   const handlePhotoSelect = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -609,7 +626,7 @@ function App() {
   };
 
   const handleUpdatePhoto = async () => {
-    if (!user || !photoFile) return;
+    if (!photoFile || !photoTargetUid) return;
     setPhotoSaving(true);
     try {
       const formData = new FormData();
@@ -619,9 +636,14 @@ function App() {
       if (!response.ok) { const errorData = await response.json().catch(() => null); throw new Error(errorData?.error?.message || `Upload failed with status ${response.status}`); }
       const data = await response.json();
       if (data.secure_url) {
-        await db.collection('se_appointees').doc(user.uid).update({ photoUrl: data.secure_url });
-        setUserData(prev => ({ ...prev, photoUrl: data.secure_url }));
-        setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview('');
+        await db.collection('se_appointees').doc(photoTargetUid).update({ photoUrl: data.secure_url });
+        // Update local teamMembers list immediately
+        setTeamMembers(prev => prev.map(m => m.id === photoTargetUid ? { ...m, photoUrl: data.secure_url } : m));
+        // If updating own profile, also update userData
+        if (photoTargetUid === user.uid) {
+          setUserData(prev => ({ ...prev, photoUrl: data.secure_url }));
+        }
+        setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null);
       } else throw new Error(data.error?.message || "Failed to get secure URL from Cloudinary");
     } catch (e) {
       const msg = e.message === 'Failed to fetch' ? 'Network error. Please check your internet connection and try again.' : e.message;
@@ -749,7 +771,7 @@ function App() {
     setForm({name:'', email:'', phone:'', location:''}); setAgreed(false); setError(''); setCodeError('');
     setItRequest(''); setItRequestSent(false); setAuthPassword(''); setAuthConfirmPassword(''); setAuthError('');
     setLoginEmail(''); setLoginPassword(''); setResetEmail(''); setResetSent(false);
-    setIsMenuOpen(false); setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview('');
+    setIsMenuOpen(false); setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null);
     setMissingProfile(false); setIsDownloading(false); window.scrollTo(0, 0);
   };
 
@@ -1485,40 +1507,58 @@ function App() {
 
               {/* ─── TEAM MEMBERS SECTION ─── */}
               <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
+                <div style={{ marginBottom: 24 }}>
                   <h2 style={{ fontSize: 24, fontWeight: 800, color: '#0A1F12', margin: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
                     <i className="fas fa-users" style={{ color: '#E8730F' }}></i> Team Members
                   </h2>
-                  <Btn onClick={() => setShowPhotoEdit(true)} size="md" variant="ghost">
-                    <i className="fas fa-camera"></i> Update My Photo
-                  </Btn>
+                  <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', margin: '8px 0 0' }}>
+                    Click the camera icon on your own card to upload or update your profile photo.
+                  </p>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 24 }}>
-                  {teamMembers.map(member => (
-                    <div key={member.id} style={{ textAlign: 'center', padding: 20, background: '#F9FBFA', borderRadius: 12, border: '1px solid #eee', transition: 'all 0.2s' }}>
-                      <img
-                        src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0A1F12&color=fff&size=120`}
-                        alt={member.name}
-                        onError={(e) => handleImageError(e, member.name)}
-                        style={{ width: 100, height: 100, borderRadius: '50%', objectFit: 'cover', border: '4px solid #fff', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', marginBottom: 12 }}
-                      />
-                      <h4 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{member.name}</h4>
-                      <p style={{ fontSize: 12, color: '#E8730F', fontWeight: 600, margin: 0, lineHeight: 1.4 }}>
-                        {member.email === 'lewismwaba@gmail.com' ? 'Founder & Strategic Sponsor' : member.roleTitle}
-                      </p>
-                      {isAdmin && member.id !== userData?.uid && (
-                        <Btn
-                          onClick={() => handleDeleteMember(member.id, member.name)}
-                          size="sm"
-                          variant="danger"
-                          style={{ marginTop: 12, padding: '6px 12px', fontSize: 11 }}
-                        >
-                          <i className="fas fa-user-minus"></i> Remove
-                        </Btn>
-                      )}
-                    </div>
-                  ))}
+                  {teamMembers.map(member => {
+                    const isMe = member.id === user.uid;
+                    const canEdit = isMe || isAdmin;
+                    return (
+                      <div key={member.id} className="team-card">
+                        <div className="team-avatar-wrap">
+                          <img
+                            src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0A1F12&color=fff&size=120`}
+                            alt={member.name}
+                            onError={(e) => handleImageError(e, member.name)}
+                            className="team-avatar"
+                          />
+                          {canEdit && (
+                            <div
+                              className="team-avatar-edit"
+                              title={isMe ? 'Update your photo' : 'Update this member\'s photo'}
+                              onClick={() => openPhotoEditor(member.id)}
+                            >
+                              <i className="fas fa-camera"></i>
+                            </div>
+                          )}
+                        </div>
+                        <h4 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>
+                          {member.name}
+                          {isMe && <span className="you-badge">You</span>}
+                        </h4>
+                        <p style={{ fontSize: 12, color: '#E8730F', fontWeight: 600, margin: 0, lineHeight: 1.4 }}>
+                          {member.email === 'lewismwaba@gmail.com' ? 'Founder & Strategic Sponsor' : member.roleTitle}
+                        </p>
+                        {isAdmin && !isMe && (
+                          <Btn
+                            onClick={() => handleDeleteMember(member.id, member.name)}
+                            size="sm"
+                            variant="danger"
+                            style={{ marginTop: 12, padding: '6px 12px', fontSize: 11 }}
+                          >
+                            <i className="fas fa-user-minus"></i> Remove
+                          </Btn>
+                        )}
+                      </div>
+                    );
+                  })}
                   {teamMembers.length === 0 && (
                     <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 40, color: 'rgba(10,31,18,0.5)' }}>
                       <i className="fas fa-users-slash" style={{ fontSize: 48, marginBottom: 16, opacity: 0.3 }}></i>
@@ -1591,7 +1631,9 @@ function App() {
         {showPhotoEdit && (
           <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 20 }}>
             <div style={{ background: '#fff', borderRadius: 16, padding: 32, maxWidth: 400, width: '100%' }}>
-              <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16, color: '#0A1F12' }}>Update Profile Photo</h3>
+              <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16, color: '#0A1F12' }}>
+                {photoTargetUid === user.uid ? 'Update Your Photo' : 'Update Member Photo'}
+              </h3>
               <div style={{ textAlign: 'center', marginBottom: 20 }}>
                 {photoPreview ? (
                   <img src={photoPreview} alt="Preview" style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', margin: '0 auto 16px', border: '4px solid #E8730F' }} />
@@ -1603,7 +1645,7 @@ function App() {
                 <input type="file" accept="image/*" onChange={handlePhotoSelect} style={{ width: '100%', padding: 10, border: '1px solid #ccc', borderRadius: 8 }} />
               </div>
               <div style={{ display: 'flex', gap: 12 }}>
-                <Btn onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); }} variant="ghost" style={{ flex: 1 }}>Cancel</Btn>
+                <Btn onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null); }} variant="ghost" style={{ flex: 1 }}>Cancel</Btn>
                 <Btn onClick={handleUpdatePhoto} disabled={!photoFile || photoSaving} variant="primary" style={{ flex: 1 }}>
                   {photoSaving ? 'Saving...' : 'Save Photo'}
                 </Btn>
