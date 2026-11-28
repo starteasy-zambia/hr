@@ -20,7 +20,7 @@ html, body { overflow-x: hidden; width: 100%; margin: 0; padding: 0; box-sizing:
 *, *::before, *::after { box-sizing: inherit; }
 body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; background: var(--light); color: var(--forest); }
 .serif { font-family: 'Playfair Display', Georgia, serif; }
-input:focus, textarea:focus { outline: none; border-color: var(--orange) !important; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--orange) !important; }
 .fadein { animation: fi .4s cubic-bezier(.22,.61,.36,1) both; }
 @keyframes fi { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .spin { animation: spin 1s linear infinite; display: inline-block; }
@@ -34,7 +34,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 .logo-text-main { font-size: 16px; font-weight: 700; color: #fff; }
 
 .menu-toggle { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; padding: 4px; }
-.nav-menu { position: absolute; top: 70px; right: 24px; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 250px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(10,31,18,0.1); }
+.nav-menu { position: absolute; top: 70px; right: 24px; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 250px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(10,31,18,0.1); z-index: 200; }
 .nav-item { padding: 14px 20px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; color: #0A1F12; text-decoration: none; border-bottom: 1px solid #eee; transition: background 0.2s; cursor: pointer; }
 .nav-item:hover { background: #F5FAF6; }
 .nav-item:last-child { border-bottom: none; color: #B8564F; }
@@ -102,10 +102,9 @@ const fmt = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>
 
 /* ═══════════════════════════════════════════════════════════════════════
    ── ROLES OBJECT ──
-   The `growth_outreach` and `growth_client_success` roles have been
-   fully re-aligned to match the signed "Growth Associate Contributor
-   Agreement" while preserving all "separate agreement" references
-   (Payment, Commission, Bonus, Equity, Shareholder).
+   growth_outreach & growth_client_success fully aligned to the signed
+   "Growth Associate Contributor Agreement" while preserving all
+   "separate agreement" references (Payment, Commission, Bonus).
    ═══════════════════════════════════════════════════════════════════════ */
 const ROLES = {
   admin_advisor: {
@@ -340,10 +339,7 @@ const ROLES = {
     ]
   },
   /* ═══════════════════════════════════════════════════════════════════
-     REVISED: GROWTH & OUTREACH ASSOCIATE
-     Fully aligned to the signed Contributor Agreement (Gemma Lwizi)
-     All "separate agreement" references preserved:
-     Payment Agreement, Commission Agreement, Bonus Agreement
+     GROWTH & OUTREACH ASSOCIATE — Aligned to signed Contributor Agreement
      ═══════════════════════════════════════════════════════════════════ */
   growth_outreach: {
     id: 'growth_outreach',
@@ -392,9 +388,7 @@ const ROLES = {
     ]
   },
   /* ═══════════════════════════════════════════════════════════════════
-     REVISED: GROWTH & CLIENT SUCCESS ASSOCIATE
-     Aligned to the same legal framework as the Contributor Agreement.
-     All "separate agreement" references preserved.
+     GROWTH & CLIENT SUCCESS ASSOCIATE — Same legal framework
      ═══════════════════════════════════════════════════════════════════ */
   growth_client_success: {
     id: 'growth_client_success',
@@ -443,12 +437,6 @@ const ROLES = {
     ]
   }
 };
-
-/* ═══════════════════════════════════════════════════════════════════════
-   ── RENDER HELPERS FOR NEW SECTIONS ──
-   The brief view needs to conditionally render the new fields:
-   authorityScope, exclusions, and legalTitle.
-   ═══════════════════════════════════════════════════════════════════════ */
 
 const LIVE_CODES = {
   'INV-ADM-3T7W': 'admin_advisor',
@@ -1049,7 +1037,7 @@ function App() {
                 <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '32px 24px', textAlign: 'center', width: '100%', maxWidth: 550 }}>
                   <i className="fas fa-desktop" style={{ fontSize: 32, color: '#F5A623', marginBottom: 16 }}></i>
                   <h3 style={{ fontSize: 18, fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: 12, color: '#fff' }}>THE DIGITAL PRODUCT</h3>
-                  <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.6 }}>Your launched web app · Customer interface · Digital workflows and features</p>
+                  <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.6 }}>Our launched web app · Customer interface · Digital workflows and features</p>
                 </div>
               </div>
               <div style={{ marginTop: 40, textAlign: 'center', maxWidth: 700, margin: '40px auto 0' }}>
@@ -1127,7 +1115,7 @@ function App() {
           </div>
         )}
 
-        {/* ─── DYNAMIC RESOURCES PAGE ─── */}
+        {/* ─── RESOURCES PAGE ─── */}
         {view === 'resources' && (
           <div className="fadein main-container">
             <div style={{ maxWidth: 900, width: '100%', margin: '0 auto' }}>
@@ -1148,7 +1136,7 @@ function App() {
                     <Btn onClick={() => downloadMockPDF(doc.title)} size="md" variant="ghost"><i className="fas fa-download"></i> Download</Btn>
                   </div>
                 ))}
-                {resources.map((doc, i) => (
+                {resources.map((doc) => (
                   <div key={doc.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 24, background: '#fff', border: '1px solid #eee', borderRadius: 12, flexWrap: 'wrap', gap: 16 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                       <div style={{ width: 48, height: 48, borderRadius: 10, background: '#F5FAF6', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}><i className="fas fa-file-pdf"></i></div>
@@ -1168,7 +1156,7 @@ function App() {
           </div>
         )}
 
-        {/* ─── BRIEF (REVISED: renders authorityScope, exclusions, legalTitle) ─── */}
+        {/* ─── BRIEF ─── */}
         {view === 'brief' && selectedRole && (
           <div className="fadein main-container">
             <div style={{ maxWidth: 850, margin: '0 auto', background: '#fff', padding: '40px 50px', borderRadius: 16, border: '1px solid rgba(10,31,18,0.08)', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
@@ -1184,8 +1172,6 @@ function App() {
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 32 }}>
-
-                {/* Authority Scope */}
                 {selectedRole.authorityScope && (
                   <div>
                     <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-key" style={{ color: '#1B6CA8', marginRight: 8 }}></i> Authority Scope</h4>
@@ -1194,8 +1180,6 @@ function App() {
                     </ul>
                   </div>
                 )}
-
-                {/* Exclusions */}
                 {selectedRole.exclusions && (
                   <div>
                     <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-ban" style={{ color: '#B8564F', marginRight: 8 }}></i> Exclusions — You Shall Not</h4>
@@ -1204,7 +1188,6 @@ function App() {
                     </ul>
                   </div>
                 )}
-
                 <div>
                   <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-list-check" style={{ color: '#E8730F', marginRight: 8 }}></i> Specific Duties & Responsibilities</h4>
                   <ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 20, margin: 0, lineHeight: 1.7 }}>
@@ -1312,7 +1295,7 @@ function App() {
           </div>
         )}
 
-        {/* ─── CONTRACT SIGNED (POST-SIGNATURE & PDF) ─── */}
+        {/* ─── CONTRACT SIGNED (POST-SIGNATURE) ─── */}
         {view === 'contract-signed' && selectedRole && (
           <div className="fadein main-container">
             <div className="no-print" style={{ maxWidth: 850, width: '100%', background: '#fff', padding: 40, borderRadius: 16, marginBottom: 24 }}>
@@ -1434,11 +1417,41 @@ function App() {
         {view === 'dashboard' && userData && (
           <div className="fadein main-container" style={{ minHeight: '100vh' }}>
             <div style={{ maxWidth: 900, margin: '0 auto', width: '100%' }}>
+
+              {/* WELCOME BANNER */}
               <div style={{ background: 'linear-gradient(135deg,#0A1F12,#123A1F)', padding: '40px', borderRadius: 16, textAlign: 'center', marginBottom: 32, color: '#fff' }}>
                 <h1 className="serif" style={{ fontSize: 32, margin: '0 0 12px' }}>Welcome to the Team, {userData.name.split(' ')[0]}!</h1>
                 <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.8)' }}>Role: <strong>{displayRoleTitle}</strong></p>
               </div>
 
+              {/* MY PROFILE PHOTO */}
+              <div style={{ background: '#fff', borderRadius: 16, padding: 24, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32, display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
+                <img
+                  src={photoPreview || userData.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.name)}&background=0A1F12&color=fff&size=80`}
+                  onError={(e) => handleImageError(e, userData.name)}
+                  alt={userData.name}
+                  style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', border: '3px solid #F5FAF6' }}
+                />
+                <div style={{ flex: 1, minWidth: 220 }}>
+                  <div style={{ fontSize: 16, fontWeight: 700, color: '#0A1F12' }}>{userData.name}</div>
+                  <div style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)' }}>{displayRoleTitle}</div>
+                  {showPhotoEdit ? (
+                    <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                      <input type="file" accept="image/*" onChange={handlePhotoSelect} style={{ fontSize: 12 }} />
+                      <Btn onClick={handleUpdatePhoto} disabled={photoSaving || !photoFile} size="sm" variant="primary">
+                        {photoSaving ? 'Saving...' : 'Save Photo'}
+                      </Btn>
+                      <Btn onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); }} size="sm" variant="ghost">Cancel</Btn>
+                    </div>
+                  ) : (
+                    <Btn onClick={() => setShowPhotoEdit(true)} size="sm" variant="ghost" style={{ marginTop: 8 }}>
+                      <i className="fas fa-camera"></i> Change Photo
+                    </Btn>
+                  )}
+                </div>
+              </div>
+
+              {/* QUICK CARDS */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24, marginBottom: 32 }}>
                 <div style={{ background: '#0A1F12', borderRadius: 16, padding: 32, color: '#fff' }}>
                   <h3 className="serif" style={{ fontSize: 22, color: '#F5A623', marginBottom: 12 }}>Message from the Founder</h3>
@@ -1471,6 +1484,7 @@ function App() {
                 </div>
               </div>
 
+              {/* REMOTE WORKSPACE */}
               <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', boxShadow: '0 10px 30px rgba(0,0,0,0.03)', width: '100%', marginBottom: 32 }}>
                 <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0A1F12', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12 }}>
                   <i className="fas fa-laptop-code" style={{ color: '#E8730F' }}></i> Your Remote Workspace
@@ -1499,6 +1513,65 @@ function App() {
                 </div>
               </div>
 
+              {/* TEAM MEMBERS DIRECTORY */}
+              <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0A1F12', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <i className="fas fa-users" style={{ color: '#E8730F' }}></i> Team Members Directory
+                  <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(10,31,18,0.5)' }}>({teamMembers.length})</span>
+                </h2>
+                {teamMembers.length === 0 ? (
+                  <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', textAlign: 'center', padding: '20px 0' }}>No team members loaded yet.</p>
+                ) : (
+                  <div style={{ display: 'grid', gap: 12 }}>
+                    {teamMembers.map((member) => (
+                      <div key={member.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 16, border: '1px solid #eee', borderRadius: 10, flexWrap: 'wrap', gap: 12 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                          <img
+                            src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0A1F12&color=fff&size=80`}
+                            onError={(e) => handleImageError(e, member.name)}
+                            alt={member.name}
+                            style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #F5FAF6' }}
+                          />
+                          <div>
+                            <div style={{ fontSize: 15, fontWeight: 700, color: '#0A1F12' }}>
+                              {member.name}
+                              {member.email === 'lewismwaba@gmail.com' && (
+                                <span style={{ marginLeft: 8, fontSize: 10, fontWeight: 700, background: '#FFF9E6', color: '#8A6828', padding: '2px 8px', borderRadius: 99, letterSpacing: '0.05em' }}>ADMIN</span>
+                              )}
+                            </div>
+                            <div style={{ fontSize: 12.5, color: 'rgba(10,31,18,0.6)', marginTop: 2 }}>{member.roleTitle || 'No role assigned'}</div>
+                            <div style={{ fontSize: 11.5, color: 'rgba(10,31,18,0.45)', marginTop: 2 }}>
+                              {member.email} {member.phone ? `• ${member.phone}` : ''} {member.location ? `• ${member.location}` : ''}
+                            </div>
+                          </div>
+                        </div>
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          {isAdmin && member.email !== 'lewismwaba@gmail.com' && (
+                            <>
+                              <Btn
+                                onClick={() => { setEditingMember(member); setEditName(member.name); setEditRoleId(member.roleId || 'growth_outreach'); }}
+                                size="sm"
+                                variant="ghost"
+                              >
+                                <i className="fas fa-pen"></i> Edit
+                              </Btn>
+                              <Btn
+                                onClick={() => handleDeleteMember(member.id, member.name)}
+                                size="sm"
+                                variant="danger"
+                              >
+                                <i className="fas fa-trash"></i>
+                              </Btn>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* ADMIN UPLOAD */}
               {isAdmin && (
                 <div style={{ background: '#FFF9E6', borderRadius: 16, padding: 32, border: '1px solid #F0E0A0', marginBottom: 32 }}>
                   <h2 style={{ fontSize: 20, fontWeight: 800, color: '#8A6828', marginBottom: 8 }}><i className="fas fa-cloud-upload-alt"></i> Admin: Upload New Resource</h2>
@@ -1510,6 +1583,68 @@ function App() {
                   </form>
                 </div>
               )}
+
+              {/* ADMIN: INVITE CODE LOGS */}
+              {isAdmin && (
+                <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
+                  <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0A1F12', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <i className="fas fa-clipboard-list" style={{ color: '#E8730F' }}></i> Admin: Invitation Code Entry Logs
+                  </h2>
+                  {inviteLogs.length === 0 ? (
+                    <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', textAlign: 'center', padding: '20px 0' }}>No code entries logged yet.</p>
+                  ) : (
+                    <div style={{ overflowX: 'auto' }}>
+                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+                        <thead>
+                          <tr style={{ background: '#F9FBFA', borderBottom: '1px solid #eee' }}>
+                            <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Code</th>
+                            <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th>
+                            <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Timestamp</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {inviteLogs.map((log) => (
+                            <tr key={log.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
+                              <td style={{ padding: 12, fontFamily: 'monospace', fontWeight: 600 }}>{log.code}</td>
+                              <td style={{ padding: 12 }}>{log.roleTitle}</td>
+                              <td style={{ padding: 12, color: 'rgba(10,31,18,0.6)' }}>
+                                {log.timestamp?.toDate ? log.timestamp.toDate().toLocaleString('en-GB') : '—'}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              )}
+
+            </div>
+          </div>
+        )}
+
+        {/* ─── ADMIN: EDIT MEMBER MODAL ─── */}
+        {editingMember && (
+          <div style={{ position: 'fixed', inset: 0, background: 'rgba(10,31,18,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 999, padding: 16 }}>
+            <div className="fadein" style={{ background: '#fff', borderRadius: 16, padding: 32, maxWidth: 480, width: '100%' }}>
+              <h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', margin: '0 0 8px' }}>Edit Team Member</h2>
+              <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', marginBottom: 20 }}>Update name and role assignment.</p>
+              <form onSubmit={handleEditMember}>
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6 }}>Full Name</label>
+                <input type="text" value={editName} onChange={e => setEditName(e.target.value)} required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} />
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6 }}>Role</label>
+                <select value={editRoleId} onChange={e => setEditRoleId(e.target.value)} required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 20 }}>
+                  {Object.values(ROLES).map(r => (
+                    <option key={r.id} value={r.id}>{r.title}</option>
+                  ))}
+                </select>
+                <div style={{ display: 'flex', gap: 12 }}>
+                  <Btn type="submit" disabled={editSaving} variant="primary" style={{ flex: 1 }}>
+                    {editSaving ? 'Saving...' : 'Save Changes'}
+                  </Btn>
+                  <Btn type="button" onClick={() => setEditingMember(null)} variant="ghost" style={{ flex: 1 }}>Cancel</Btn>
+                </div>
+              </form>
             </div>
           </div>
         )}
