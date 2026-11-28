@@ -1342,38 +1342,9 @@ function App() {
         {view === 'dashboard' && userData && (
           <div className="fadein main-container" style={{ minHeight: '100vh' }}>
             <div style={{ maxWidth: 900, margin: '0 auto', width: '100%' }}>
-
-              {/* WELCOME BANNER */}
               <div style={{ background: 'linear-gradient(135deg,#0A1F12,#123A1F)', padding: '40px', borderRadius: 16, textAlign: 'center', marginBottom: 32, color: '#fff' }}>
                 <h1 className="serif" style={{ fontSize: 32, margin: '0 0 12px' }}>Welcome to the Team, {userData.name.split(' ')[0]}!</h1>
                 <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.8)' }}>Role: <strong>{displayRoleTitle}</strong></p>
-              </div>
-
-              {/* MY PROFILE PHOTO (restored) */}
-              <div style={{ background: '#fff', borderRadius: 16, padding: 24, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32, display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
-                <img
-                  src={photoPreview || userData.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.name)}&background=0A1F12&color=fff&size=80`}
-                  onError={(e) => handleImageError(e, userData.name)}
-                  alt={userData.name}
-                  style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', border: '3px solid #F5FAF6' }}
-                />
-                <div style={{ flex: 1, minWidth: 220 }}>
-                  <div style={{ fontSize: 16, fontWeight: 700, color: '#0A1F12' }}>{userData.name}</div>
-                  <div style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)' }}>{displayRoleTitle}</div>
-                  {showPhotoEdit ? (
-                    <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-                      <input type="file" accept="image/*" onChange={handlePhotoSelect} style={{ fontSize: 12 }} />
-                      <Btn onClick={handleUpdatePhoto} disabled={photoSaving || !photoFile} size="sm" variant="primary">
-                        {photoSaving ? 'Saving...' : 'Save Photo'}
-                      </Btn>
-                      <Btn onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); }} size="sm" variant="ghost">Cancel</Btn>
-                    </div>
-                  ) : (
-                    <Btn onClick={() => setShowPhotoEdit(true)} size="sm" variant="ghost" style={{ marginTop: 8 }}>
-                      <i className="fas fa-camera"></i> Change Photo
-                    </Btn>
-                  )}
-                </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24, marginBottom: 32 }}>
@@ -1436,57 +1407,6 @@ function App() {
                 </div>
               </div>
 
-              {/* TEAM MEMBERS DIRECTORY (restored) */}
-              <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
-                <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0A1F12', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <i className="fas fa-users" style={{ color: '#E8730F' }}></i> Team Members
-                  <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(10,31,18,0.5)' }}>({teamMembers.length})</span>
-                </h2>
-                <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', marginBottom: 24 }}>Everyone with an active invitation and signed agreement.</p>
-
-                {teamMembers.length === 0 ? (
-                  <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', textAlign: 'center', padding: '20px 0' }}>No team members loaded yet.</p>
-                ) : (
-                  <div style={{ display: 'grid', gap: 12 }}>
-                    {teamMembers.map((member) => (
-                      <div key={member.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 16, border: '1px solid #eee', borderRadius: 12, flexWrap: 'wrap', gap: 12 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                          <img
-                            src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0A1F12&color=fff&size=80`}
-                            onError={(e) => handleImageError(e, member.name)}
-                            alt={member.name}
-                            style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #F5FAF6' }}
-                          />
-                          <div>
-                            <div style={{ fontSize: 15, fontWeight: 700, color: '#0A1F12', display: 'flex', alignItems: 'center', gap: 8 }}>
-                              {member.name}
-                              {member.email === 'lewismwaba@gmail.com' && (
-                                <span style={{ fontSize: 10, fontWeight: 700, background: '#FFF9E6', color: '#8A6828', padding: '2px 8px', borderRadius: 99, letterSpacing: '0.05em' }}>ADMIN</span>
-                              )}
-                            </div>
-                            <div style={{ fontSize: 12.5, color: 'rgba(10,31,18,0.6)', marginTop: 2 }}>{member.roleTitle || 'No role assigned'}</div>
-                            <div style={{ fontSize: 11.5, color: 'rgba(10,31,18,0.45)', marginTop: 2 }}>
-                              {member.email}{member.phone ? ` • ${member.phone}` : ''}{member.location ? ` • ${member.location}` : ''}
-                            </div>
-                          </div>
-                        </div>
-                        {isAdmin && member.email !== 'lewismwaba@gmail.com' && (
-                          <div style={{ display: 'flex', gap: 8 }}>
-                            <Btn onClick={() => { setEditingMember(member); setEditName(member.name); setEditRoleId(member.roleId || 'growth_outreach'); }} size="sm" variant="ghost">
-                              <i className="fas fa-pen"></i> Edit
-                            </Btn>
-                            <Btn onClick={() => handleDeleteMember(member.id, member.name)} size="sm" variant="danger">
-                              <i className="fas fa-trash"></i>
-                            </Btn>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* ADMIN UPLOAD */}
               {isAdmin && (
                 <div style={{ background: '#FFF9E6', borderRadius: 16, padding: 32, border: '1px solid #F0E0A0', marginBottom: 32 }}>
                   <h2 style={{ fontSize: 20, fontWeight: 800, color: '#8A6828', marginBottom: 8 }}><i className="fas fa-cloud-upload-alt"></i> Admin: Upload New Resource</h2>
@@ -1499,7 +1419,6 @@ function App() {
                 </div>
               )}
 
-              {/* ADMIN: VIEW LOGS */}
               {isAdmin && (
                 <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
                   <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 24 }}>Admin: Code Entry Logs</h2>
@@ -1532,7 +1451,6 @@ function App() {
                 </div>
               )}
 
-              {/* ADMIN: VIEW ALL APPOINTEES */}
               {isAdmin && (
                 <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
                   <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 24 }}>Admin: Registered Appointees</h2>
@@ -1565,7 +1483,6 @@ function App() {
                 </div>
               )}
 
-              {/* ORGANIZATIONAL STRUCTURE (your original) */}
               <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
                 <div style={{ marginBottom: 32 }}>
                   <h2 style={{ fontSize: 24, fontWeight: 800, color: '#0A1F12', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 12 }}>
