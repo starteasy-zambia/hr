@@ -363,7 +363,7 @@ const ROLES = {
   }
 };
 
-// New code system: SE-<CAT>-<YY>-<RAND4>, one code per seat
+// Private code map — never rendered in the UI
 const LIVE_CODES = {
   'SE-FSB-26-A7K2': 'founder_cso',
   'SE-FSB-26-B4M9': 'founder_cco',
@@ -423,34 +423,7 @@ function firebaseErrorMsg(err, context = 'auth') {
   return (err && err.message) || "Something went wrong. Please try again.";
 }
 
-const compressImage = (file) => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = (event) => {
-      const img = new Image();
-      img.src = event.target.result;
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const MAX_WIDTH = 400; const MAX_HEIGHT = 400;
-        let width = img.width; let height = img.height;
-        if (width > height) { if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; } }
-        else { if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; } }
-        canvas.width = width; canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
-        canvas.toBlob((blob) => {
-          if (blob) { const newFile = new File([blob], file.name, { type: 'image/jpeg', lastModified: Date.now() }); resolve(newFile); }
-          else reject(new Error("Canvas to Blob failed"));
-        }, 'image/jpeg', 0.8);
-      };
-      img.onerror = (err) => reject(err);
-    };
-    reader.onerror = (err) => reject(err);
-  });
-};
-
-// ───────────────────────── PLAIN-ENGLISH LETTER OF OFFER RENDERER ─────────────────────────
+// ───────────────────────── PLAIN-ENGLISH LETTER OF OFFER ─────────────────────────
 function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, onAccept, readonly = false }) {
   const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
   return (
@@ -482,9 +455,7 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
       <h4>2. Your Pay</h4>
       <p>You are paid <strong>only when you are assigned to an active project or client engagement</strong>. If there is no active project or engagement, no pay is due. How long a project takes depends on its scope and what the client needs.</p>
       <p>Your pay package for this role is:</p>
-      <ul>
-        {role.compensation.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}
-      </ul>
+      <ul>{role.compensation.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
       <p><strong>Payment mechanics:</strong> StartEasy Zambia charges clients a commencement fee when an engagement starts (usually 30% of the total fee), with the balance on completion. The Monthly Delivery Incentive and New Client Bonus come from that commencement fee. Project Pay and the Delivery Incentive are calculated monthly and paid <strong>in arrears</strong>, and stop when the project ends. Project and success fees are paid within <strong>7 days</strong> of us receiving the client’s money.</p>
       <p><strong>Currency:</strong> All amounts are stated and payable in <strong>USD</strong> unless agreed otherwise in writing. Where a Kwacha equivalent is shown or requested, it uses the <strong>prevailing Bank of Zambia mid-rate on the day of payment</strong>.</p>
       <p><strong>Splitting the 15% success fee:</strong> When a success fee is earned, it is shared between winning the business (origination) and delivering the work (delivery), based on contribution, as agreed in writing for each engagement. The total is still 15% — it is just divided fairly.</p>
@@ -732,17 +703,14 @@ function App() {
 
   const handleLogout = async () => { await auth.signOut(); resetPortal(); };
 
+  // Secure validation: never reveals the code format or any live code
   const validateCode = async () => {
     setCodeError('');
     const codeUpper = inviteCode.trim().toUpperCase();
-    const codePattern = /^SE-(FSB|EXL|CCG|DOP|FNA|DGT)-\d{2}-[A-Z0-9]{4}$/;
-    if (!codePattern.test(codeUpper)) {
-      setCodeError('Invalid code format. Use the code exactly as sent to you (e.g. SE-EXL-26-D8R5).');
-      return;
-    }
+    if (!codeUpper) { setCodeError('Please enter your invitation code.'); return; }
     const roleId = LIVE_CODES[codeUpper];
     if (!roleId || !ROLES[roleId]) {
-      setCodeError('This invitation code is invalid, expired, or has been revoked. Please contact StartEasy Zambia Admin.');
+      setCodeError('Invalid or expired invitation code. Please contact StartEasy Zambia Admin.');
       return;
     }
     const role = ROLES[roleId];
@@ -754,7 +722,6 @@ function App() {
     } catch (e) { console.warn("Log failed", e); }
   };
 
-  // Validate required fields + legal name before generating the Letter of Offer
   const goToLetter = () => {
     setError('');
     if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.location.trim()) {
@@ -904,7 +871,7 @@ function App() {
               <div style={{ maxWidth: 450, margin: '0 auto', background: '#fff', padding: 40, borderRadius: 16, boxShadow: '0 20px 60px rgba(0,0,0,0.08)', border: '1px solid rgba(10,31,18,.08)' }}>
                 <h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', margin: '0 0 8px', textAlign: 'center' }}>Secure Access</h2>
                 <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', margin: '0 0 24px', textAlign: 'center' }}>Enter your invitation code to proceed. Each code unlocks one seat only.</p>
-                <input type="text" value={inviteCode} onChange={e => setInviteCode(e.target.value.toUpperCase())} placeholder="e.g. SE-EXL-26-D8R5" style={{ width: '100%', padding: 16, border: '2px solid #E8730F', borderRadius: 8, fontSize: 18, textAlign: 'center', letterSpacing: 2, fontWeight: 700, marginBottom: 16, background: '#FFF9E6' }} />
+                <input type="text" value={inviteCode} onChange={e => setInviteCode(e.target.value.toUpperCase())} placeholder="Enter your invitation code" autoComplete="off" spellCheck="false" style={{ width: '100%', padding: 16, border: '2px solid #E8730F', borderRadius: 8, fontSize: 18, textAlign: 'center', letterSpacing: 2, fontWeight: 700, marginBottom: 16, background: '#FFF9E6' }} />
                 {codeError && <div style={{ color: '#B8564F', fontSize: 13, marginBottom: 16, textAlign: 'center', fontWeight: 600 }}>{codeError}</div>}
                 <Btn onClick={validateCode} size="lg" variant="dark" style={{ width: '100%', marginBottom: 12 }}>Unlock Your Role Brief</Btn>
                 <div style={{ textAlign: 'center', fontSize: 12.5, color: 'rgba(10,31,18,.55)' }}>Already onboarded? <button onClick={() => { setView('login'); setAuthError(''); window.scrollTo(0,0); }} style={{ background: 'none', border: 'none', color: '#E8730F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>Log in to your dashboard</button></div>
@@ -986,7 +953,7 @@ function App() {
                     <Btn onClick={() => downloadMockPDF(doc.title)} size="md" variant="ghost"><i className="fas fa-download"></i> Download</Btn>
                   </div>
                 ))}
-                {resources.map((doc, i) => (
+                {resources.map((doc) => (
                   <div key={doc.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 24, background: '#fff', border: '1px solid #eee', borderRadius: 12, flexWrap: 'wrap', gap: 16 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                       <div style={{ width: 48, height: 48, borderRadius: 10, background: '#F5FAF6', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}><i className="fas fa-file-pdf"></i></div>
