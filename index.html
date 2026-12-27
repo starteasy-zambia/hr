@@ -56,6 +56,13 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 .doc-input-line { border-bottom: 1px dashed #999; padding: 0 4px; font-family: inherit; font-size:14px; color: var(--forest); background: #F9FBFA; border-top: none; border-left: none; border-right: none; width: 100%; margin-top: 4px; padding: 8px; transition: all 0.2s;}
 .doc-input-line:focus { background: #fff; border-bottom: 2px solid var(--orange); }
 @media (max-width: 600px) { .el { padding: 24px 20px; } .el .eh { flex-direction: column; gap: 12px; } .el .eh .dt, .el .eh .mt { text-align: left; } }
+.team-card { position: relative; text-align: center; padding: 24px 20px; background: #F9FBFA; border-radius: 12px; border: 1px solid #eee; transition: all 0.2s; }
+.team-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+.team-avatar-wrap { position: relative; width: 100px; height: 100px; margin: 0 auto 12px; }
+.team-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.team-avatar-edit { position: absolute; bottom: 0; right: 0; width: 32px; height: 32px; border-radius: 50%; background: #E8730F; color: #fff; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 8px rgba(232,115,15,0.4); }
+.team-avatar-edit:hover { background: #F5A623; transform: scale(1.1); }
+.you-badge { display: inline-block; background: #1E7B3C; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -80,16 +87,13 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 const fmt = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-const START_DATE_OFFSET_DAYS = 14; // Offer accepted today → engagement starts 14 days later (e.g. 27 Dec + 14 = 10 Jan)
-
+const START_DATE_OFFSET_DAYS = 14; // Offer accepted today → engagement starts 14 days later
 const getStartDate = (fromDate = new Date()) => {
   const d = new Date(fromDate);
   d.setDate(d.getDate() + START_DATE_OFFSET_DAYS);
   return d;
 };
-
 const formatStartDate = (date) => new Date(date).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
-
 const formatDateLong = (date) => new Date(date).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
 
 const ORIGINATION_BONUS_RULE = '**New Client Origination Bonus:** **10% of the commencement fee actually received** for a new client introduced and signed by a contributor, paid only from that commencement fee once received. No minimum client value. No payment if the client does not pay.';
@@ -438,6 +442,11 @@ const downloadMockPDF = (filename) => {
   document.body.removeChild(element);
 };
 
+const handleImageError = (e, name) => {
+  e.target.onerror = null;
+  e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0A1F12&color=fff&size=120`;
+};
+
 function firebaseErrorMsg(err, context = 'auth') {
   const code = err && err.code;
   if (code === 'permission-denied') return "Database Permission Denied! Your Firebase Security Rules are blocking access.";
@@ -449,6 +458,35 @@ function firebaseErrorMsg(err, context = 'auth') {
   if (code === 'auth/too-many-requests') return "Too many attempts. Please wait a few minutes and try again.";
   return (err && err.message) || "Something went wrong. Please try again.";
 }
+
+const compressImage = (file) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = (event) => {
+      const img = new Image();
+      img.src = event.target.result;
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const MAX_WIDTH = 400;
+        const MAX_HEIGHT = 400;
+        let width = img.width;
+        let height = img.height;
+        if (width > height) { if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; } }
+        else { if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; } }
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob((blob) => {
+          if (blob) { const newFile = new File([blob], file.name, { type: 'image/jpeg', lastModified: Date.now() }); resolve(newFile); }
+          else reject(new Error("Canvas to Blob failed"));
+        }, 'image/jpeg', 0.8);
+      };
+      img.onerror = (err) => reject(err);
+    };
+    reader.onerror = (err) => reject(err);
+  });
+};
 
 function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, onAccept, readonly = false, acceptedAt }) {
   const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -613,10 +651,21 @@ function App() {
   const [authLoading, setAuthLoading] = useState(true);
   const [missingProfile, setMissingProfile] = useState(false);
 
+  const [photoFile, setPhotoFile] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState('');
+  const [showPhotoEdit, setShowPhotoEdit] = useState(false);
+  const [photoSaving, setPhotoSaving] = useState(false);
+  const [photoTargetUid, setPhotoTargetUid] = useState(null);
+
   const [uploadingRes, setUploadingRes] = useState(false);
   const [resTitle, setResTitle] = useState('');
   const [resDesc, setResDesc] = useState('');
   const [resFile, setResFile] = useState(null);
+
+  const [editingMember, setEditingMember] = useState(null);
+  const [editName, setEditName] = useState('');
+  const [editRoleId, setEditRoleId] = useState('');
+  const [editSaving, setEditSaving] = useState(false);
 
   const [authPassword, setAuthPassword] = useState('');
   const [authConfirmPassword, setAuthConfirmPassword] = useState('');
@@ -663,6 +712,46 @@ function App() {
     return () => { unsubTeam(); unsubRes(); unsubLogs(); };
   }, [userData]);
 
+  // Open photo editor for a specific member
+  const openPhotoEditor = (targetUid) => {
+    setPhotoTargetUid(targetUid);
+    setPhotoFile(null);
+    setPhotoPreview('');
+    setShowPhotoEdit(true);
+  };
+
+  const handlePhotoSelect = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setPhotoPreview(URL.createObjectURL(file));
+    try { const compressedFile = await compressImage(file); setPhotoFile(compressedFile); }
+    catch (err) { alert("Error processing image: " + err.message); }
+  };
+
+  const handleUpdatePhoto = async () => {
+    if (!photoFile || !photoTargetUid) return;
+    setPhotoSaving(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', photoFile);
+      formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+      const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`, { method: 'POST', body: formData });
+      if (!response.ok) { const errorData = await response.json().catch(() => null); throw new Error(errorData?.error?.message || `Upload failed with status ${response.status}`); }
+      const data = await response.json();
+      if (data.secure_url) {
+        await db.collection('se_appointees').doc(photoTargetUid).update({ photoUrl: data.secure_url });
+        setTeamMembers(prev => prev.map(m => m.id === photoTargetUid ? { ...m, photoUrl: data.secure_url } : m));
+        if (photoTargetUid === user.uid) {
+          setUserData(prev => ({ ...prev, photoUrl: data.secure_url }));
+        }
+        setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null);
+      } else throw new Error(data.error?.message || "Failed to get secure URL from Cloudinary");
+    } catch (e) {
+      const msg = e.message === 'Failed to fetch' ? 'Network error. Please check your internet connection and try again.' : e.message;
+      alert("Failed to update photo: " + msg);
+    } finally { setPhotoSaving(false); }
+  };
+
   const handleUploadResource = async (e) => {
     e.preventDefault();
     if (!resFile) return alert('Please select a file to upload.');
@@ -687,6 +776,24 @@ function App() {
     if (!window.confirm("Delete this resource?")) return;
     try { await db.collection('se_resources').doc(id).delete(); }
     catch (err) { alert("Error deleting: " + err.message); }
+  };
+
+  const handleDeleteMember = async (memberId, memberName) => {
+    if (!window.confirm(`Are you sure you want to permanently remove ${memberName} from the team?`)) return;
+    try { await db.collection('se_appointees').doc(memberId).delete(); }
+    catch (err) { alert("Error deleting member: " + err.message); }
+  };
+
+  const handleEditMember = async (e) => {
+    e.preventDefault();
+    if (!editingMember) return;
+    setEditSaving(true);
+    try {
+      const newRole = ROLES[editRoleId];
+      await db.collection('se_appointees').doc(editingMember.id).update({ name: editName.trim(), roleId: newRole.id, roleTitle: newRole.title });
+      setEditingMember(null);
+    } catch (err) { alert("Error updating member: " + err.message); }
+    finally { setEditSaving(false); }
   };
 
   const handleRecoverProfile = async (e) => {
@@ -788,7 +895,8 @@ function App() {
     setForm({name:'', email:'', phone:'', location:''}); setAgreed(false); setError(''); setCodeError('');
     setItRequest(''); setItRequestSent(false); setAuthPassword(''); setAuthConfirmPassword(''); setAuthError('');
     setLoginEmail(''); setLoginPassword(''); setResetEmail(''); setResetSent(false);
-    setIsMenuOpen(false); setMissingProfile(false); setIsDownloading(false); setAcceptedAt(null); window.scrollTo(0, 0);
+    setIsMenuOpen(false); setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null);
+    setMissingProfile(false); setIsDownloading(false); setAcceptedAt(null); window.scrollTo(0, 0);
   };
 
   const submitITRequest = (e) => {
@@ -1132,6 +1240,111 @@ function App() {
                 {userData.startDate && <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', marginTop: 8 }}>Engagement Start Date: <strong>{userData.startDate}</strong></p>}
               </div>
 
+              {/* Team Members Section with Photo Editing */}
+              <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
+                  <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>Our Team</h2>
+                  <span style={{ fontSize: 13, color: 'rgba(10,31,18,0.5)' }}>{teamMembers.length} member{teamMembers.length !== 1 ? 's' : ''}</span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 20 }}>
+                  {teamMembers.map(member => {
+                    const isYou = member.id === user.uid;
+                    const canEditPhoto = isYou || isAdmin;
+                    return (
+                      <div key={member.id} className="team-card">
+                        <div className="team-avatar-wrap">
+                          <img
+                            className="team-avatar"
+                            src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0A1F12&color=fff&size=120`}
+                            alt={member.name}
+                            onError={(e) => handleImageError(e, member.name)}
+                          />
+                          {canEditPhoto && (
+                            <div className="team-avatar-edit" onClick={() => openPhotoEditor(member.id)} title="Change photo">
+                              <i className="fas fa-camera"></i>
+                            </div>
+                          )}
+                        </div>
+                        <h4 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>
+                          {member.name}
+                          {isYou && <span className="you-badge">You</span>}
+                        </h4>
+                        <p style={{ fontSize: 12.5, color: 'rgba(10,31,18,0.6)', margin: '0 0 8px', fontWeight: 600 }}>{member.roleTitle}</p>
+                        {member.category && (
+                          <p style={{ fontSize: 11, color: 'rgba(10,31,18,0.45)', margin: 0 }}>{member.category}</p>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {teamMembers.length === 0 && (
+                    <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 40, color: 'rgba(10,31,18,0.4)' }}>
+                      <i className="fas fa-users" style={{ fontSize: 32, marginBottom: 12, display: 'block' }}></i>
+                      <p>No team members yet.</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Photo Edit Modal */}
+              {showPhotoEdit && (
+                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(10,31,18,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: 20 }}>
+                  <div style={{ background: '#fff', borderRadius: 16, padding: 32, maxWidth: 400, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+                      <h3 className="serif" style={{ fontSize: 20, color: '#0A1F12', margin: 0 }}>Update Photo</h3>
+                      <button onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null); }} style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: 'rgba(10,31,18,0.5)', padding: 0 }}>
+                        <i className="fas fa-times"></i>
+                      </button>
+                    </div>
+                    <div style={{ textAlign: 'center', marginBottom: 24 }}>
+                      <img
+                        src={photoPreview || (teamMembers.find(m => m.id === photoTargetUid)?.photoUrl) || `https://ui-avatars.com/api/?name=${encodeURIComponent(teamMembers.find(m => m.id === photoTargetUid)?.name || 'User')}&background=0A1F12&color=fff&size=120`}
+                        alt="Preview"
+                        style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', border: '4px solid #fff', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                        onError={(e) => handleImageError(e, teamMembers.find(m => m.id === photoTargetUid)?.name || 'User')}
+                      />
+                    </div>
+                    <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 8, color: '#0A1F12' }}>Select New Photo</label>
+                    <input type="file" accept="image/*" onChange={handlePhotoSelect} style={{ width: '100%', padding: 10, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16, fontSize: 13 }} />
+                    <div style={{ display: 'flex', gap: 12 }}>
+                      <Btn onClick={handleUpdatePhoto} disabled={photoSaving || !photoFile} variant="primary" style={{ flex: 1 }}>
+                        {photoSaving ? <><i className="fas fa-circle-notch spin"></i> Saving...</> : 'Save Photo'}
+                      </Btn>
+                      <Btn onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null); }} variant="ghost" style={{ flex: 1 }}>Cancel</Btn>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Edit Member Modal (Admin only) */}
+              {editingMember && (
+                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(10,31,18,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: 20 }}>
+                  <div style={{ background: '#fff', borderRadius: 16, padding: 32, maxWidth: 450, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+                      <h3 className="serif" style={{ fontSize: 20, color: '#0A1F12', margin: 0 }}>Edit Member</h3>
+                      <button onClick={() => setEditingMember(null)} style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: 'rgba(10,31,18,0.5)', padding: 0 }}>
+                        <i className="fas fa-times"></i>
+                      </button>
+                    </div>
+                    <form onSubmit={handleEditMember}>
+                      <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Full Name</label>
+                      <input type="text" value={editName} onChange={e => setEditName(e.target.value)} required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} />
+                      <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Role</label>
+                      <select value={editRoleId} onChange={e => setEditRoleId(e.target.value)} required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }}>
+                        {Object.values(ROLES).map(r => (
+                          <option key={r.id} value={r.id}>{r.title}</option>
+                        ))}
+                      </select>
+                      <div style={{ display: 'flex', gap: 12 }}>
+                        <Btn type="submit" disabled={editSaving} variant="primary" style={{ flex: 1 }}>
+                          {editSaving ? <><i className="fas fa-circle-notch spin"></i> Saving...</> : 'Save Changes'}
+                        </Btn>
+                        <Btn onClick={() => setEditingMember(null)} variant="ghost" style={{ flex: 1 }}>Cancel</Btn>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              )}
+
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24, marginBottom: 32 }}>
                 <div style={{ background: '#0A1F12', borderRadius: 16, padding: 32, color: '#fff' }}>
                   <h3 className="serif" style={{ fontSize: 22, color: '#F5A623', marginBottom: 12 }}>Message from the Founder</h3>
@@ -1218,7 +1431,9 @@ function App() {
                           <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Full Legal Name</th>
                           <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Email</th>
                           <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th>
+                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Category</th>
                           <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Start Date</th>
+                          <th style={{ padding: 12, textAlign: 'center', fontWeight: 700 }}>Actions</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1227,7 +1442,16 @@ function App() {
                             <td style={{ padding: 12, fontWeight: 700 }}>{member.name}</td>
                             <td style={{ padding: 12 }}>{member.email}</td>
                             <td style={{ padding: 12 }}>{member.roleTitle}</td>
+                            <td style={{ padding: 12 }}>{member.category || '—'}</td>
                             <td style={{ padding: 12 }}>{member.startDate || '—'}</td>
+                            <td style={{ padding: 12, textAlign: 'center' }}>
+                              <Btn onClick={() => { setEditingMember(member); setEditName(member.name); setEditRoleId(member.roleId || 'ceo_function'); }} size="sm" variant="ghost" style={{ padding: '6px 12px', fontSize: 12, marginRight: 6 }}>
+                                <i className="fas fa-edit"></i> Edit
+                              </Btn>
+                              <Btn onClick={() => handleDeleteMember(member.id, member.name)} size="sm" variant="danger" style={{ padding: '6px 12px', fontSize: 12 }}>
+                                <i className="fas fa-trash"></i>
+                              </Btn>
+                            </td>
                           </tr>
                         ))}
                       </tbody>
