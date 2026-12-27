@@ -81,10 +81,11 @@ const db = firebase.firestore();
 const fmt = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
 const ORIGINATION_BONUS_RULE = '**New Client Origination Bonus:** **10% of the commencement fee actually received** for a new client introduced and signed by a contributor, paid only from that commencement fee once received. No minimum client value. No payment if the client does not pay.';
+const POOL_CATEGORY_RULE = '**Monthly Incentive Pool by category:** The pool is calculated on collected contribution margin (collected client fees minus direct delivery costs) and only when the monthly revenue target is met (0% below 70%; 10% for 70–99%; 15% for 100–119%; 20% for 120–149%; 25% for 150%+). The pool is then split by category weight: Founding & Strategic Builders 30% (shared among assigned Founder seats), Executive Lead 20%, Commercial & Client Growth 15%, Delivery & Operations 15%, Finance & Administration 10%, Digital & Technology 10%. Within each category, the share is divided among the contributors actually assigned to that month’s revenue work, by contribution and KPIs, agreed in writing.';
 
 const ROLES = {
   founder_cso: {
-    id: 'founder_cso', category: 'Founding & Strategic Builders',
+    id: 'founder_cso', category: 'Founding & Strategic Builders', categoryWeight: '30% shared among assigned Founder seats',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Founder & Chief Strategic Officer',
     summary: 'You are a founding builder of StartEasy Zambia. You hold an ownership interest in Basiwel Holistic Ventures Limited and lead governance, strategy and capital allocation. You work with the CEO function and chair the advisory board. This is a full-time, remote builder engagement — not a salaried employment contract.',
@@ -98,12 +99,13 @@ const ROLES = {
       '**Business development:** Actively originate or contribute to revenue-generating business as a shared responsibility across the team.',
       '**Team building:** Recruit, onboard and mentor productive team members as part of progression.'
     ],
-    month1: 'You will confirm the governance calendar, advisory-board agenda, and the Year 1 monthly revenue ramp (K50,000 in Month 1 rising to K251,750 in Months 9–12). You will agree the direct delivery cost definition and Monthly Incentive Pool process with the CEO function.',
+    month1: 'You will confirm the governance calendar, advisory-board agenda, and the Year 1 monthly revenue ramp (K50,000 in Month 1 rising to K251,750 in Months 9–12). You will agree the direct delivery cost definition and the category-based Monthly Incentive Pool process with the CEO function.',
     month2: 'You will chair the first advisory-board review, approve the project-based activation plan (e.g., pre-seed or seed raise project), and confirm the commencement-fee reserve process.',
     month3: 'You will review Q1 performance against the monthly ramp, approve any Founder project allocations (with recusal where required), and confirm the long-term participation pathway.',
     compensation: [
       '**Ownership:** You hold a founder ownership interest in Basiwel Holistic Ventures Limited and may receive dividends or profit distributions approved by the board.',
-      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (calculated on collected contribution margin and paid only when the monthly revenue target is met; 0% below 70% achievement, then 10%–25% by tier). There is no fixed monthly project pay on normal revenue work.',
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Founding & Strategic Builders**, with a **30%** pool weight shared among the Founder seats actually assigned to that month’s revenue work. No fixed monthly project pay on normal revenue work.',
       '**Project-based work → Project Remuneration:** On approved projects (e.g., StartEasy raising a pre-seed or seed round, or internal builds that are not direct client revenue): Project Remuneration **USD 700/month** plus Monthly Execution Incentive **USD 350/month** = **USD 1,050/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 750** per completed project milestone, paid from received project funds.',
       '**Success Fee:** **15%** of project fees actually received (split between origination and delivery by contribution, agreed in writing per project).',
@@ -122,7 +124,7 @@ const ROLES = {
     ]
   },
   founder_cco: {
-    id: 'founder_cco', category: 'Founding & Strategic Builders',
+    id: 'founder_cco', category: 'Founding & Strategic Builders', categoryWeight: '30% shared among assigned Founder seats',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Co-Founder & Chief Commercial Officer',
     summary: 'You are a founding builder of StartEasy Zambia, holding an ownership interest in Basiwel Holistic Ventures Limited. You lead commercial growth and provide functional oversight to the Head of Commercial & Business Development. This is a full-time, remote builder engagement — not a salaried employment contract.',
@@ -135,12 +137,13 @@ const ROLES = {
       '**Team building:** Recruit, onboard and mentor productive team members.',
       '**Governance participation:** Support board-level commercial reporting.'
     ],
-    month1: 'You will confirm the commercial pipeline, pricing and service catalogue, and agree the origination/delivery split for the Monthly Incentive Pool allocation and the 15% project success fee.',
+    month1: 'You will confirm the commercial pipeline, pricing and service catalogue, and agree the origination/delivery split for the category-based Monthly Incentive Pool allocation and the 15% project success fee.',
     month2: 'You will lead the first month’s revenue push and confirm the New Client Origination Bonus process with the commencement-fee reserve.',
     month3: 'You will review Q1 commercial performance and confirm the commercial project activation plan with the CEO function.',
     compensation: [
       '**Ownership:** Founder ownership interest in Basiwel Holistic Ventures Limited; dividends/profit distributions approved by the board.',
-      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70% achievement, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Founding & Strategic Builders**, with a **30%** pool weight shared among the Founder seats actually assigned to that month’s revenue work. No fixed monthly project pay on normal revenue work.',
       '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 600**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
@@ -159,7 +162,7 @@ const ROLES = {
     ]
   },
   founder_cfo: {
-    id: 'founder_cfo', category: 'Founding & Strategic Builders',
+    id: 'founder_cfo', category: 'Founding & Strategic Builders', categoryWeight: '30% shared among assigned Founder seats',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Co-Founder & Chief Financial Officer',
     summary: 'You are a founding builder of StartEasy Zambia, holding an ownership interest in Basiwel Holistic Ventures Limited. You lead financial strategy and provide functional oversight to the Head of Finance & Administration. This is a full-time, remote builder engagement — not a salaried employment contract.',
@@ -173,11 +176,12 @@ const ROLES = {
       '**Team building:** Recruit, onboard and mentor productive team members.'
     ],
     month1: 'You will establish the commencement-fee reserve, direct delivery cost tracking, the cash-trigger rule and the monthly contribution margin calculation against the K50,000–K251,750 ramp.',
-    month2: 'You will confirm the monthly reconciliation report showing collected client fees, direct delivery costs, contribution margin and the Monthly Incentive Pool.',
+    month2: 'You will confirm the monthly reconciliation report showing collected client fees, direct delivery costs, contribution margin, the category-based Monthly Incentive Pool and each category’s share.',
     month3: 'You will review Q1 financial performance and confirm the Finance & Administration project activation plan.',
     compensation: [
       '**Ownership:** Founder ownership interest in Basiwel Holistic Ventures Limited; dividends/profit distributions approved by the board.',
-      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Founding & Strategic Builders**, with a **30%** pool weight shared among the Founder seats actually assigned to that month’s revenue work. No fixed monthly project pay on normal revenue work.',
       '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 500/month** plus Monthly Execution Incentive **USD 250/month** = **USD 750/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 550**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
@@ -196,7 +200,7 @@ const ROLES = {
     ]
   },
   ceo_function: {
-    id: 'ceo_function', category: 'Executive Lead',
+    id: 'ceo_function', category: 'Executive Lead', categoryWeight: '20%',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Chief Executive Officer (CEO) Function',
     summary: 'You are the executive lead of StartEasy Zambia. You are accountable for overall delivery, revenue and coordination of the builder team. This is a full-time, remote builder engagement — not a salaried employment contract.',
@@ -209,11 +213,12 @@ const ROLES = {
       '**Team building:** Recruit, onboard and mentor productive team members.',
       '**Reporting:** Report performance and risks to the Founder & Chief Strategic Officer.'
     ],
-    month1: 'You will confirm the team delivery plan for the first month and agree the direct delivery cost definition and Monthly Incentive Pool process with the Co-Founder & CFO.',
+    month1: 'You will confirm the team delivery plan for the first month and agree the direct delivery cost definition and category-based Monthly Incentive Pool process with the Co-Founder & CFO.',
     month2: 'You will coordinate the default 4-seat commercial team (CEO, Commercial, Operations, Finance) to hit the monthly revenue target and confirm the origination/delivery split.',
     month3: 'You will review Q1 delivery performance and confirm whether a project (e.g., pre-seed raise) should be activated for Digital & Technology.',
     compensation: [
-      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Executive Lead**, with a **20%** pool weight. No fixed monthly project pay on normal revenue work.',
       '**Project-based work → Project Remuneration:** On approved projects (e.g., pre-seed/seed raise or internal builds): Project Remuneration **USD 700/month** plus Monthly Execution Incentive **USD 350/month** = **USD 1,050/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 750**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
@@ -231,7 +236,7 @@ const ROLES = {
     ]
   },
   head_commercial: {
-    id: 'head_commercial', category: 'Commercial & Client Growth',
+    id: 'head_commercial', category: 'Commercial & Client Growth', categoryWeight: '15%',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Head of Commercial & Business Development',
     summary: 'You lead clients, sourcing/procurement, partnerships and revenue origination. You work with the Co-Founder & Chief Commercial Officer and the CEO function. This is a full-time, remote builder engagement — not a salaried employment contract.',
@@ -247,7 +252,8 @@ const ROLES = {
     month2: 'You will support the first month’s revenue push and confirm the New Client Origination Bonus process.',
     month3: 'You will review Q1 commercial performance and confirm the commercial project activation plan with the CEO function.',
     compensation: [
-      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Commercial & Client Growth**, with a **15%** pool weight. No fixed monthly project pay on normal revenue work.',
       '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 600**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
@@ -265,7 +271,7 @@ const ROLES = {
     ]
   },
   head_operations: {
-    id: 'head_operations', category: 'Delivery & Operations',
+    id: 'head_operations', category: 'Delivery & Operations', categoryWeight: '15%',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Head of Operations & Talent Management',
     summary: 'You lead fulfilment, quality assurance, resourcing and the onboarding and mentoring of other builders. You work with the CEO function. This is a full-time, remote builder engagement — not a salaried employment contract.',
@@ -278,10 +284,11 @@ const ROLES = {
       '**Business development:** Actively contribute to revenue-generating business.'
     ],
     month1: 'You will map the delivery workflow for the first month and confirm the SOPs and QA checklist.',
-    month2: 'You will assign the builder team to the active work and confirm the direct delivery cost and Monthly Incentive Pool process with the CFO.',
+    month2: 'You will assign the builder team to the active work and confirm the direct delivery cost and category-based Monthly Incentive Pool process with the CFO.',
     month3: 'You will review Q1 delivery quality and confirm the Operations project activation plan.',
     compensation: [
-      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Delivery & Operations**, with a **15%** pool weight. No fixed monthly project pay on normal revenue work.',
       '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 600**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
@@ -299,7 +306,7 @@ const ROLES = {
     ]
   },
   head_finance: {
-    id: 'head_finance', category: 'Finance & Administration',
+    id: 'head_finance', category: 'Finance & Administration', categoryWeight: '10%',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Head of Finance & Administration',
     summary: 'You lead accounting, cash flow, budgeting and administration, including tracking the commencement-fee reserve and direct delivery costs. You work with the Co-Founder & Chief Financial Officer, who works with the CEO function. This is a full-time, remote builder engagement — not a salaried employment contract.',
@@ -316,7 +323,8 @@ const ROLES = {
     month2: 'You will confirm the monthly reconciliation report showing client fees received, direct delivery costs, contribution margin and whether the team met its monthly target.',
     month3: 'You will review Q1 finance and administration performance and confirm the Finance & Administration project activation plan.',
     compensation: [
-      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Finance & Administration**, with a **10%** pool weight. No fixed monthly project pay on normal revenue work.',
       '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 500/month** plus Monthly Execution Incentive **USD 250/month** = **USD 750/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 550**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
@@ -334,7 +342,7 @@ const ROLES = {
     ]
   },
   head_digital: {
-    id: 'head_digital', category: 'Digital & Technology',
+    id: 'head_digital', category: 'Digital & Technology', categoryWeight: '10%',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Head of Digital & Technology',
     summary: 'You lead digital commerce, systems and technology integration. You work with the CEO function. Project remuneration applies only on approved projects that include a digital, systems or technology deliverable; on normal revenue work this seat is compensated from the Monthly Incentive Pool only when the monthly target is met. This is a full-time, remote builder engagement — not a salaried employment contract.',
@@ -351,7 +359,8 @@ const ROLES = {
     month2: 'You will map the 6-month product roadmap and implement at least 3 major user-experience improvements.',
     month3: 'You will automate service-request workflows and present an analytics report on user behaviour and conversion.',
     compensation: [
-      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Digital & Technology**, with a **10%** pool weight. No fixed monthly project pay on normal revenue work.',
       '**Project-based work → Project Remuneration:** On approved projects that include a digital, systems or technology deliverable: Project Remuneration **USD 450/month** plus Monthly Execution Incentive **USD 200/month** = **USD 650/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 500**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
@@ -465,7 +474,7 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
         <li>The pool is based on <strong>collected contribution margin</strong> — client fees we have actually received in the month, minus the <strong>direct delivery costs</strong> of delivering those services. Direct delivery costs means government and statutory fees paid on behalf of clients, external professional fees (lawyers, accountants, valuers, translators), direct sourcing or procurement costs for a client, courier, delivery, printing, notarisation, and payment-processing fees. It does not include rent, equipment, internet, software, marketing, management time, or core team pay.</li>
         <li>The pool is paid only when the team meets its monthly revenue target (K50,000 in Month 1, rising to K251,750 in Months 9–12, based on collected client fees).</li>
         <li>The pool rate depends on how much of the monthly target was achieved: <strong>0% below 70%; 10% for 70–99%; 15% for 100–119%; 20% for 120–149%; 25% for 150% and above.</strong></li>
-        <li>The pool is shared among the contributors actually assigned to that month’s revenue work, based on role, contribution and KPIs, as agreed in writing.</li>
+        <li><strong>Category-based split:</strong> the pool is divided across six categories with fixed weights: Founding &amp; Strategic Builders 30% (shared among assigned Founder seats), Executive Lead 20%, Commercial &amp; Client Growth 15%, Delivery &amp; Operations 15%, Finance &amp; Administration 10%, Digital &amp; Technology 10%. Within each category, the share is divided among the contributors actually assigned to that month’s revenue work, based on contribution and KPIs, agreed in writing.</li>
         <li>There is <strong>no fixed monthly project pay</strong> on revenue-based work.</li>
       </ul>
 
