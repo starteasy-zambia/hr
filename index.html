@@ -87,12 +87,8 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 const fmt = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-const START_DATE_OFFSET_DAYS = 14; // Offer accepted today → engagement starts 14 days later
-const getStartDate = (fromDate = new Date()) => {
-  const d = new Date(fromDate);
-  d.setDate(d.getDate() + START_DATE_OFFSET_DAYS);
-  return d;
-};
+const START_DATE_OFFSET_DAYS = 14;
+const getStartDate = (fromDate = new Date()) => { const d = new Date(fromDate); d.setDate(d.getDate() + START_DATE_OFFSET_DAYS); return d; };
 const formatStartDate = (date) => new Date(date).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
 const formatDateLong = (date) => new Date(date).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
 
@@ -442,10 +438,7 @@ const downloadMockPDF = (filename) => {
   document.body.removeChild(element);
 };
 
-const handleImageError = (e, name) => {
-  e.target.onerror = null;
-  e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0A1F12&color=fff&size=120`;
-};
+const handleImageError = (e, name) => { e.target.onerror = null; e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0A1F12&color=fff&size=120`; };
 
 function firebaseErrorMsg(err, context = 'auth') {
   const code = err && err.code;
@@ -453,8 +446,7 @@ function firebaseErrorMsg(err, context = 'auth') {
   if (code === 'auth/email-already-in-use') return "This email is already registered. Please log in instead.";
   if (code === 'auth/invalid-email') return "That email address doesn't look valid.";
   if (code === 'auth/weak-password') return "Your password is too weak. Please use at least 6 characters.";
-  if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential')
-    return context === 'login' ? "Incorrect email or password." : "We couldn't find an account with that email.";
+  if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential') return context === 'login' ? "Incorrect email or password." : "We couldn't find an account with that email.";
   if (code === 'auth/too-many-requests') return "Too many attempts. Please wait a few minutes and try again.";
   return (err && err.message) || "Something went wrong. Please try again.";
 }
@@ -468,10 +460,8 @@ const compressImage = (file) => {
       img.src = event.target.result;
       img.onload = () => {
         const canvas = document.createElement('canvas');
-        const MAX_WIDTH = 400;
-        const MAX_HEIGHT = 400;
-        let width = img.width;
-        let height = img.height;
+        const MAX_WIDTH = 400, MAX_HEIGHT = 400;
+        let width = img.width, height = img.height;
         if (width > height) { if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; } }
         else { if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; } }
         canvas.width = width; canvas.height = height;
@@ -494,33 +484,18 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
   return (
     <div className="el printable">
       <div className="eh">
-        <div>
-          <div className="brand">START<em>EASY</em> VENTURES</div>
-          <div className="sub">Trading as StartEasy Zambia · A business name of Basiwel Holistic Ventures Limited</div>
-        </div>
-        <div>
-          <div className="dt">LETTER OF OFFER</div>
-          <div className="mt">Full-Time, Project-Based, Remote Builder Engagement</div>
-          <div className="mt">{today}</div>
-          <div className="mt">Start Date: {startDate}</div>
-        </div>
+        <div><div className="brand">START<em>EASY</em> VENTURES</div><div className="sub">Trading as StartEasy Zambia · A business name of Basiwel Holistic Ventures Limited</div></div>
+        <div><div className="dt">LETTER OF OFFER</div><div className="mt">Full-Time, Project-Based, Remote Builder Engagement</div><div className="mt">{today}</div><div className="mt">Start Date: {startDate}</div></div>
       </div>
-
-      <p><strong>To:</strong> {form.name || '[Builder Full Legal Name]'}<br/>
-      <strong>Re:</strong> Offer of Builder Engagement — <strong>{role.title}</strong></p>
-
+      <p><strong>To:</strong> {form.name || '[Builder Full Legal Name]'}<br/><strong>Re:</strong> Offer of Builder Engagement — <strong>{role.title}</strong></p>
       <p>Dear {form.name ? form.name.split(' ')[0] : '[Builder First Name]'},</p>
-
       <p>Following our discussions and your acceptance of our terms, we are pleased to offer you the role of <strong>{role.title}</strong> at <strong>StartEasy Ventures</strong>, trading as <strong>StartEasy Zambia</strong>, a technology-enabled business support, sourcing and venture development platform for Zambian entrepreneurs and SMEs. StartEasy Ventures is a business name of <strong>Basiwel Holistic Ventures Limited</strong>, a company registered and headquartered in Lusaka, Zambia, which is the legal entity for this engagement.</p>
-
       <h4>1. Your Role, Status and Reporting</h4>
       <p>This is a <strong>full-time, remote builder engagement</strong>. You are engaged as an <strong>independent builder/contractor</strong>, not an employee. Nothing in this offer creates an employment relationship. You are responsible for your own taxes and statutory registrations unless otherwise agreed in writing.</p>
       <p><strong>Reporting line:</strong> {role.reporting}</p>
       <p>Occasional travel or in-person meetings may be required, as agreed.</p>
-
       <h4>2. How You Are Paid</h4>
       <p>There is <strong>no salary, no retainer and no guaranteed monthly pay</strong>. All pay comes from money StartEasy Zambia has actually received. There are two kinds of work and two separate ways of being paid:</p>
-
       <p><strong>A. Revenue-based work (our normal client services).</strong> This is the day-to-day work we do for Zambian entrepreneurs and SMEs — registrations and compliance (PACRA, ZRA, NAPSA, NHIMA, WCFCB, EIZ, NCC), sourcing and procurement, business administrative support, and venture development. For this work, the team earns a <strong>Monthly Incentive Pool</strong>:</p>
       <ul>
         <li>The pool is based on <strong>collected contribution margin</strong> — client fees we have actually received in the month, minus the <strong>direct delivery costs</strong> of delivering those services. Direct delivery costs means government and statutory fees paid on behalf of clients, external professional fees (lawyers, accountants, valuers, translators), direct sourcing or procurement costs for a client, courier, delivery, printing, notarisation, and payment-processing fees. It does not include rent, equipment, internet, software, marketing, management time, or core team pay.</li>
@@ -529,43 +504,30 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
         <li><strong>Category-based split:</strong> the pool is divided across six categories with fixed weights: Founding &amp; Strategic Builders 30% (shared among assigned Founder seats), Executive Lead 20%, Commercial &amp; Client Growth 15%, Delivery &amp; Operations 15%, Finance &amp; Administration 10%, Digital &amp; Technology 10%. Within each category, the share is divided among the contributors actually assigned to that month’s revenue work, based on contribution and KPIs, agreed in writing.</li>
         <li>There is <strong>no fixed monthly project pay</strong> on revenue-based work.</li>
       </ul>
-
       <p><strong>B. Project-based work (separate approved projects).</strong> This is work on a specific approved project whose money is separate from normal client revenue — for example, StartEasy raising a pre-seed or seed financing round, a strategic partnership project, or an internal build. For this work, and only while the project is active and only from that project’s funds actually received, you may receive:</p>
       <ul>{role.compensation.filter(c => c.includes('Project') || c.includes('Success Fee') || c.includes('Ownership')).map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
-
       <p><strong>C. Other cash-triggered pay:</strong></p>
       <ul>{role.compensation.filter(c => c.includes('New Client Origination Bonus') || c.includes('Quarterly')).map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
-
       <p><strong>Currency:</strong> All amounts are stated and payable in <strong>USD</strong> unless agreed otherwise in writing. Where a Kwacha equivalent is shown or requested, it uses the <strong>prevailing Bank of Zambia mid-rate on the day of payment</strong>.</p>
       <p><strong>Splitting the 15% success fee:</strong> When a success fee is earned on a project, it is shared between winning the project (origination) and delivering it (delivery), based on contribution, as agreed in writing for each project. The total is still 15%.</p>
-
       <h4>3. What This Role Is — and Is Not</h4>
       <p>This is a <strong>full-time, project- and revenue-based</strong> builder engagement. <strong>No retainer, salary, or bonus</strong> is paid in any month where there is no collected client fee and no active project with received funds. Your variable pay depends on team delivery, services delivered, and revenue generated from your contribution. Any extra rates will be confirmed in writing before the work starts.</p>
-
       <h4>4. Business Development Is Part of Everyone’s Job</h4>
       <p>Growing the business and finding clients is a <strong>shared responsibility</strong> across the StartEasy Zambia team. Every team member is expected to help bring in revenue. This includes identifying and introducing potential clients, entrepreneurs, SMEs, suppliers, procurement partners, business support providers, and strategic partners; developing new engagements; and supporting client acquisition and relationship-building. Taking an active part in business development is a <strong>condition of this role</strong> and will be assessed in your contribution reviews.</p>
-
       <h4>5. Long-Term Participation</h4>
       <p>After <strong>12 months</strong> of continuous engagement, and if you meet agreed targets for winning business and building the team, the Firm may recommend a <strong>profit-share</strong> or other long-term participation arrangement. This must be approved by the advisory board and put in writing. It is separate from — and does not replace — your pay in Section 2.</p>
-
       <h4>6. Training and Progression</h4>
       <p>StartEasy Zambia will provide mentorship, regular contribution reviews, and access to relevant training. Progression is based on clear criteria: winning business (origination); delivering work; looking after clients; following compliance rules; and <strong>building the team</strong> — recruiting, onboarding, and mentoring productive team members.</p>
-
       <h4>7. Exclusivity and Firm Relationships</h4>
       <p>While engaged with us, you work <strong>exclusively for StartEasy Zambia</strong>. Client and partner relationships you develop through the Firm <strong>belong to the Firm</strong>. You agree <strong>not to approach or solicit</strong> the Firm’s clients, partners, or team members for <strong>12 months</strong> after your engagement ends. In return, the Firm recognises that the <strong>Monthly Incentive Pool, Project Completion Fee and Success Fee</strong> are your main reward for winning business and building relationships under this exclusivity.</p>
-
       <h4>8. Performance Standards and Payment Recovery</h4>
       <p>You agree to take an active part in assigned projects, meet agreed delivery standards, and help grow the business. Success fees and completion fees are earned <strong>when we receive the client’s or project’s payment</strong>. If a payment is <strong>reversed, refunded, or recovered</strong> because of non-delivery, fraud, or a serious mistake caused by your work, the Firm may recover the corresponding amount from your future payments.</p>
-
       <h4>9. Confidentiality and Conflicts of Interest</h4>
       <p>Keep all information about the Firm, clients, partners, and Basiwel Holistic Ventures Limited <strong>strictly confidential</strong>, during and after your engagement. Tell us about any conflict of interest. Do not take part in competing activities without prior written approval.</p>
-
       <h4>10. Compliance and Conduct</h4>
       <p>Follow all applicable laws, regulations, and internal policies — including compliance, data protection, and anti-money laundering rules.</p>
-
       <h4>11. Start Date and Ending the Engagement</h4>
       <p>This engagement starts on <strong>{startDate}</strong> (14 days after the date of acceptance of this offer). Either party can end it with <strong>30 days’ written notice</strong>, or <strong>immediately</strong> for a serious breach. Confidentiality, conflict-of-interest, exclusivity, business development, and unpaid pay obligations continue after the engagement ends.</p>
-
       <h4>12. How We Make Sure Pay Is Funded (No Deficit)</h4>
       <p>All pay under this offer comes from <strong>money we have actually received</strong>. It is checked as follows:</p>
       <ul>
@@ -578,51 +540,33 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
         <li><strong>g. Suspension:</strong> if the commencement reserve is not enough, or a project is delayed by more than <strong>30 days</strong>, the Firm may suspend or re-scope active assignments and pay, as explained in Sections 2 and 3.</li>
         <li><strong>h. Overpayment recovery:</strong> any amount paid above received fees, or recoverable under Section 8, may be recovered or set off against future payments.</li>
       </ul>
-
       <h4>13. Founder Terms (where applicable)</h4>
       {role.id === 'founder_cso' || role.id === 'founder_cco' || role.id === 'founder_cfo' ? (
         <p>As a Founder, you hold an ownership interest in <strong>Basiwel Holistic Ventures Limited</strong> and may receive dividends or profit distributions approved by the board. Your project allocation applies only on approved projects and is paid only from that project’s funds actually received. No salary or retainer is payable. If you receive a project allocation, you will not also receive a separate salary or advisory fee for the same work. Any advisory allocation for the Founder &amp; Chief Strategic Officer requires advisory board approval, with the Founder stepping out of that vote.</p>
       ) : (
         <p>This section applies only to the three founding seats (Founder &amp; Chief Strategic Officer, Co-Founder &amp; Chief Commercial Officer, Co-Founder &amp; Chief Financial Officer). As a non-founder builder, you do not hold a founder ownership interest under this offer.</p>
       )}
-
       <h4>14. How to Accept</h4>
       <p>Enter your full legal name and details below, tick the acceptance box, and sign. You can then download the signed Letter of Offer, send it to HR, and create your account to access the portal.</p>
-
       <div className="form-grid-2">
         <span><strong>Full Legal Name:</strong><br/><input className="doc-input-line" value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="Enter your full legal name" readOnly={readonly} required /></span>
         <span><strong>Email Address:</strong><br/><input className="doc-input-line" type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} placeholder="you@example.com" readOnly={readonly} required /></span>
         <span><strong>Phone Number:</strong><br/><input className="doc-input-line" value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} placeholder="+260..." readOnly={readonly} required /></span>
         <span><strong>Physical Location:</strong><br/><input className="doc-input-line" value={form.location} onChange={e => setForm({...form, location: e.target.value})} placeholder="e.g. Lusaka, Zambia" readOnly={readonly} required /></span>
       </div>
-
       <div className="highlight-box" style={{ marginTop: 24 }}>
         {readonly ? (
-          <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-            <i className="fas fa-check-square" style={{ color: '#E8730F', fontSize: 20 }}></i>
-            <span style={{ fontSize: 13.5, fontWeight: 600 }}>I accept the terms of this Letter of Offer.</span>
-          </div>
+          <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}><i className="fas fa-check-square" style={{ color: '#E8730F', fontSize: 20 }}></i><span style={{ fontSize: 13.5, fontWeight: 600 }}>I accept the terms of this Letter of Offer.</span></div>
         ) : (
-          <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', cursor: 'pointer' }}>
-            <input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} style={{ width: 20, height: 20, marginTop: 2, accentColor: '#E8730F' }} />
-            <span style={{ fontSize: 13.5, fontWeight: 600 }}>I accept the terms of this Letter of Offer.</span>
-          </label>
+          <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', cursor: 'pointer' }}><input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} style={{ width: 20, height: 20, marginTop: 2, accentColor: '#E8730F' }} /><span style={{ fontSize: 13.5, fontWeight: 600 }}>I accept the terms of this Letter of Offer.</span></label>
         )}
       </div>
-
       <div className="sign">
         <div><div className="sigval" style={{ color: '#1B6CA8' }}>Mwaba Lewis</div><div className="lbl">For StartEasy Zambia</div></div>
         <div><div className="sigval" style={{ color: '#E8730F' }}>{form.name || '_________________________'}</div><div className="lbl">The Builder</div></div>
       </div>
-
       {!readonly && error && <div style={{ background: '#FFE8E5', color: '#B8564F', padding: 12, borderRadius: 6, marginTop: 20, fontSize: 13, fontWeight: 600 }}>{error}</div>}
-      {!readonly && (
-        <div className="no-print">
-          <Btn onClick={onAccept} disabled={busy} size="lg" variant="primary" style={{ width: '100%', marginTop: 24 }}>
-            {busy ? 'Processing...' : 'Accept & Execute Letter of Offer'}
-          </Btn>
-        </div>
-      )}
+      {!readonly && (<div className="no-print"><Btn onClick={onAccept} disabled={busy} size="lg" variant="primary" style={{ width: '100%', marginTop: 24 }}>{busy ? 'Processing...' : 'Accept & Execute Letter of Offer'}</Btn></div>)}
     </div>
   );
 }
@@ -678,26 +622,14 @@ function App() {
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(async (currentUser) => {
       if (currentUser) {
-        if (currentUser.isAnonymous) {
-          await auth.signOut(); setUser(null); setUserData(null);
-          setAuthError("Session conflict: Please log in with your email and password.");
-          setAuthLoading(false); return;
-        }
+        if (currentUser.isAnonymous) { await auth.signOut(); setUser(null); setUserData(null); setAuthError("Session conflict: Please log in with your email and password."); setAuthLoading(false); return; }
         setUser(currentUser);
         try {
           let snap = null;
-          for (let attempt = 0; attempt < 4; attempt++) {
-            snap = await db.collection('se_appointees').doc(currentUser.uid).get();
-            if (snap.exists) break;
-            await new Promise(r => setTimeout(r, 700));
-          }
+          for (let attempt = 0; attempt < 4; attempt++) { snap = await db.collection('se_appointees').doc(currentUser.uid).get(); if (snap.exists) break; await new Promise(r => setTimeout(r, 700)); }
           if (snap && snap.exists) { const data = snap.data(); setUserData(data); setView('dashboard'); }
           else { setMissingProfile(true); setView('recover-profile'); }
-        } catch (e) {
-          setUser(null); setUserData(null);
-          setAuthError(e.code === 'permission-denied' ? "Database Permission Denied. Check rules." : "Failed to load profile: " + e.message);
-          auth.signOut();
-        }
+        } catch (e) { setUser(null); setUserData(null); setAuthError(e.code === 'permission-denied' ? "Database Permission Denied. Check rules." : "Failed to load profile: " + e.message); auth.signOut(); }
       } else { setUser(null); setUserData(null); setMissingProfile(false); }
       setBusy(false); setAuthLoading(false);
     });
@@ -712,13 +644,9 @@ function App() {
     return () => { unsubTeam(); unsubRes(); unsubLogs(); };
   }, [userData]);
 
-  // Open photo editor for a specific member
-  const openPhotoEditor = (targetUid) => {
-    setPhotoTargetUid(targetUid);
-    setPhotoFile(null);
-    setPhotoPreview('');
-    setShowPhotoEdit(true);
-  };
+  const isAdmin = userData?.email === 'lewismwaba@gmail.com';
+
+  const openPhotoEditor = (targetUid) => { setPhotoTargetUid(targetUid); setPhotoFile(null); setPhotoPreview(''); setShowPhotoEdit(true); };
 
   const handlePhotoSelect = async (e) => {
     const file = e.target.files[0];
@@ -741,15 +669,47 @@ function App() {
       if (data.secure_url) {
         await db.collection('se_appointees').doc(photoTargetUid).update({ photoUrl: data.secure_url });
         setTeamMembers(prev => prev.map(m => m.id === photoTargetUid ? { ...m, photoUrl: data.secure_url } : m));
-        if (photoTargetUid === user.uid) {
-          setUserData(prev => ({ ...prev, photoUrl: data.secure_url }));
-        }
+        if (photoTargetUid === user.uid) setUserData(prev => ({ ...prev, photoUrl: data.secure_url }));
         setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null);
       } else throw new Error(data.error?.message || "Failed to get secure URL from Cloudinary");
-    } catch (e) {
-      const msg = e.message === 'Failed to fetch' ? 'Network error. Please check your internet connection and try again.' : e.message;
-      alert("Failed to update photo: " + msg);
-    } finally { setPhotoSaving(false); }
+    } catch (e) { const msg = e.message === 'Failed to fetch' ? 'Network error. Please check your internet connection and try again.' : e.message; alert("Failed to update photo: " + msg); }
+    finally { setPhotoSaving(false); }
+  };
+
+  const handleRemovePhoto = async () => {
+    if (!photoTargetUid) return;
+    if (!window.confirm("Remove this profile photo? The user will revert to their initials avatar.")) return;
+    setPhotoSaving(true);
+    try {
+      await db.collection('se_appointees').doc(photoTargetUid).update({ photoUrl: '' });
+      setTeamMembers(prev => prev.map(m => m.id === photoTargetUid ? { ...m, photoUrl: '' } : m));
+      if (photoTargetUid === user.uid) setUserData(prev => ({ ...prev, photoUrl: '' }));
+      setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null);
+    } catch (e) { alert("Failed to remove photo: " + e.message); }
+    finally { setPhotoSaving(false); }
+  };
+
+  const openEditMember = (member) => { setEditingMember(member); setEditName(member.name || ''); setEditRoleId(member.roleId || 'ceo_function'); };
+
+  const handleEditMember = async (e) => {
+    e.preventDefault();
+    if (!editingMember) return;
+    setEditSaving(true);
+    try {
+      const newRole = ROLES[editRoleId];
+      await db.collection('se_appointees').doc(editingMember.id).update({ name: editName.trim(), roleId: newRole.id, roleTitle: newRole.title, category: newRole.category || '' });
+      setEditingMember(null);
+    } catch (err) { alert("Error updating member: " + err.message); }
+    finally { setEditSaving(false); }
+  };
+
+  const handleDeleteMember = async (memberId, memberName) => {
+    if (!window.confirm(`Are you sure you want to permanently remove ${memberName} from the team? This cannot be undone.`)) return;
+    try {
+      await db.collection('se_appointees').doc(memberId).delete();
+      setTeamMembers(prev => prev.filter(m => m.id !== memberId));
+      alert(`${memberName} has been removed from the team.`);
+    } catch (err) { alert("Error deleting member: " + err.message); }
   };
 
   const handleUploadResource = async (e) => {
@@ -778,31 +738,13 @@ function App() {
     catch (err) { alert("Error deleting: " + err.message); }
   };
 
-  const handleDeleteMember = async (memberId, memberName) => {
-    if (!window.confirm(`Are you sure you want to permanently remove ${memberName} from the team?`)) return;
-    try { await db.collection('se_appointees').doc(memberId).delete(); }
-    catch (err) { alert("Error deleting member: " + err.message); }
-  };
-
-  const handleEditMember = async (e) => {
-    e.preventDefault();
-    if (!editingMember) return;
-    setEditSaving(true);
-    try {
-      const newRole = ROLES[editRoleId];
-      await db.collection('se_appointees').doc(editingMember.id).update({ name: editName.trim(), roleId: newRole.id, roleTitle: newRole.title });
-      setEditingMember(null);
-    } catch (err) { alert("Error updating member: " + err.message); }
-    finally { setEditSaving(false); }
-  };
-
   const handleRecoverProfile = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim() || !form.location.trim()) return setError('Please fill in all fields.');
     const chosenRole = ROLES['ceo_function'];
     setBusy(true);
     try {
-      const profile = { name: form.name.trim(), email: user.email, phone: form.phone.trim(), location: form.location.trim(), roleId: chosenRole.id, roleTitle: chosenRole.title, photoUrl: '', createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+      const profile = { name: form.name.trim(), email: user.email, phone: form.phone.trim(), location: form.location.trim(), roleId: chosenRole.id, roleTitle: chosenRole.title, category: chosenRole.category || '', photoUrl: '', createdAt: firebase.firestore.FieldValue.serverTimestamp() };
       await db.collection('se_appointees').doc(user.uid).set(profile);
       setUserData(profile); setMissingProfile(false); setView('dashboard');
     } catch (err) { setError("Failed to save profile: " + err.message); }
@@ -853,28 +795,16 @@ function App() {
     const codeUpper = inviteCode.trim().toUpperCase();
     if (!codeUpper) { setCodeError('Please enter your invitation code.'); return; }
     const roleId = LIVE_CODES[codeUpper];
-    if (!roleId || !ROLES[roleId]) {
-      setCodeError('Invalid or expired invitation code. Please contact StartEasy Zambia Admin.');
-      return;
-    }
+    if (!roleId || !ROLES[roleId]) { setCodeError('Invalid or expired invitation code. Please contact StartEasy Zambia Admin.'); return; }
     const role = ROLES[roleId];
-    setSelectedRole(role);
-    setView('brief');
-    window.scrollTo(0, 0); setIsMenuOpen(false);
-    try {
-      await db.collection('se_invite_logs').add({ code: codeUpper, roleId: role.id, roleTitle: role.title, category: role.category || '', timestamp: firebase.firestore.FieldValue.serverTimestamp() });
-    } catch (e) { console.warn("Log failed", e); }
+    setSelectedRole(role); setView('brief'); window.scrollTo(0, 0); setIsMenuOpen(false);
+    try { await db.collection('se_invite_logs').add({ code: codeUpper, roleId: role.id, roleTitle: role.title, category: role.category || '', timestamp: firebase.firestore.FieldValue.serverTimestamp() }); } catch (e) { console.warn("Log failed", e); }
   };
 
   const goToLetter = () => {
     setError('');
-    if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.location.trim()) {
-      setError('Please enter your Full Legal Name, Email, Phone Number, and Physical Location before proceeding to the Letter of Offer.');
-      window.scrollTo(0, 0);
-      return;
-    }
-    setView('letter');
-    window.scrollTo(0, 0);
+    if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.location.trim()) { setError('Please enter your Full Legal Name, Email, Phone Number, and Physical Location before proceeding to the Letter of Offer.'); window.scrollTo(0, 0); return; }
+    setView('letter'); window.scrollTo(0, 0);
   };
 
   const acceptLetter = () => {
@@ -882,12 +812,7 @@ function App() {
     if (!form.name.trim()) return setError('Your Full Legal Name is required for the Letter of Offer.');
     if (!agreed) return setError('You must tick the acceptance box to execute the Letter of Offer.');
     setBusy(true);
-    setTimeout(() => {
-      setBusy(false);
-      setAcceptedAt(new Date());
-      setView('letter-signed');
-      window.scrollTo(0, 0);
-    }, 900);
+    setTimeout(() => { setBusy(false); setAcceptedAt(new Date()); setView('letter-signed'); window.scrollTo(0, 0); }, 900);
   };
 
   const resetPortal = () => {
@@ -899,12 +824,7 @@ function App() {
     setMissingProfile(false); setIsDownloading(false); setAcceptedAt(null); window.scrollTo(0, 0);
   };
 
-  const submitITRequest = (e) => {
-    e.preventDefault();
-    if(!itRequest.trim()) return;
-    setItRequestSent(true);
-    setTimeout(() => { setItRequest(''); setItRequestSent(false); }, 4000);
-  };
+  const submitITRequest = (e) => { e.preventDefault(); if(!itRequest.trim()) return; setItRequestSent(true); setTimeout(() => { setItRequest(''); setItRequestSent(false); }, 4000); };
 
   const generatePDF = (elementId, filename) => {
     const element = document.getElementById(elementId);
@@ -912,8 +832,7 @@ function App() {
     setIsDownloading(true);
     setTimeout(() => {
       const opt = { margin: 0.5, filename, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, letterRendering: true }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } };
-      html2pdf().set(opt).from(element).save().then(() => setIsDownloading(false))
-        .catch((err) => { console.error("PDF Generation failed:", err); alert("There was an error generating the PDF. Please try again."); setIsDownloading(false); });
+      html2pdf().set(opt).from(element).save().then(() => setIsDownloading(false)).catch((err) => { console.error("PDF Generation failed:", err); alert("There was an error generating the PDF. Please try again."); setIsDownloading(false); });
     }, 100);
   };
 
@@ -924,11 +843,8 @@ function App() {
   const hrEmailBody = encodeURIComponent(`Hello StartEasy HR,\n\nI have accepted and signed my Letter of Offer for the ${selectedRole?.title} role.\n\nDetails:\nFull Legal Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nLocation: ${form.location}\n\nPlease find my signed Letter of Offer attached for your records.\n\nRegards,\n${form.name}`);
   const hrWhatsAppMsg = encodeURIComponent(`Hello StartEasy HR,\n\nI have accepted and signed my *Letter of Offer* for the *${selectedRole?.title}* role.\n\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nLocation: ${form.location}\n\nI am sending my signed PDF document next.`);
 
-  if (authLoading) {
-    return <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0A1F12' }}><i className="fas fa-circle-notch spin" style={{ fontSize: 32, color: '#E8730F' }}></i></div>;
-  }
+  if (authLoading) return <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0A1F12' }}><i className="fas fa-circle-notch spin" style={{ fontSize: 32, color: '#E8730F' }}></i></div>;
 
-  const isAdmin = userData?.email === 'lewismwaba@gmail.com';
   const displayRoleTitle = userData?.email === 'lewismwaba@gmail.com' ? 'Founder & Chief Strategic Officer' : userData?.roleTitle;
   const dashboardRole = userData ? (ROLES[userData.roleId] || ROLES.ceo_function) : null;
 
@@ -938,15 +854,10 @@ function App() {
         <div className="header-content">
           <div className="logo-group" onClick={() => userData ? setView('dashboard') : resetPortal()}>
             <div className="logo-mark">S</div>
-            <div>
-              <div className="logo-text-sub">Team Portal</div>
-              <div className="logo-text-main">StartEasy Zambia</div>
-            </div>
+            <div><div className="logo-text-sub">Team Portal</div><div className="logo-text-main">StartEasy Zambia</div></div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <button className="menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
-            </button>
+            <button className="menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}><i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`}></i></button>
           </div>
         </div>
         {isMenuOpen && (
@@ -1002,14 +913,9 @@ function App() {
                 <p style={{ fontSize: 18, lineHeight: 1.7, color: 'rgba(255,255,255,0.8)', marginBottom: 40, maxWidth: 650, margin: '0 auto 40px' }}>This is a secure portal for team members. If you have received an invitation code, enter it below to review your role brief and execute your formal Letter of Offer.</p>
               </div>
             </section>
-
             <section style={{ padding: '60px 24px', maxWidth: 1000, margin: '0 auto', width: '100%' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 24, marginBottom: 60 }}>
-                {[
-                  { n: '1', t: 'Verify Code', d: 'Enter the unique invitation code sent to your email.' },
-                  { n: '2', t: 'Review Brief', d: 'Read the detailed role description and compensation structure.' },
-                  { n: '3', t: 'Sign & Onboard', d: 'Accept your Letter of Offer, download it, and unlock your workspace.' },
-                ].map((x, i) => (
+                {[{ n: '1', t: 'Verify Code', d: 'Enter the unique invitation code sent to your email.' },{ n: '2', t: 'Review Brief', d: 'Read the detailed role description and compensation structure.' },{ n: '3', t: 'Sign & Onboard', d: 'Accept your Letter of Offer, download it, and unlock your workspace.' }].map((x, i) => (
                   <div key={i} style={{ textAlign: 'center' }}>
                     <div style={{ width: 60, height: 60, borderRadius: '50%', background: '#fff', border: '2px solid #E8730F', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, margin: '0 auto 16px', fontWeight: 800 }}>{x.n}</div>
                     <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8, color: '#0A1F12' }}>{x.t}</h3>
@@ -1017,7 +923,6 @@ function App() {
                   </div>
                 ))}
               </div>
-
               <div style={{ maxWidth: 450, margin: '0 auto', background: '#fff', padding: 40, borderRadius: 16, boxShadow: '0 20px 60px rgba(0,0,0,0.08)', border: '1px solid rgba(10,31,18,.08)' }}>
                 <h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', margin: '0 0 8px', textAlign: 'center' }}>Secure Access</h2>
                 <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', margin: '0 0 24px', textAlign: 'center' }}>Enter your invitation code to proceed. Each code unlocks one seat only.</p>
@@ -1033,18 +938,11 @@ function App() {
         {view === 'login' && (
           <div className="fadein main-container" style={{ minHeight: '80vh', justifyContent: 'center' }}>
             <div style={{ maxWidth: 450, width: '100%', background: '#fff', padding: 40, borderRadius: 16, boxShadow: '0 20px 60px rgba(0,0,0,0.08)', border: '1px solid rgba(10,31,18,.08)' }}>
-              <div style={{ textAlign: 'center', marginBottom: 24 }}>
-                <i className="fas fa-sign-in-alt" style={{ fontSize: 32, color: '#E8730F', marginBottom: 12 }}></i>
-                <h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', margin: 0 }}>HR Portal Login</h2>
-                <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', margin: '8px 0 0' }}>Access your workspace and resources.</p>
-              </div>
+              <div style={{ textAlign: 'center', marginBottom: 24 }}><i className="fas fa-sign-in-alt" style={{ fontSize: 32, color: '#E8730F', marginBottom: 12 }}></i><h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', margin: 0 }}>HR Portal Login</h2><p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', margin: '8px 0 0' }}>Access your workspace and resources.</p></div>
               <form onSubmit={handleLogin}>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Email Address</label>
                 <input type="email" value={loginEmail} onChange={e => setLoginEmail(e.target.value)} placeholder="Enter your registered email" autoComplete="email" style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} required />
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                  <label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: '#0A1F12' }}>Password</label>
-                  <button type="button" onClick={() => { setView('forgot-password'); setAuthError(''); setResetSent(false); setResetEmail(loginEmail); }} style={{ background: 'none', border: 'none', color: '#E8730F', fontSize: 12, fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>Forgot password?</button>
-                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}><label style={{ display: 'block', fontSize: 12, fontWeight: 700, color: '#0A1F12' }}>Password</label><button type="button" onClick={() => { setView('forgot-password'); setAuthError(''); setResetSent(false); setResetEmail(loginEmail); }} style={{ background: 'none', border: 'none', color: '#E8730F', fontSize: 12, fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>Forgot password?</button></div>
                 <div style={{ marginBottom: 16 }}><PasswordField value={loginPassword} onChange={e => setLoginPassword(e.target.value)} placeholder="Enter your password" autoComplete="current-password" /></div>
                 {authError && <div style={{ color: '#B8564F', fontSize: 13, marginBottom: 16, fontWeight: 600, lineHeight: 1.5 }}>{authError}</div>}
                 <Btn type="submit" disabled={busy} size="lg" variant="dark" style={{ width: '100%', marginBottom: 16 }}>{busy ? <><i className="fas fa-circle-notch spin"></i> Logging in…</> : 'Log In'}</Btn>
@@ -1057,19 +955,9 @@ function App() {
         {view === 'forgot-password' && (
           <div className="fadein main-container" style={{ minHeight: '80vh', justifyContent: 'center' }}>
             <div style={{ maxWidth: 450, width: '100%', background: '#fff', padding: 40, borderRadius: 16, boxShadow: '0 20px 60px rgba(0,0,0,0.08)', border: '1px solid rgba(10,31,18,.08)' }}>
-              <div style={{ textAlign: 'center', marginBottom: 24 }}>
-                <i className="fas fa-key" style={{ fontSize: 32, color: '#E8730F', marginBottom: 12 }}></i>
-                <h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', margin: 0 }}>Reset Password</h2>
-                <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', margin: '8px 0 0' }}>{resetSent ? 'Check your inbox for the secure reset link.' : 'We will send a reset link to your registered email.'}</p>
-              </div>
+              <div style={{ textAlign: 'center', marginBottom: 24 }}><i className="fas fa-key" style={{ fontSize: 32, color: '#E8730F', marginBottom: 12 }}></i><h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', margin: 0 }}>Reset Password</h2><p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', margin: '8px 0 0' }}>{resetSent ? 'Check your inbox for the secure reset link.' : 'We will send a reset link to your registered email.'}</p></div>
               {resetSent ? (
-                <div>
-                  <div style={{ background: '#EAF7EE', color: '#1E7B3C', padding: 20, borderRadius: 8, textAlign: 'center', marginBottom: 16 }}>
-                    <i className="fas fa-check-circle" style={{ fontSize: 24, marginBottom: 8, display: 'block' }}></i>
-                    <p style={{ margin: 0, fontSize: 14, fontWeight: 600, lineHeight: 1.5 }}>A password reset link has been sent to <strong>{resetEmail}</strong>. Please check your inbox.</p>
-                  </div>
-                  <Btn onClick={() => { setView('login'); setResetSent(false); setAuthError(''); }} variant="ghost" style={{ width: '100%' }}>Back to Login</Btn>
-                </div>
+                <div><div style={{ background: '#EAF7EE', color: '#1E7B3C', padding: 20, borderRadius: 8, textAlign: 'center', marginBottom: 16 }}><i className="fas fa-check-circle" style={{ fontSize: 24, marginBottom: 8, display: 'block' }}></i><p style={{ margin: 0, fontSize: 14, fontWeight: 600, lineHeight: 1.5 }}>A password reset link has been sent to <strong>{resetEmail}</strong>. Please check your inbox.</p></div><Btn onClick={() => { setView('login'); setResetSent(false); setAuthError(''); }} variant="ghost" style={{ width: '100%' }}>Back to Login</Btn></div>
               ) : (
                 <form onSubmit={handleForgotPassword}>
                   <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Registered Email</label>
@@ -1086,36 +974,18 @@ function App() {
         {view === 'resources' && (
           <div className="fadein main-container">
             <div style={{ maxWidth: 900, width: '100%', margin: '0 auto' }}>
-              <div style={{ textAlign: 'center', marginBottom: 40 }}>
-                <h1 className="serif" style={{ fontSize: 36, color: '#0A1F12', marginBottom: 12 }}>Guidance & Resources</h1>
-                <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.6)', maxWidth: 600, margin: '0 auto' }}>Access the official documents, handbooks, and SOPs required for your role.</p>
-              </div>
+              <div style={{ textAlign: 'center', marginBottom: 40 }}><h1 className="serif" style={{ fontSize: 36, color: '#0A1F12', marginBottom: 12 }}>Guidance & Resources</h1><p style={{ fontSize: 16, color: 'rgba(10,31,18,0.6)', maxWidth: 600, margin: '0 auto' }}>Access the official documents, handbooks, and SOPs required for your role.</p></div>
               <div style={{ display: 'grid', gap: 16 }}>
                 {DEFAULT_RESOURCES.map((doc) => (
                   <div key={doc.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 24, background: '#fff', border: '1px solid #eee', borderRadius: 12, flexWrap: 'wrap', gap: 16 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                      <div style={{ width: 48, height: 48, borderRadius: 10, background: '#F5FAF6', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}><i className="fas fa-file-pdf"></i></div>
-                      <div>
-                        <h4 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{doc.title}</h4>
-                        <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', margin: 0 }}>{doc.desc} • {doc.type} ({doc.size})</p>
-                      </div>
-                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}><div style={{ width: 48, height: 48, borderRadius: 10, background: '#F5FAF6', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}><i className="fas fa-file-pdf"></i></div><div><h4 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{doc.title}</h4><p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', margin: 0 }}>{doc.desc} • {doc.type} ({doc.size})</p></div></div>
                     <Btn onClick={() => downloadMockPDF(doc.title)} size="md" variant="ghost"><i className="fas fa-download"></i> Download</Btn>
                   </div>
                 ))}
                 {resources.map((doc) => (
                   <div key={doc.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 24, background: '#fff', border: '1px solid #eee', borderRadius: 12, flexWrap: 'wrap', gap: 16 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                      <div style={{ width: 48, height: 48, borderRadius: 10, background: '#F5FAF6', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}><i className="fas fa-file-pdf"></i></div>
-                      <div>
-                        <h4 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{doc.title}</h4>
-                        <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', margin: 0 }}>{doc.desc}</p>
-                      </div>
-                    </div>
-                    <div style={{ display: 'flex', gap: 8 }}>
-                      <a href={doc.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}><Btn size="md" variant="ghost"><i className="fas fa-download"></i> Download</Btn></a>
-                      {isAdmin && <Btn onClick={() => handleDeleteResource(doc.id)} size="md" variant="danger"><i className="fas fa-trash"></i></Btn>}
-                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}><div style={{ width: 48, height: 48, borderRadius: 10, background: '#F5FAF6', color: '#E8730F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}><i className="fas fa-file-pdf"></i></div><div><h4 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{doc.title}</h4><p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', margin: 0 }}>{doc.desc}</p></div></div>
+                    <div style={{ display: 'flex', gap: 8 }}><a href={doc.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}><Btn size="md" variant="ghost"><i className="fas fa-download"></i> Download</Btn></a>{isAdmin && <Btn onClick={() => handleDeleteResource(doc.id)} size="md" variant="danger"><i className="fas fa-trash"></i></Btn>}</div>
                   </div>
                 ))}
               </div>
@@ -1127,29 +997,14 @@ function App() {
           <div className="fadein main-container">
             <div style={{ maxWidth: 850, margin: '0 auto', background: '#fff', padding: '40px 50px', borderRadius: 16, border: '1px solid rgba(10,31,18,0.08)', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
               <div style={{ borderBottom: '2px solid #eee', paddingBottom: 24, marginBottom: 24 }}>
-                {selectedRole.legalTitle && (
-                  <div style={{ display: 'inline-block', background: '#FFF9E6', color: '#8A6828', padding: '4px 12px', borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 12 }}>Legal Title: {selectedRole.legalTitle}</div>
-                )}
-                {selectedRole.category && (
-                  <div style={{ display: 'inline-block', background: '#EAF7EE', color: '#1E7B3C', padding: '4px 12px', borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 12, marginLeft: 8 }}>{selectedRole.category}</div>
-                )}
+                {selectedRole.legalTitle && (<div style={{ display: 'inline-block', background: '#FFF9E6', color: '#8A6828', padding: '4px 12px', borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 12 }}>Legal Title: {selectedRole.legalTitle}</div>)}
+                {selectedRole.category && (<div style={{ display: 'inline-block', background: '#EAF7EE', color: '#1E7B3C', padding: '4px 12px', borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 12, marginLeft: 8 }}>{selectedRole.category}</div>)}
                 <h1 className="serif" style={{ fontSize: 36, color: '#0A1F12', margin: '0 0 16px' }}>{selectedRole.title}</h1>
                 <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.7)', margin: 0, lineHeight: 1.7 }}>{selectedRole.summary}</p>
                 <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', marginTop: 12, fontWeight: 600 }}>{selectedRole.reporting}</p>
               </div>
-              <div>
-                <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-list-check" style={{ color: '#E8730F', marginRight: 8 }}></i> Specific Duties & Responsibilities</h4>
-                <ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 20, margin: 0, lineHeight: 1.7 }}>
-                  {selectedRole.responsibilities.map((item, i) => <li key={i} style={{ marginBottom: 10 }} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}
-                </ul>
-              </div>
-              <div style={{ marginTop: 24 }}>
-                <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-wallet" style={{ color: '#1E7B3C', marginRight: 8 }}></i> Compensation (summary — full terms are in the Letter of Offer)</h4>
-                <ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', marginBottom: 24, lineHeight: 1.7, background: '#F9FBFA', padding: '16px 16px 16px 36px', borderRadius: 8 }}>
-                  {selectedRole.compensation.map((item, i) => <li key={i} style={{ marginBottom: 10 }} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}
-                </ul>
-              </div>
-
+              <div><h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-list-check" style={{ color: '#E8730F', marginRight: 8 }}></i> Specific Duties & Responsibilities</h4><ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 20, margin: 0, lineHeight: 1.7 }}>{selectedRole.responsibilities.map((item, i) => <li key={i} style={{ marginBottom: 10 }} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul></div>
+              <div style={{ marginTop: 24 }}><h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-wallet" style={{ color: '#1E7B3C', marginRight: 8 }}></i> Compensation (summary — full terms are in the Letter of Offer)</h4><ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', marginBottom: 24, lineHeight: 1.7, background: '#F9FBFA', padding: '16px 16px 16px 36px', borderRadius: 8 }}>{selectedRole.compensation.map((item, i) => <li key={i} style={{ marginBottom: 10 }} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul></div>
               <div style={{ borderTop: '1px solid #eee', paddingTop: 24 }}>
                 <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-user-check" style={{ color: '#1B6CA8', marginRight: 8 }}></i> Step 1 — Enter Your Legal Details</h4>
                 <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.7)', marginBottom: 16 }}>These details will appear on your Letter of Offer and are required before it can be generated. Your <strong>Full Legal Name</strong> must match your legal identity.</p>
@@ -1160,11 +1015,7 @@ function App() {
                   <span><strong>Physical Location:</strong><br/><input className="doc-input-line" value={form.location} onChange={e => setForm({...form, location: e.target.value})} placeholder="e.g. Lusaka, Zambia" required /></span>
                 </div>
                 {error && <div style={{ color: '#B8564F', fontSize: 13, marginTop: 16, fontWeight: 600 }}>{error}</div>}
-                <div style={{ marginTop: 24 }}>
-                  <Btn onClick={goToLetter} size="lg" variant="primary" style={{ width: '100%', maxWidth: 460 }}>
-                    Generate My Letter of Offer <i className="fas fa-arrow-right"></i>
-                  </Btn>
-                </div>
+                <div style={{ marginTop: 24 }}><Btn onClick={goToLetter} size="lg" variant="primary" style={{ width: '100%', maxWidth: 460 }}>Generate My Letter of Offer <i className="fas fa-arrow-right"></i></Btn></div>
               </div>
             </div>
           </div>
@@ -1172,9 +1023,7 @@ function App() {
 
         {view === 'letter' && selectedRole && (
           <div className="fadein main-container">
-            <div className="no-print" style={{ maxWidth: 850, width: '100%', marginBottom: 16, textAlign: 'right' }}>
-              <Btn onClick={() => { setView('brief'); window.scrollTo(0, 0); }} variant="ghost" size="sm"><i className="fas fa-arrow-left"></i> Back to Role Brief</Btn>
-            </div>
+            <div className="no-print" style={{ maxWidth: 850, width: '100%', marginBottom: 16, textAlign: 'right' }}><Btn onClick={() => { setView('brief'); window.scrollTo(0, 0); }} variant="ghost" size="sm"><i className="fas fa-arrow-left"></i> Back to Role Brief</Btn></div>
             <LetterOfOffer role={selectedRole} form={form} setForm={setForm} agreed={agreed} setAgreed={setAgreed} error={error} busy={busy} onAccept={acceptLetter} acceptedAt={acceptedAt} />
           </div>
         )}
@@ -1182,32 +1031,22 @@ function App() {
         {view === 'letter-signed' && selectedRole && (
           <div className="fadein main-container">
             <div className="no-print" style={{ maxWidth: 850, width: '100%', background: '#fff', padding: 40, borderRadius: 16, marginBottom: 24 }}>
-              <div style={{ textAlign: 'center', marginBottom: 24 }}>
-                <h2 className="serif" style={{ fontSize: 28, color: '#0A1F12', margin: '0 0 8px' }}>Letter of Offer Accepted!</h2>
-                <p style={{ fontSize: 15, color: 'rgba(10,31,18,0.7)' }}>Please download the signed Letter of Offer, sign it, and send a copy to HR before creating your account.</p>
-              </div>
+              <div style={{ textAlign: 'center', marginBottom: 24 }}><h2 className="serif" style={{ fontSize: 28, color: '#0A1F12', margin: '0 0 8px' }}>Letter of Offer Accepted!</h2><p style={{ fontSize: 15, color: 'rgba(10,31,18,0.7)' }}>Please download the signed Letter of Offer, sign it, and send a copy to HR before creating your account.</p></div>
               <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', marginBottom: 24 }}>
                 <Btn onClick={handleDownloadPDF} disabled={isDownloading} size="lg" variant="dark">{isDownloading ? <><i className="fas fa-circle-notch spin"></i> Generating PDF...</> : <><i className="fas fa-download"></i> 1. Download Signed Letter</>}</Btn>
                 <a href={`https://wa.me/260762499581?text=${hrWhatsAppMsg}`} target="_blank" rel="noopener noreferrer"><Btn size="lg" variant="success" style={{ width: '100%' }}><i className="fab fa-whatsapp"></i> 2. Send via WhatsApp</Btn></a>
                 <a href={`mailto:hr@starteasyzambia.com?subject=${hrEmailSubject}&body=${hrEmailBody}`}><Btn size="lg" variant="ghost" style={{ width: '100%' }}><i className="fas fa-envelope"></i> 2. Send via Email</Btn></a>
               </div>
-              <div style={{ textAlign: 'center', borderTop: '1px solid #eee', paddingTop: 24 }}>
-                <Btn onClick={() => { setView('create-account'); window.scrollTo(0,0); }} size="lg" variant="primary" style={{ width: '100%', maxWidth: 400 }}>3. Proceed to Create Account <i className="fas fa-arrow-right"></i></Btn>
-              </div>
+              <div style={{ textAlign: 'center', borderTop: '1px solid #eee', paddingTop: 24 }}><Btn onClick={() => { setView('create-account'); window.scrollTo(0,0); }} size="lg" variant="primary" style={{ width: '100%', maxWidth: 400 }}>3. Proceed to Create Account <i className="fas fa-arrow-right"></i></Btn></div>
             </div>
-            <div id="letter-to-pdf">
-              <LetterOfOffer role={selectedRole} form={form} setForm={() => {}} agreed={agreed} setAgreed={() => {}} error="" busy={false} onAccept={() => {}} readonly={true} acceptedAt={acceptedAt} />
-            </div>
+            <div id="letter-to-pdf"><LetterOfOffer role={selectedRole} form={form} setForm={() => {}} agreed={agreed} setAgreed={() => {}} error="" busy={false} onAccept={() => {}} readonly={true} acceptedAt={acceptedAt} /></div>
           </div>
         )}
 
         {view === 'create-account' && selectedRole && (
           <div className="fadein main-container" style={{ minHeight: '80vh', justifyContent: 'center' }}>
             <div style={{ maxWidth: 500, width: '100%', background: '#fff', padding: 40, borderRadius: 16 }}>
-              <div style={{ textAlign: 'center', marginBottom: 24 }}>
-                <h2 className="serif" style={{ fontSize: 26, color: '#0A1F12', margin: '0 0 8px' }}>Create Account</h2>
-                <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)' }}>Set a password to access your workspace.</p>
-              </div>
+              <div style={{ textAlign: 'center', marginBottom: 24 }}><h2 className="serif" style={{ fontSize: 26, color: '#0A1F12', margin: '0 0 8px' }}>Create Account</h2><p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)' }}>Set a password to access your workspace.</p></div>
               <form onSubmit={handleCreateAccount}>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6 }}>Email</label>
                 <input type="email" value={form.email} readOnly style={{ width: '100%', padding: 12, background: '#f9f9f9', border: '1px solid #eee', borderRadius: 8, marginBottom: 16 }} />
@@ -1224,10 +1063,7 @@ function App() {
 
         {view === 'dashboard' && !userData && (
           <div className="fadein main-container" style={{ minHeight: '60vh', justifyContent: 'center' }}>
-            <div style={{ background: '#fff', padding: 40, borderRadius: 16, textAlign: 'center', maxWidth: 450 }}>
-              <h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', marginBottom: 12 }}>Profile Not Found</h2>
-              <Btn onClick={handleLogout} variant="primary" style={{ width: '100%' }}>Log Out & Try Again</Btn>
-            </div>
+            <div style={{ background: '#fff', padding: 40, borderRadius: 16, textAlign: 'center', maxWidth: 450 }}><h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', marginBottom: 12 }}>Profile Not Found</h2><Btn onClick={handleLogout} variant="primary" style={{ width: '100%' }}>Log Out & Try Again</Btn></div>
           </div>
         )}
 
@@ -1238,9 +1074,9 @@ function App() {
                 <h1 className="serif" style={{ fontSize: 32, margin: '0 0 12px' }}>Welcome to the Team, {userData.name.split(' ')[0]}!</h1>
                 <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.8)' }}>Role: <strong>{displayRoleTitle}</strong></p>
                 {userData.startDate && <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', marginTop: 8 }}>Engagement Start Date: <strong>{userData.startDate}</strong></p>}
+                {isAdmin && <p style={{ fontSize: 13, color: '#F5A623', marginTop: 12, fontWeight: 700 }}><i className="fas fa-shield-alt"></i> Admin Mode — You can edit and remove team members and their photos.</p>}
               </div>
 
-              {/* Team Members Section with Photo Editing */}
               <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
                   <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>Our Team</h2>
@@ -1253,91 +1089,63 @@ function App() {
                     return (
                       <div key={member.id} className="team-card">
                         <div className="team-avatar-wrap">
-                          <img
-                            className="team-avatar"
-                            src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0A1F12&color=fff&size=120`}
-                            alt={member.name}
-                            onError={(e) => handleImageError(e, member.name)}
-                          />
-                          {canEditPhoto && (
-                            <div className="team-avatar-edit" onClick={() => openPhotoEditor(member.id)} title="Change photo">
-                              <i className="fas fa-camera"></i>
-                            </div>
-                          )}
+                          <img className="team-avatar" src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0A1F12&color=fff&size=120`} alt={member.name} onError={(e) => handleImageError(e, member.name)} />
+                          {canEditPhoto && (<div className="team-avatar-edit" onClick={() => openPhotoEditor(member.id)} title="Change photo"><i className="fas fa-camera"></i></div>)}
                         </div>
-                        <h4 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>
-                          {member.name}
-                          {isYou && <span className="you-badge">You</span>}
-                        </h4>
+                        <h4 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{member.name}{isYou && <span className="you-badge">You</span>}</h4>
                         <p style={{ fontSize: 12.5, color: 'rgba(10,31,18,0.6)', margin: '0 0 8px', fontWeight: 600 }}>{member.roleTitle}</p>
-                        {member.category && (
-                          <p style={{ fontSize: 11, color: 'rgba(10,31,18,0.45)', margin: 0 }}>{member.category}</p>
+                        {member.category && (<p style={{ fontSize: 11, color: 'rgba(10,31,18,0.45)', margin: 0 }}>{member.category}</p>)}
+                        {isAdmin && !isYou && (
+                          <div style={{ display: 'flex', gap: 6, justifyContent: 'center', marginTop: 12 }}>
+                            <Btn onClick={() => openEditMember(member)} size="sm" variant="ghost" style={{ padding: '5px 10px', fontSize: 11 }}><i className="fas fa-edit"></i> Edit</Btn>
+                            <Btn onClick={() => handleDeleteMember(member.id, member.name)} size="sm" variant="danger" style={{ padding: '5px 10px', fontSize: 11 }}><i className="fas fa-trash"></i></Btn>
+                          </div>
                         )}
                       </div>
                     );
                   })}
-                  {teamMembers.length === 0 && (
-                    <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 40, color: 'rgba(10,31,18,0.4)' }}>
-                      <i className="fas fa-users" style={{ fontSize: 32, marginBottom: 12, display: 'block' }}></i>
-                      <p>No team members yet.</p>
-                    </div>
-                  )}
+                  {teamMembers.length === 0 && (<div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 40, color: 'rgba(10,31,18,0.4)' }}><i className="fas fa-users" style={{ fontSize: 32, marginBottom: 12, display: 'block' }}></i><p>No team members yet.</p></div>)}
                 </div>
               </div>
 
-              {/* Photo Edit Modal */}
               {showPhotoEdit && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(10,31,18,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: 20 }}>
-                  <div style={{ background: '#fff', borderRadius: 16, padding: 32, maxWidth: 400, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+                  <div style={{ background: '#fff', borderRadius: 16, padding: 32, maxWidth: 420, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
                       <h3 className="serif" style={{ fontSize: 20, color: '#0A1F12', margin: 0 }}>Update Photo</h3>
-                      <button onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null); }} style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: 'rgba(10,31,18,0.5)', padding: 0 }}>
-                        <i className="fas fa-times"></i>
-                      </button>
+                      <button onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null); }} style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: 'rgba(10,31,18,0.5)', padding: 0 }}><i className="fas fa-times"></i></button>
                     </div>
                     <div style={{ textAlign: 'center', marginBottom: 24 }}>
-                      <img
-                        src={photoPreview || (teamMembers.find(m => m.id === photoTargetUid)?.photoUrl) || `https://ui-avatars.com/api/?name=${encodeURIComponent(teamMembers.find(m => m.id === photoTargetUid)?.name || 'User')}&background=0A1F12&color=fff&size=120`}
-                        alt="Preview"
-                        style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', border: '4px solid #fff', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                        onError={(e) => handleImageError(e, teamMembers.find(m => m.id === photoTargetUid)?.name || 'User')}
-                      />
+                      <img src={photoPreview || (teamMembers.find(m => m.id === photoTargetUid)?.photoUrl) || `https://ui-avatars.com/api/?name=${encodeURIComponent(teamMembers.find(m => m.id === photoTargetUid)?.name || 'User')}&background=0A1F12&color=fff&size=120`} alt="Preview" style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', border: '4px solid #fff', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} onError={(e) => handleImageError(e, teamMembers.find(m => m.id === photoTargetUid)?.name || 'User')} />
                     </div>
                     <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 8, color: '#0A1F12' }}>Select New Photo</label>
                     <input type="file" accept="image/*" onChange={handlePhotoSelect} style={{ width: '100%', padding: 10, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16, fontSize: 13 }} />
-                    <div style={{ display: 'flex', gap: 12 }}>
-                      <Btn onClick={handleUpdatePhoto} disabled={photoSaving || !photoFile} variant="primary" style={{ flex: 1 }}>
-                        {photoSaving ? <><i className="fas fa-circle-notch spin"></i> Saving...</> : 'Save Photo'}
-                      </Btn>
-                      <Btn onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null); }} variant="ghost" style={{ flex: 1 }}>Cancel</Btn>
+                    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                      <Btn onClick={handleUpdatePhoto} disabled={photoSaving || !photoFile} variant="primary" style={{ flex: '1 1 140px' }}>{photoSaving ? <><i className="fas fa-circle-notch spin"></i> Saving...</> : 'Save Photo'}</Btn>
+                      <Btn onClick={handleRemovePhoto} disabled={photoSaving} variant="danger" style={{ flex: '1 1 140px' }}>{photoSaving ? '...' : <><i className="fas fa-trash"></i> Remove Photo</>}</Btn>
                     </div>
+                    <div style={{ marginTop: 12 }}><Btn onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null); }} variant="ghost" style={{ width: '100%' }}>Cancel</Btn></div>
+                    {isAdmin && photoTargetUid !== user.uid && (<p style={{ fontSize: 11.5, color: 'rgba(10,31,18,0.5)', marginTop: 12, textAlign: 'center' }}><i className="fas fa-shield-alt"></i> Admin override: you are editing another member's photo.</p>)}
                   </div>
                 </div>
               )}
 
-              {/* Edit Member Modal (Admin only) */}
               {editingMember && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(10,31,18,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: 20 }}>
                   <div style={{ background: '#fff', borderRadius: 16, padding: 32, maxWidth: 450, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
                       <h3 className="serif" style={{ fontSize: 20, color: '#0A1F12', margin: 0 }}>Edit Member</h3>
-                      <button onClick={() => setEditingMember(null)} style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: 'rgba(10,31,18,0.5)', padding: 0 }}>
-                        <i className="fas fa-times"></i>
-                      </button>
+                      <button onClick={() => setEditingMember(null)} style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: 'rgba(10,31,18,0.5)', padding: 0 }}><i className="fas fa-times"></i></button>
                     </div>
                     <form onSubmit={handleEditMember}>
                       <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Full Name</label>
                       <input type="text" value={editName} onChange={e => setEditName(e.target.value)} required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} />
                       <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Role</label>
                       <select value={editRoleId} onChange={e => setEditRoleId(e.target.value)} required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }}>
-                        {Object.values(ROLES).map(r => (
-                          <option key={r.id} value={r.id}>{r.title}</option>
-                        ))}
+                        {Object.values(ROLES).map(r => (<option key={r.id} value={r.id}>{r.title}</option>))}
                       </select>
                       <div style={{ display: 'flex', gap: 12 }}>
-                        <Btn type="submit" disabled={editSaving} variant="primary" style={{ flex: 1 }}>
-                          {editSaving ? <><i className="fas fa-circle-notch spin"></i> Saving...</> : 'Save Changes'}
-                        </Btn>
+                        <Btn type="submit" disabled={editSaving} variant="primary" style={{ flex: 1 }}>{editSaving ? <><i className="fas fa-circle-notch spin"></i> Saving...</> : 'Save Changes'}</Btn>
                         <Btn onClick={() => setEditingMember(null)} variant="ghost" style={{ flex: 1 }}>Cancel</Btn>
                       </div>
                     </form>
@@ -1351,31 +1159,20 @@ function App() {
                   <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.8)', lineHeight: 1.7, marginBottom: 20 }}>"Welcome aboard. We are building something truly special here at StartEasy Zambia. Your role is critical to our success."</p>
                   <p style={{ fontSize: 14, fontWeight: 700 }}>— Mwaba Lewis, Founder</p>
                 </div>
-
                 <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)' }}>
                   <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 16 }}>My Signed Letter of Offer</h3>
                   <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', marginBottom: 16, lineHeight: 1.5 }}>Need another copy of your signed Letter of Offer? Download it directly here.</p>
                   <Btn onClick={handleDownloadDashboardPDF} disabled={isDownloading} variant="dark" style={{ width: '100%' }}>{isDownloading ? <><i className="fas fa-circle-notch spin"></i> Generating...</> : <><i className="fas fa-file-pdf"></i> Download Letter of Offer</>}</Btn>
                 </div>
-
                 <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)' }}>
                   <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 16 }}>Request IT Setup</h3>
-                  {itRequestSent ? (
-                    <div style={{ background: '#EAF7EE', color: '#1E7B3C', padding: 16, borderRadius: 8, textAlign: 'center', fontSize: 14, fontWeight: 600 }}>Request Sent!</div>
-                  ) : (
-                    <form onSubmit={submitITRequest}>
-                      <textarea value={itRequest} onChange={e => setItRequest(e.target.value)} placeholder="Need a laptop or software?" style={{ width: '100%', height: 80, padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} />
-                      <Btn type="submit" variant="ghost" style={{ width: '100%' }}>Send Request</Btn>
-                    </form>
+                  {itRequestSent ? (<div style={{ background: '#EAF7EE', color: '#1E7B3C', padding: 16, borderRadius: 8, textAlign: 'center', fontSize: 14, fontWeight: 600 }}>Request Sent!</div>) : (
+                    <form onSubmit={submitITRequest}><textarea value={itRequest} onChange={e => setItRequest(e.target.value)} placeholder="Need a laptop or software?" style={{ width: '100%', height: 80, padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} /><Btn type="submit" variant="ghost" style={{ width: '100%' }}>Send Request</Btn></form>
                   )}
                 </div>
               </div>
 
-              {dashboardRole && (
-                <div id="dashboard-letter-to-pdf" style={{ marginBottom: 32 }}>
-                  <LetterOfOffer role={dashboardRole} form={{ name: userData.name || '', email: userData.email || '', phone: userData.phone || '', location: userData.location || '' }} setForm={() => {}} agreed={true} setAgreed={() => {}} error="" busy={false} onAccept={() => {}} readonly={true} acceptedAt={acceptedAt} />
-                </div>
-              )}
+              {dashboardRole && (<div id="dashboard-letter-to-pdf" style={{ marginBottom: 32 }}><LetterOfOffer role={dashboardRole} form={{ name: userData.name || '', email: userData.email || '', phone: userData.phone || '', location: userData.location || '' }} setForm={() => {}} agreed={true} setAgreed={() => {}} error="" busy={false} onAccept={() => {}} readonly={true} acceptedAt={acceptedAt} /></div>)}
 
               {isAdmin && (
                 <div style={{ background: '#FFF9E6', borderRadius: 16, padding: 32, border: '1px solid #F0E0A0', marginBottom: 32 }}>
@@ -1394,27 +1191,9 @@ function App() {
                   <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 24 }}>Admin: Code Entry Logs</h2>
                   <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-                      <thead>
-                        <tr style={{ background: '#F9FBFA', borderBottom: '1px solid #eee' }}>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Code</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Category</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Time</th>
-                        </tr>
-                      </thead>
+                      <thead><tr style={{ background: '#F9FBFA', borderBottom: '1px solid #eee' }}><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Code</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Category</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Time</th></tr></thead>
                       <tbody>
-                        {inviteLogs.length === 0 ? (
-                          <tr><td colSpan="4" style={{ padding: 20, textAlign: 'center', color: 'rgba(10,31,18,0.5)' }}>No code entries recorded yet.</td></tr>
-                        ) : (
-                          inviteLogs.map(log => (
-                            <tr key={log.id} style={{ borderBottom: '1px solid #eee' }}>
-                              <td style={{ padding: 12, fontWeight: 700 }}>{log.code}</td>
-                              <td style={{ padding: 12 }}>{log.category || '—'}</td>
-                              <td style={{ padding: 12 }}>{log.roleTitle}</td>
-                              <td style={{ padding: 12, color: 'rgba(10,31,18,0.6)' }}>{log.timestamp ? new Date(log.timestamp.toDate()).toLocaleString() : 'Pending...'}</td>
-                            </tr>
-                          ))
-                        )}
+                        {inviteLogs.length === 0 ? (<tr><td colSpan="4" style={{ padding: 20, textAlign: 'center', color: 'rgba(10,31,18,0.5)' }}>No code entries recorded yet.</td></tr>) : (inviteLogs.map(log => (<tr key={log.id} style={{ borderBottom: '1px solid #eee' }}><td style={{ padding: 12, fontWeight: 700 }}>{log.code}</td><td style={{ padding: 12 }}>{log.category || '—'}</td><td style={{ padding: 12 }}>{log.roleTitle}</td><td style={{ padding: 12, color: 'rgba(10,31,18,0.6)' }}>{log.timestamp ? new Date(log.timestamp.toDate()).toLocaleString() : 'Pending...'}</td></tr>)))}
                       </tbody>
                     </table>
                   </div>
@@ -1426,31 +1205,19 @@ function App() {
                   <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 24 }}>Admin: Registered Builders</h2>
                   <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-                      <thead>
-                        <tr style={{ background: '#F9FBFA', borderBottom: '1px solid #eee' }}>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Full Legal Name</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Email</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Category</th>
-                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Start Date</th>
-                          <th style={{ padding: 12, textAlign: 'center', fontWeight: 700 }}>Actions</th>
-                        </tr>
-                      </thead>
+                      <thead><tr style={{ background: '#F9FBFA', borderBottom: '1px solid #eee' }}><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Full Legal Name</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Email</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Category</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Start Date</th><th style={{ padding: 12, textAlign: 'center', fontWeight: 700 }}>Actions</th></tr></thead>
                       <tbody>
                         {teamMembers.map(member => (
                           <tr key={member.id} style={{ borderBottom: '1px solid #eee' }}>
-                            <td style={{ padding: 12, fontWeight: 700 }}>{member.name}</td>
+                            <td style={{ padding: 12, fontWeight: 700 }}>{member.name}{member.id === user.uid && <span className="you-badge">You</span>}</td>
                             <td style={{ padding: 12 }}>{member.email}</td>
                             <td style={{ padding: 12 }}>{member.roleTitle}</td>
                             <td style={{ padding: 12 }}>{member.category || '—'}</td>
                             <td style={{ padding: 12 }}>{member.startDate || '—'}</td>
-                            <td style={{ padding: 12, textAlign: 'center' }}>
-                              <Btn onClick={() => { setEditingMember(member); setEditName(member.name); setEditRoleId(member.roleId || 'ceo_function'); }} size="sm" variant="ghost" style={{ padding: '6px 12px', fontSize: 12, marginRight: 6 }}>
-                                <i className="fas fa-edit"></i> Edit
-                              </Btn>
-                              <Btn onClick={() => handleDeleteMember(member.id, member.name)} size="sm" variant="danger" style={{ padding: '6px 12px', fontSize: 12 }}>
-                                <i className="fas fa-trash"></i>
-                              </Btn>
+                            <td style={{ padding: 12, textAlign: 'center', whiteSpace: 'nowrap' }}>
+                              <Btn onClick={() => openPhotoEditor(member.id)} size="sm" variant="ghost" style={{ padding: '6px 10px', fontSize: 11, marginRight: 6 }} title="Change photo"><i className="fas fa-camera"></i></Btn>
+                              <Btn onClick={() => openEditMember(member)} size="sm" variant="ghost" style={{ padding: '6px 10px', fontSize: 11, marginRight: 6 }} title="Edit name/role"><i className="fas fa-edit"></i> Edit</Btn>
+                              <Btn onClick={() => handleDeleteMember(member.id, member.name)} size="sm" variant="danger" style={{ padding: '6px 10px', fontSize: 11 }} title="Delete member"><i className="fas fa-trash"></i></Btn>
                             </td>
                           </tr>
                         ))}
