@@ -22,7 +22,6 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 @keyframes fi { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .spin { animation: spin 1s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
-
 .site-header { position: sticky; top: 0; z-index: 100; background: #0A1F12; padding: 16px 24px; border-bottom: 1px solid rgba(245,166,35,.1); width: 100%; }
 .header-content { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
 .logo-group { display: flex; align-items: center; gap: 12px; cursor: pointer; }
@@ -34,7 +33,6 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 .nav-item { padding: 14px 20px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; color: #0A1F12; text-decoration: none; border-bottom: 1px solid #eee; transition: background 0.2s; cursor: pointer; }
 .nav-item:hover { background: #F5FAF6; }
 .nav-item:last-child { border-bottom: none; color: #B8564F; }
-
 .main-container { width: 100%; max-width: 100vw; padding: 40px 16px; overflow-x: hidden; display: flex; flex-direction: column; align-items: center;}
 .el { background:#fff; border:1px solid #D0D0D0; border-radius:8px; padding:40px 50px; font-size:13.5px; line-height:1.8; color:#222; box-shadow: 0 10px 30px rgba(0,0,0,.05); max-width: 850px; width: 100%; margin: 0 auto; overflow-wrap: break-word; }
 .el .eh{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:18px;border-bottom:3px solid #0A1F12;margin-bottom:24px;flex-wrap:wrap}
@@ -82,7 +80,8 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 const fmt = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-// ───────────────────────── 8-SEAT BUILDER STRUCTURE ─────────────────────────
+// Seat figures are used ONLY for project-based work (project remuneration + completion + success fee),
+// never as a fixed monthly salary on normal revenue work. Monthly Incentive Pool governs revenue work.
 const ROLES = {
   founder_cso: {
     id: 'founder_cso', category: 'Founding & Strategic Builders',
@@ -99,23 +98,24 @@ const ROLES = {
       '**Business development:** Actively originate or contribute to revenue-generating business as a shared responsibility across the team.',
       '**Team building:** Recruit, onboard and mentor productive team members as part of progression.'
     ],
-    month1: 'You will confirm the governance calendar, advisory-board agenda, and the Year 1 monthly revenue ramp (K50,000 in Month 1 rising to K251,750 in Months 9–12). You will agree the builder activation rules and coverage test with the CEO function.',
-    month2: 'You will chair the first advisory-board review, approve the builder activation plan for the first Track 2 engagement, and confirm the commencement-fee reserve process.',
-    month3: 'You will review Q1 performance against the monthly ramp, approve any Founder builder allocations (with recusal where required), and confirm the long-term participation pathway.',
+    month1: 'You will confirm the governance calendar, advisory-board agenda, and the Year 1 monthly revenue ramp (K50,000 in Month 1 rising to K251,750 in Months 9–12). You will agree the direct delivery cost definition and Monthly Incentive Pool process with the CEO function.',
+    month2: 'You will chair the first advisory-board review, approve the project-based activation plan (e.g., pre-seed or seed raise project), and confirm the commencement-fee reserve process.',
+    month3: 'You will review Q1 performance against the monthly ramp, approve any Founder project allocations (with recusal where required), and confirm the long-term participation pathway.',
     compensation: [
       '**Ownership:** You hold a founder ownership interest in Basiwel Holistic Ventures Limited and may receive dividends or profit distributions approved by the board.',
-      '**Builder allocation (active Track 2 only):** Project Pay **USD 700/month** + Monthly Delivery Incentive **USD 350/month** = **USD 1,050/month protected** while actively assigned to a Track 2 engagement.',
-      '**Project Completion Fee:** **USD 750** per completed project/milestone.',
-      '**New Client Bonus:** **USD 250–500** per new client signing a Track 2 engagement of at least **K750,000**, paid only from the commencement fee actually received.',
-      '**Success Fee:** **15%** of fees actually received from projects you helped win or deliver (split between origination and delivery by contribution, agreed in writing per engagement).',
+      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (calculated on collected contribution margin and paid only when the monthly revenue target is met; 0% below 70% achievement, then 10%–25% by tier). There is no fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects (e.g., StartEasy raising a pre-seed or seed round, or internal builds that are not direct client revenue): Project Remuneration **USD 700/month** plus Monthly Execution Incentive **USD 350/month** = **USD 1,050/month**, paid only while the project is active and only from that project’s funds actually received.',
+      '**Project Completion Fee:** **USD 750** per completed project milestone, paid from received project funds.',
+      '**Success Fee:** **15%** of project fees actually received (split between origination and delivery by contribution, agreed in writing per project).',
+      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, paid only from that client’s commencement fee actually received.',
       '**Quarterly Contribution Bonus:** **USD 400**, only in quarters where client fees are received and KPIs are met.',
-      '**No salary or retainer:** No retainer, salary or pay when there is no active project. A Founder receiving a builder allocation does not also receive a separate salary or advisory fee for the same work. Any advisory allocation requires advisory board approval, with the Founder recusing from that vote.'
+      '**No salary or retainer:** No retainer, salary or guaranteed monthly pay. A Founder receiving a project allocation does not also receive a separate salary or advisory fee for the same work. Any advisory allocation requires advisory board approval, with the Founder recusing from that vote.'
     ],
     resources: 'Full access to company data, board reports and legal counsel, supported by Basiwel Holistic Ventures Limited.',
     environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
     terms: [
       '**Status:** You are engaged as an independent builder/contractor, not an employee. Nothing in this offer creates an employment relationship. You are responsible for your own taxes and statutory registrations unless otherwise agreed in writing.',
-      '**No double counting:** You do not receive a separate salary or advisory fee for work already covered by your builder allocation.',
+      '**No double counting:** You do not receive a separate salary or advisory fee for work already covered by your project allocation or incentive pool.',
       '**Confidentiality:** Strict confidentiality of Firm, client, partner and Basiwel Holistic Ventures Limited information during and after engagement.',
       '**Exclusivity & non-solicit:** You work exclusively for StartEasy Zambia and will not solicit the Firm’s clients, partners or team members for 12 months after engagement ends.',
       '**Termination:** Either party may end the engagement on 30 days’ written notice, or immediately for serious breach.'
@@ -135,17 +135,18 @@ const ROLES = {
       '**Team building:** Recruit, onboard and mentor productive team members.',
       '**Governance participation:** Support board-level commercial reporting.'
     ],
-    month1: 'You will confirm the commercial pipeline, pricing and service catalogue for Track 1 and Track 2, and agree the origination/delivery split for the 15% success fee.',
-    month2: 'You will lead the first Track 2 client acquisition and confirm the New Client Bonus process with the commencement-fee reserve.',
-    month3: 'You will review Q1 commercial performance and confirm the commercial builder activation plan with the CEO function.',
+    month1: 'You will confirm the commercial pipeline, pricing and service catalogue, and agree the origination/delivery split for the Monthly Incentive Pool allocation and the 15% project success fee.',
+    month2: 'You will lead the first month’s revenue push and confirm the New Client Bonus process with the commencement-fee reserve.',
+    month3: 'You will review Q1 commercial performance and confirm the commercial project activation plan with the CEO function.',
     compensation: [
       '**Ownership:** Founder ownership interest in Basiwel Holistic Ventures Limited; dividends/profit distributions approved by the board.',
-      '**Builder allocation (active Track 2 only):** Project Pay **USD 550/month** + Monthly Delivery Incentive **USD 250/month** = **USD 800/month protected**.',
+      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70% achievement, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 600**.',
-      '**New Client Bonus:** **USD 250–500** (from commencement fee received).',
-      '**Success Fee:** **15%** (origination/delivery split).',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
       '**Quarterly Contribution Bonus:** **USD 300**.',
-      '**No salary or retainer:** paid only from client fees actually received; no double counting; any advisory allocation needs board approval with recusal.'
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay; no double counting; any advisory allocation needs board approval with recusal.'
     ],
     resources: 'Full access to CRM, commercial data and board reports.',
     environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
@@ -171,17 +172,18 @@ const ROLES = {
       '**Business development:** Actively contribute to revenue-generating business.',
       '**Team building:** Recruit, onboard and mentor productive team members.'
     ],
-    month1: 'You will establish the commencement-fee reserve, the cash-trigger rule and the monthly reconciliation process against the K50,000–K251,750 ramp.',
-    month2: 'You will confirm the engagement coverage test process so no builder is activated unless the commencement fee covers projected pay × duration.',
-    month3: 'You will review Q1 financial performance and confirm the Finance & Administration builder activation plan.',
+    month1: 'You will establish the commencement-fee reserve, direct delivery cost tracking, the cash-trigger rule and the monthly contribution margin calculation against the K50,000–K251,750 ramp.',
+    month2: 'You will confirm the monthly reconciliation report showing collected client fees, direct delivery costs, contribution margin and the Monthly Incentive Pool.',
+    month3: 'You will review Q1 financial performance and confirm the Finance & Administration project activation plan.',
     compensation: [
       '**Ownership:** Founder ownership interest in Basiwel Holistic Ventures Limited; dividends/profit distributions approved by the board.',
-      '**Builder allocation (active Track 2 only):** Project Pay **USD 500/month** + Monthly Delivery Incentive **USD 250/month** = **USD 750/month protected**.',
+      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 500/month** plus Monthly Execution Incentive **USD 250/month** = **USD 750/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 550**.',
-      '**New Client Bonus:** **USD 250–500** (from commencement fee received).',
-      '**Success Fee:** **15%** (origination/delivery split).',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
       '**Quarterly Contribution Bonus:** **USD 300**.',
-      '**No salary or retainer:** paid only from client fees actually received; no double counting; board approval with recusal where required.'
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay; no double counting; board approval with recusal where required.'
     ],
     resources: 'Full access to company financials, bank accounts and legal counsel.',
     environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
@@ -207,16 +209,17 @@ const ROLES = {
       '**Team building:** Recruit, onboard and mentor productive team members.',
       '**Reporting:** Report performance and risks to the Founder & Chief Strategic Officer.'
     ],
-    month1: 'You will confirm the delivery plan for the first Track 2 engagement and agree the coverage test with the Co-Founder & CFO.',
-    month2: 'You will activate the default 4-seat commercial team (CEO, Commercial, Operations, Finance) on the first Track 2 engagement and confirm the origination/delivery split.',
-    month3: 'You will review Q1 delivery performance and confirm whether Digital & Technology is required for the next engagement scope.',
+    month1: 'You will confirm the team delivery plan for the first month and agree the direct delivery cost definition and Monthly Incentive Pool process with the Co-Founder & CFO.',
+    month2: 'You will coordinate the default 4-seat commercial team (CEO, Commercial, Operations, Finance) to hit the monthly revenue target and confirm the origination/delivery split.',
+    month3: 'You will review Q1 delivery performance and confirm whether a project (e.g., pre-seed raise) should be activated for Digital & Technology.',
     compensation: [
-      '**Builder allocation (active Track 2 only):** Project Pay **USD 700/month** + Monthly Delivery Incentive **USD 350/month** = **USD 1,050/month protected**.',
+      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects (e.g., pre-seed/seed raise or internal builds): Project Remuneration **USD 700/month** plus Monthly Execution Incentive **USD 350/month** = **USD 1,050/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 750**.',
-      '**New Client Bonus:** **USD 250–500** (from commencement fee received).',
-      '**Success Fee:** **15%** (origination/delivery split).',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
       '**Quarterly Contribution Bonus:** **USD 400**.',
-      '**No salary or retainer:** paid only from client fees actually received; no pay when there is no active project or engagement.'
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
     ],
     resources: 'Full access to company data, board advisors and an executive tool/travel budget.',
     environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
@@ -241,15 +244,16 @@ const ROLES = {
       '**Compliance:** Follow compliance and data-protection requirements.'
     ],
     month1: 'You will confirm the commercial pipeline and the sourcing/procurement service catalogue.',
-    month2: 'You will support the first Track 2 client acquisition and confirm the New Client Bonus process.',
-    month3: 'You will review Q1 commercial performance and confirm the commercial builder activation plan with the CEO function.',
+    month2: 'You will support the first month’s revenue push and confirm the New Client Bonus process.',
+    month3: 'You will review Q1 commercial performance and confirm the commercial project activation plan with the CEO function.',
     compensation: [
-      '**Builder allocation (active Track 2 only):** Project Pay **USD 550/month** + Monthly Delivery Incentive **USD 250/month** = **USD 800/month protected**.',
+      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 600**.',
-      '**New Client Bonus:** **USD 250–500** (from commencement fee received).',
-      '**Success Fee:** **15%** (origination/delivery split).',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
       '**Quarterly Contribution Bonus:** **USD 300**.',
-      '**No salary or retainer:** paid only from client fees actually received; no pay when there is no active project.'
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
     ],
     resources: 'Access to CRM, sales tools and a marketing budget.',
     environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
@@ -273,16 +277,17 @@ const ROLES = {
       '**Professional coordination:** Coordinate qualified external professionals as required.',
       '**Business development:** Actively contribute to revenue-generating business.'
     ],
-    month1: 'You will map the delivery workflow for the first Track 2 engagement and confirm the SOPs and QA checklist.',
-    month2: 'You will assign the builder team to the active engagement and confirm the coverage test with the CFO.',
-    month3: 'You will review Q1 delivery quality and confirm the Operations builder activation plan.',
+    month1: 'You will map the delivery workflow for the first month and confirm the SOPs and QA checklist.',
+    month2: 'You will assign the builder team to the active work and confirm the direct delivery cost and Monthly Incentive Pool process with the CFO.',
+    month3: 'You will review Q1 delivery quality and confirm the Operations project activation plan.',
     compensation: [
-      '**Builder allocation (active Track 2 only):** Project Pay **USD 550/month** + Monthly Delivery Incentive **USD 250/month** = **USD 800/month protected**.',
+      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 600**.',
-      '**New Client Bonus:** **USD 250–500** (from commencement fee received).',
-      '**Success Fee:** **15%** (origination/delivery split).',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
       '**Quarterly Contribution Bonus:** **USD 300**.',
-      '**No salary or retainer:** paid only from client fees actually received; no pay when there is no active project.'
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
     ],
     resources: 'Access to government portals, CRM and communication tools.',
     environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
@@ -297,25 +302,27 @@ const ROLES = {
     id: 'head_finance', category: 'Finance & Administration',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Head of Finance & Administration',
-    summary: 'You lead accounting, cash flow, budgeting and administration, including tracking the commencement-fee reserve. You work with the Co-Founder & Chief Financial Officer, who works with the CEO function. This is a full-time, remote builder engagement — not a salaried employment contract.',
+    summary: 'You lead accounting, cash flow, budgeting and administration, including tracking the commencement-fee reserve and direct delivery costs. You work with the Co-Founder & Chief Financial Officer, who works with the CEO function. This is a full-time, remote builder engagement — not a salaried employment contract.',
     reporting: 'You work with the Co-Founder & Chief Financial Officer, who works with the CEO function.',
     responsibilities: [
       '**Accounting & cash flow:** Accounting, cash flow, budgeting and administration.',
       '**Commencement reserve:** Track the commencement-fee reserve and monthly revenue reconciliation.',
+      '**Direct delivery costs:** Track government, professional, sourcing and payment-processing costs for each month.',
       '**Invoicing & collections:** Issue invoices and collect commencement and balance fees.',
       '**Compliance:** Follow compliance, data-protection and anti-money-laundering requirements.',
       '**Business development:** Actively contribute to revenue-generating business.'
     ],
-    month1: 'You will set up the invoicing and commencement-fee reserve tracking against the K50,000–K251,750 ramp.',
-    month2: 'You will confirm the monthly reconciliation report showing client fees received and available reserve.',
-    month3: 'You will review Q1 finance and administration performance and confirm the Finance & Administration builder activation plan.',
+    month1: 'You will set up the invoicing, direct delivery cost tracking and commencement-fee reserve against the K50,000–K251,750 ramp.',
+    month2: 'You will confirm the monthly reconciliation report showing client fees received, direct delivery costs, contribution margin and whether the team met its monthly target.',
+    month3: 'You will review Q1 finance and administration performance and confirm the Finance & Administration project activation plan.',
     compensation: [
-      '**Builder allocation (active Track 2 only):** Project Pay **USD 500/month** + Monthly Delivery Incentive **USD 250/month** = **USD 750/month protected**.',
+      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 500/month** plus Monthly Execution Incentive **USD 250/month** = **USD 750/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 550**.',
-      '**New Client Bonus:** **USD 250–500** (from commencement fee received).',
-      '**Success Fee:** **15%** (origination/delivery split).',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
       '**Quarterly Contribution Bonus:** **USD 300**.',
-      '**No salary or retainer:** paid only from client fees actually received; no pay when there is no active project.'
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
     ],
     resources: 'Access to company bank accounts and accounting software.',
     environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
@@ -330,7 +337,7 @@ const ROLES = {
     id: 'head_digital', category: 'Digital & Technology',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Head of Digital & Technology',
-    summary: 'You lead digital commerce, systems and technology integration. You work with the CEO function. Fixed allocation applies only on Track 2 engagements that include a digital, systems or technology deliverable; otherwise this seat works on Track 1 success-fee terms only. This is a full-time, remote builder engagement — not a salaried employment contract.',
+    summary: 'You lead digital commerce, systems and technology integration. You work with the CEO function. Project remuneration applies only on approved projects that include a digital, systems or technology deliverable; on normal revenue work this seat is compensated from the Monthly Incentive Pool only when the monthly target is met. This is a full-time, remote builder engagement — not a salaried employment contract.',
     reporting: 'You work with the CEO function.',
     responsibilities: [
       '**Platform & systems:** Maintain and improve the StartEasy web application and systems.',
@@ -344,13 +351,13 @@ const ROLES = {
     month2: 'You will map the 6-month product roadmap and implement at least 3 major user-experience improvements.',
     month3: 'You will automate service-request workflows and present an analytics report on user behaviour and conversion.',
     compensation: [
-      '**Builder allocation (Track 2 only, and only where the engagement includes a digital, systems or technology deliverable):** Project Pay **USD 450/month** + Monthly Delivery Incentive **USD 200/month** = **USD 650/month protected**.',
+      '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects that include a digital, systems or technology deliverable: Project Remuneration **USD 450/month** plus Monthly Execution Incentive **USD 200/month** = **USD 650/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 500**.',
-      '**New Client Bonus:** **USD 250–500** (from commencement fee received).',
-      '**Success Fee:** **15%** (origination/delivery split).',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
       '**Quarterly Contribution Bonus:** **USD 250**.',
-      '**Track 1 work:** success fee only (15%), no monthly allocation.',
-      '**No salary or retainer:** paid only from client fees actually received; no pay when there is no active project.'
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
     ],
     resources: 'Access to code repositories, hosting accounts and necessary software tools.',
     environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
@@ -452,66 +459,74 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
       <p><strong>Reporting line:</strong> {role.reporting}</p>
       <p>Occasional travel or in-person meetings may be required, as agreed.</p>
 
-      <h4>2. Your Pay</h4>
-      <p>You are paid <strong>only when you are assigned to an active project or client engagement</strong>. If there is no active project or engagement, no pay is due. How long a project takes depends on its scope and what the client needs.</p>
-      <p>Your pay package for this role is:</p>
-      <ul>{role.compensation.map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
-      <p><strong>Payment mechanics:</strong> StartEasy Zambia charges clients a commencement fee when an engagement starts (usually 30% of the total fee), with the balance on completion. The Monthly Delivery Incentive and New Client Bonus come from that commencement fee. Project Pay and the Delivery Incentive are calculated monthly and paid <strong>in arrears</strong>, and stop when the project ends. Project and success fees are paid within <strong>7 days</strong> of us receiving the client’s money.</p>
-      <p><strong>Currency:</strong> All amounts are stated and payable in <strong>USD</strong> unless agreed otherwise in writing. Where a Kwacha equivalent is shown or requested, it uses the <strong>prevailing Bank of Zambia mid-rate on the day of payment</strong>.</p>
-      <p><strong>Splitting the 15% success fee:</strong> When a success fee is earned, it is shared between winning the business (origination) and delivering the work (delivery), based on contribution, as agreed in writing for each engagement. The total is still 15% — it is just divided fairly.</p>
+      <h4>2. How You Are Paid</h4>
+      <p>There is <strong>no salary, no retainer and no guaranteed monthly pay</strong>. All pay comes from money StartEasy Zambia has actually received. There are two kinds of work and two separate ways of being paid:</p>
 
-      <h4>3. The Two Types of Work We Do</h4>
-      <p><strong>a. Track 1 — Venture Support &amp; Sourcing.</strong> Clients seeking business administrative support, sourcing, market entry help, or venture development services. This is <strong>success-fee only: 15%</strong> of the fees we receive. There is <strong>no monthly pay</strong> on Track 1, unless a specific large or complex engagement is agreed separately in writing.</p>
-      <p><strong>b. Track 2 — Growth &amp; Venture Development.</strong> Clients engaging StartEasy Zambia for venture development, business expansion, sourcing and procurement, partnership help, or advisory support. This is our <strong>full-service track</strong>: Project Pay, Delivery Incentive, Completion Fee, New Client Bonus (where it applies), and <strong>15%</strong> success fee. Monthly pay on Track 2 applies <strong>only</strong> to engagements with a total fee of at least <strong>K750,000</strong> (or the USD equivalent at the Bank of Zambia mid-rate on the day).</p>
-      <p><strong>c. No cross-subsidy.</strong> Pay earned on Track 2 does not apply to Track 1, and Track 1 success fees are not used to offset Track 2 pay.</p>
-      <p><strong>d. Separate engagement letter.</strong> Each client engagement will have its own letter setting out the track, fees, and payment schedule.</p>
-
-      <h4>4. What This Role Is — and Is Not</h4>
-      <p>This is a <strong>full-time, project- and revenue-based</strong> builder engagement. <strong>No retainer, fee, or bonus</strong> is paid in any month where you are not assigned to an active project or client engagement. Your variable pay depends on delivering projects, delivering services, and generating revenue from your contribution. Any extra pay rates will be confirmed in writing before the work starts.</p>
-
-      <h4>5. Business Development Is Part of Everyone’s Job</h4>
-      <p>Growing the business and finding clients is a <strong>shared responsibility</strong> across the StartEasy Zambia team. Every team member is expected to help bring in revenue. This includes identifying and introducing potential clients, entrepreneurs, SMEs, suppliers, procurement partners, business support providers, and strategic partners; developing new engagements; and supporting client acquisition and relationship-building. Taking an active part in business development is a <strong>condition of this role</strong> and will be assessed in your contribution reviews.</p>
-
-      <h4>6. Long-Term Participation</h4>
-      <p>After <strong>12 months</strong> of continuous engagement, and if you meet agreed targets for winning business and building the team, the Firm may recommend a <strong>profit-share</strong> or other long-term participation arrangement. This must be approved by the advisory board and put in writing. It is separate from — and does not replace — your pay in Section 2.</p>
-
-      <h4>7. Training and Progression</h4>
-      <p>StartEasy Zambia will provide mentorship, regular contribution reviews, and access to relevant training. Progression is based on clear criteria: winning business (origination); delivering work; looking after clients; following compliance rules; and <strong>building the team</strong> — recruiting, onboarding, and mentoring productive team members.</p>
-
-      <h4>8. Exclusivity and Firm Relationships</h4>
-      <p>While engaged with us, you work <strong>exclusively for StartEasy Zambia</strong>. Client and partner relationships you develop through the Firm <strong>belong to the Firm</strong>. You agree <strong>not to approach or solicit</strong> the Firm’s clients, partners, or team members for <strong>12 months</strong> after your engagement ends. In return, the Firm recognises that the <strong>Success Fee and Project Completion Fee</strong> are your main reward for winning business and building relationships under this exclusivity.</p>
-
-      <h4>9. Performance Standards and Payment Recovery</h4>
-      <p>You agree to take an active part in assigned projects, meet agreed delivery standards, and help grow the business. Success fees and completion fees are earned <strong>when we receive the client’s payment</strong>. If a client payment is <strong>reversed, refunded, or recovered</strong> because of non-delivery, fraud, or a serious mistake caused by your work, the Firm may recover the corresponding amount from your future payments.</p>
-
-      <h4>10. Confidentiality and Conflicts of Interest</h4>
-      <p>Keep all information about the Firm, clients, partners, and Basiwel Holistic Ventures Limited <strong>strictly confidential</strong>, during and after your engagement. Tell us about any conflict of interest. Do not take part in competing activities without prior written approval.</p>
-
-      <h4>11. Compliance and Conduct</h4>
-      <p>Follow all applicable laws, regulations, and internal policies — including compliance, data protection, and anti-money laundering rules.</p>
-
-      <h4>12. Start Date and Ending the Engagement</h4>
-      <p>This engagement starts on <strong>[Start Date]</strong>. Either party can end it with <strong>30 days’ written notice</strong>, or <strong>immediately</strong> for a serious breach. Confidentiality, conflict-of-interest, exclusivity, business development, and unpaid pay obligations continue after the engagement ends.</p>
-
-      <h4>13. How We Make Sure Pay Is Funded (No Deficit)</h4>
-      <p>All pay under this offer comes from <strong>client fees we have actually received</strong>. It is checked against our monthly revenue targets as follows:</p>
+      <p><strong>A. Revenue-based work (our normal client services).</strong> This is the day-to-day work we do for Zambian entrepreneurs and SMEs — registrations and compliance (PACRA, ZRA, NAPSA, NHIMA, WCFCB, EIZ, NCC), sourcing and procurement, business administrative support, and venture development. For this work, the team earns a <strong>Monthly Incentive Pool</strong>:</p>
       <ul>
-        <li><strong>a. Cash-trigger rule:</strong> Project Pay, the Monthly Delivery Incentive, Project Completion Fees, New Client Bonuses, Success Fees, and Quarterly Bonuses are paid <strong>only to the extent client fees have been received</strong> into the Firm’s account.</li>
-        <li><strong>b. Commencement reserve:</strong> The Firm keeps a <strong>commencement fee reserve</strong> from client commencement fees. Delivery Incentives and New Client Bonuses are paid from this reserve.</li>
-        <li><strong>c. Engagement coverage test:</strong> Before anyone is assigned to an active project, the engagement’s commencement fee must be at least equal to the projected monthly project pay of the assigned team, multiplied by the expected project duration. If this test is not met, the project is <strong>not activated for pay purposes</strong>.</li>
-        <li><strong>d. Monthly reconciliation:</strong> In any month, total payouts will not exceed client fees received that month plus the available commencement fee reserve. If fees are delayed, payouts are <strong>deferred in arrears</strong> until fees arrive — with no penalty to the Firm.</li>
-        <li><strong>e. Suspension:</strong> If the commencement reserve is not enough, or an engagement is delayed by more than <strong>30 days</strong>, the Firm may suspend or re-scope active project assignments and pay, as explained in Sections 2 and 4.</li>
-        <li><strong>f. Overpayment recovery:</strong> Any amount paid above received client fees, or recoverable under Section 9, may be recovered or set off against future payments.</li>
+        <li>The pool is based on <strong>collected contribution margin</strong> — client fees we have actually received in the month, minus the <strong>direct delivery costs</strong> of delivering those services. Direct delivery costs means government and statutory fees paid on behalf of clients, external professional fees (lawyers, accountants, valuers, translators), direct sourcing or procurement costs for a client, courier, delivery, printing, notarisation, and payment-processing fees. It does not include rent, equipment, internet, software, marketing, management time, or core team pay.</li>
+        <li>The pool is paid only when the team meets its monthly revenue target (K50,000 in Month 1, rising to K251,750 in Months 9–12, based on collected client fees).</li>
+        <li>The pool rate depends on how much of the monthly target was achieved: <strong>0% below 70%; 10% for 70–99%; 15% for 100–119%; 20% for 120–149%; 25% for 150% and above.</strong></li>
+        <li>The pool is shared among the contributors actually assigned to that month’s revenue work, based on role, contribution and KPIs, as agreed in writing.</li>
+        <li>There is <strong>no fixed monthly project pay</strong> on revenue-based work.</li>
       </ul>
 
-      <h4>14. Founder Terms (where applicable)</h4>
+      <p><strong>B. Project-based work (separate approved projects).</strong> This is work on a specific approved project whose money is separate from normal client revenue — for example, StartEasy raising a pre-seed or seed financing round, a strategic partnership project, or an internal build. For this work, and only while the project is active and only from that project’s funds actually received, you may receive:</p>
+      <ul>{role.compensation.filter(c => c.includes('Project') || c.includes('Success Fee') || c.includes('Ownership')).map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
+
+      <p><strong>C. Other cash-triggered pay:</strong></p>
+      <ul>{role.compensation.filter(c => c.includes('New Client Bonus') || c.includes('Quarterly')).map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
+
+      <p><strong>Currency:</strong> All amounts are stated and payable in <strong>USD</strong> unless agreed otherwise in writing. Where a Kwacha equivalent is shown or requested, it uses the <strong>prevailing Bank of Zambia mid-rate on the day of payment</strong>.</p>
+      <p><strong>Splitting the 15% success fee:</strong> When a success fee is earned on a project, it is shared between winning the project (origination) and delivering it (delivery), based on contribution, as agreed in writing for each project. The total is still 15%.</p>
+
+      <h4>3. What This Role Is — and Is Not</h4>
+      <p>This is a <strong>full-time, project- and revenue-based</strong> builder engagement. <strong>No retainer, salary, or bonus</strong> is paid in any month where there is no collected client fee and no active project with received funds. Your variable pay depends on team delivery, services delivered, and revenue generated from your contribution. Any extra rates will be confirmed in writing before the work starts.</p>
+
+      <h4>4. Business Development Is Part of Everyone’s Job</h4>
+      <p>Growing the business and finding clients is a <strong>shared responsibility</strong> across the StartEasy Zambia team. Every team member is expected to help bring in revenue. This includes identifying and introducing potential clients, entrepreneurs, SMEs, suppliers, procurement partners, business support providers, and strategic partners; developing new engagements; and supporting client acquisition and relationship-building. Taking an active part in business development is a <strong>condition of this role</strong> and will be assessed in your contribution reviews.</p>
+
+      <h4>5. Long-Term Participation</h4>
+      <p>After <strong>12 months</strong> of continuous engagement, and if you meet agreed targets for winning business and building the team, the Firm may recommend a <strong>profit-share</strong> or other long-term participation arrangement. This must be approved by the advisory board and put in writing. It is separate from — and does not replace — your pay in Section 2.</p>
+
+      <h4>6. Training and Progression</h4>
+      <p>StartEasy Zambia will provide mentorship, regular contribution reviews, and access to relevant training. Progression is based on clear criteria: winning business (origination); delivering work; looking after clients; following compliance rules; and <strong>building the team</strong> — recruiting, onboarding, and mentoring productive team members.</p>
+
+      <h4>7. Exclusivity and Firm Relationships</h4>
+      <p>While engaged with us, you work <strong>exclusively for StartEasy Zambia</strong>. Client and partner relationships you develop through the Firm <strong>belong to the Firm</strong>. You agree <strong>not to approach or solicit</strong> the Firm’s clients, partners, or team members for <strong>12 months</strong> after your engagement ends. In return, the Firm recognises that the <strong>Monthly Incentive Pool, Project Completion Fee and Success Fee</strong> are your main reward for winning business and building relationships under this exclusivity.</p>
+
+      <h4>8. Performance Standards and Payment Recovery</h4>
+      <p>You agree to take an active part in assigned projects, meet agreed delivery standards, and help grow the business. Success fees and completion fees are earned <strong>when we receive the client’s or project’s payment</strong>. If a payment is <strong>reversed, refunded, or recovered</strong> because of non-delivery, fraud, or a serious mistake caused by your work, the Firm may recover the corresponding amount from your future payments.</p>
+
+      <h4>9. Confidentiality and Conflicts of Interest</h4>
+      <p>Keep all information about the Firm, clients, partners, and Basiwel Holistic Ventures Limited <strong>strictly confidential</strong>, during and after your engagement. Tell us about any conflict of interest. Do not take part in competing activities without prior written approval.</p>
+
+      <h4>10. Compliance and Conduct</h4>
+      <p>Follow all applicable laws, regulations, and internal policies — including compliance, data protection, and anti-money laundering rules.</p>
+
+      <h4>11. Start Date and Ending the Engagement</h4>
+      <p>This engagement starts on <strong>[Start Date]</strong>. Either party can end it with <strong>30 days’ written notice</strong>, or <strong>immediately</strong> for a serious breach. Confidentiality, conflict-of-interest, exclusivity, business development, and unpaid pay obligations continue after the engagement ends.</p>
+
+      <h4>12. How We Make Sure Pay Is Funded (No Deficit)</h4>
+      <p>All pay under this offer comes from <strong>money we have actually received</strong>. It is checked as follows:</p>
+      <ul>
+        <li><strong>a. Cash-trigger rule:</strong> the Monthly Incentive Pool, Project Remuneration, Monthly Execution Incentive, Project Completion Fees, New Client Bonuses, Success Fees, and Quarterly Bonuses are paid <strong>only to the extent fees have been received</strong> into the Firm’s account.</li>
+        <li><strong>b. Direct delivery costs first:</strong> government, professional, sourcing and payment-processing costs are paid before the Monthly Incentive Pool is calculated.</li>
+        <li><strong>c. Commencement reserve:</strong> the Firm keeps a <strong>commencement fee reserve</strong> from client commencement fees. Project execution incentives and New Client Bonuses are paid from this reserve.</li>
+        <li><strong>d. Project coverage test:</strong> before anyone is assigned to a project, the project’s received funds must be at least equal to the projected monthly project pay of the assigned team multiplied by the expected project duration. If this test is not met, the project is <strong>not activated for pay purposes</strong>.</li>
+        <li><strong>e. Monthly reconciliation:</strong> in any month, total payouts will not exceed money received that month plus the available commencement fee reserve. If fees are delayed, payouts are <strong>deferred in arrears</strong> until fees arrive — with no penalty to the Firm.</li>
+        <li><strong>f. Suspension:</strong> if the commencement reserve is not enough, or a project is delayed by more than <strong>30 days</strong>, the Firm may suspend or re-scope active assignments and pay, as explained in Sections 2 and 3.</li>
+        <li><strong>g. Overpayment recovery:</strong> any amount paid above received fees, or recoverable under Section 8, may be recovered or set off against future payments.</li>
+      </ul>
+
+      <h4>13. Founder Terms (where applicable)</h4>
       {role.id === 'founder_cso' || role.id === 'founder_cco' || role.id === 'founder_cfo' ? (
-        <p>As a Founder, you hold an ownership interest in <strong>Basiwel Holistic Ventures Limited</strong> and may receive dividends or profit distributions approved by the board. Your builder allocation applies only while you are actively assigned to a Track 2 engagement and is paid only from client fees actually received. No salary or retainer is payable. If you receive a builder allocation, you will not also receive a separate salary or advisory fee for the same work. Any advisory allocation for the Founder &amp; Chief Strategic Officer requires advisory board approval, with the Founder stepping out of that vote.</p>
+        <p>As a Founder, you hold an ownership interest in <strong>Basiwel Holistic Ventures Limited</strong> and may receive dividends or profit distributions approved by the board. Your project allocation applies only on approved projects and is paid only from that project’s funds actually received. No salary or retainer is payable. If you receive a project allocation, you will not also receive a separate salary or advisory fee for the same work. Any advisory allocation for the Founder &amp; Chief Strategic Officer requires advisory board approval, with the Founder stepping out of that vote.</p>
       ) : (
         <p>This section applies only to the three founding seats (Founder &amp; Chief Strategic Officer, Co-Founder &amp; Chief Commercial Officer, Co-Founder &amp; Chief Financial Officer). As a non-founder builder, you do not hold a founder ownership interest under this offer.</p>
       )}
 
-      <h4>15. How to Accept</h4>
+      <h4>14. How to Accept</h4>
       <p>Enter your full legal name and details below, tick the acceptance box, and sign. You can then download the signed Letter of Offer, send it to HR, and create your account to access the portal.</p>
 
       <div className="form-grid-2">
@@ -703,7 +718,6 @@ function App() {
 
   const handleLogout = async () => { await auth.signOut(); resetPortal(); };
 
-  // Secure validation: never reveals the code format or any live code
   const validateCode = async () => {
     setCodeError('');
     const codeUpper = inviteCode.trim().toUpperCase();
@@ -857,7 +871,7 @@ function App() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 24, marginBottom: 60 }}>
                 {[
                   { n: '1', t: 'Verify Code', d: 'Enter the unique invitation code sent to your email.' },
-                  { n: '2', t: 'Review Brief', d: 'Read the detailed role description and exact compensation structure.' },
+                  { n: '2', t: 'Review Brief', d: 'Read the detailed role description and compensation structure.' },
                   { n: '3', t: 'Sign & Onboard', d: 'Accept your Letter of Offer, download it, and unlock your workspace.' },
                 ].map((x, i) => (
                   <div key={i} style={{ textAlign: 'center' }}>
