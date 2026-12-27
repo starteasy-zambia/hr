@@ -80,8 +80,8 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 const fmt = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-// Seat figures are used ONLY for project-based work (project remuneration + completion + success fee),
-// never as a fixed monthly salary on normal revenue work. Monthly Incentive Pool governs revenue work.
+const ORIGINATION_BONUS_RULE = '**New Client Origination Bonus:** **10% of the commencement fee actually received** for a new client introduced and signed by a contributor, paid only from that commencement fee once received. No minimum client value. No payment if the client does not pay.';
+
 const ROLES = {
   founder_cso: {
     id: 'founder_cso', category: 'Founding & Strategic Builders',
@@ -107,7 +107,7 @@ const ROLES = {
       '**Project-based work → Project Remuneration:** On approved projects (e.g., StartEasy raising a pre-seed or seed round, or internal builds that are not direct client revenue): Project Remuneration **USD 700/month** plus Monthly Execution Incentive **USD 350/month** = **USD 1,050/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 750** per completed project milestone, paid from received project funds.',
       '**Success Fee:** **15%** of project fees actually received (split between origination and delivery by contribution, agreed in writing per project).',
-      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, paid only from that client’s commencement fee actually received.',
+      ORIGINATION_BONUS_RULE,
       '**Quarterly Contribution Bonus:** **USD 400**, only in quarters where client fees are received and KPIs are met.',
       '**No salary or retainer:** No retainer, salary or guaranteed monthly pay. A Founder receiving a project allocation does not also receive a separate salary or advisory fee for the same work. Any advisory allocation requires advisory board approval, with the Founder recusing from that vote.'
     ],
@@ -136,7 +136,7 @@ const ROLES = {
       '**Governance participation:** Support board-level commercial reporting.'
     ],
     month1: 'You will confirm the commercial pipeline, pricing and service catalogue, and agree the origination/delivery split for the Monthly Incentive Pool allocation and the 15% project success fee.',
-    month2: 'You will lead the first month’s revenue push and confirm the New Client Bonus process with the commencement-fee reserve.',
+    month2: 'You will lead the first month’s revenue push and confirm the New Client Origination Bonus process with the commencement-fee reserve.',
     month3: 'You will review Q1 commercial performance and confirm the commercial project activation plan with the CEO function.',
     compensation: [
       '**Ownership:** Founder ownership interest in Basiwel Holistic Ventures Limited; dividends/profit distributions approved by the board.',
@@ -144,7 +144,7 @@ const ROLES = {
       '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 600**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
-      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
+      ORIGINATION_BONUS_RULE,
       '**Quarterly Contribution Bonus:** **USD 300**.',
       '**No salary or retainer:** No salary, retainer or guaranteed monthly pay; no double counting; any advisory allocation needs board approval with recusal.'
     ],
@@ -181,7 +181,7 @@ const ROLES = {
       '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 500/month** plus Monthly Execution Incentive **USD 250/month** = **USD 750/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 550**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
-      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
+      ORIGINATION_BONUS_RULE,
       '**Quarterly Contribution Bonus:** **USD 300**.',
       '**No salary or retainer:** No salary, retainer or guaranteed monthly pay; no double counting; board approval with recusal where required.'
     ],
@@ -217,7 +217,7 @@ const ROLES = {
       '**Project-based work → Project Remuneration:** On approved projects (e.g., pre-seed/seed raise or internal builds): Project Remuneration **USD 700/month** plus Monthly Execution Incentive **USD 350/month** = **USD 1,050/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 750**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
-      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
+      ORIGINATION_BONUS_RULE,
       '**Quarterly Contribution Bonus:** **USD 400**.',
       '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
     ],
@@ -244,14 +244,14 @@ const ROLES = {
       '**Compliance:** Follow compliance and data-protection requirements.'
     ],
     month1: 'You will confirm the commercial pipeline and the sourcing/procurement service catalogue.',
-    month2: 'You will support the first month’s revenue push and confirm the New Client Bonus process.',
+    month2: 'You will support the first month’s revenue push and confirm the New Client Origination Bonus process.',
     month3: 'You will review Q1 commercial performance and confirm the commercial project activation plan with the CEO function.',
     compensation: [
       '**Revenue-based work → Monthly Incentive Pool:** Your normal client-service work is compensated from the Monthly Incentive Pool (collected contribution margin; paid only when the monthly revenue target is met; 0% below 70%, then 10%–25% by tier). No fixed monthly project pay on normal revenue work.',
       '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 600**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
-      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
+      ORIGINATION_BONUS_RULE,
       '**Quarterly Contribution Bonus:** **USD 300**.',
       '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
     ],
@@ -285,7 +285,7 @@ const ROLES = {
       '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 600**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
-      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
+      ORIGINATION_BONUS_RULE,
       '**Quarterly Contribution Bonus:** **USD 300**.',
       '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
     ],
@@ -320,7 +320,7 @@ const ROLES = {
       '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 500/month** plus Monthly Execution Incentive **USD 250/month** = **USD 750/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 550**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
-      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
+      ORIGINATION_BONUS_RULE,
       '**Quarterly Contribution Bonus:** **USD 300**.',
       '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
     ],
@@ -355,7 +355,7 @@ const ROLES = {
       '**Project-based work → Project Remuneration:** On approved projects that include a digital, systems or technology deliverable: Project Remuneration **USD 450/month** plus Monthly Execution Incentive **USD 200/month** = **USD 650/month**, paid only while the project is active and only from that project’s funds actually received.',
       '**Project Completion Fee:** **USD 500**.',
       '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
-      '**New Client Bonus:** **USD 250–500** per new client introduced and signed by the team, from that client’s commencement fee actually received.',
+      ORIGINATION_BONUS_RULE,
       '**Quarterly Contribution Bonus:** **USD 250**.',
       '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
     ],
@@ -370,7 +370,6 @@ const ROLES = {
   }
 };
 
-// Private code map — never rendered in the UI
 const LIVE_CODES = {
   'SE-FSB-26-A7K2': 'founder_cso',
   'SE-FSB-26-B4M9': 'founder_cco',
@@ -430,7 +429,6 @@ function firebaseErrorMsg(err, context = 'auth') {
   return (err && err.message) || "Something went wrong. Please try again.";
 }
 
-// ───────────────────────── PLAIN-ENGLISH LETTER OF OFFER ─────────────────────────
 function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, onAccept, readonly = false }) {
   const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
   return (
@@ -475,7 +473,7 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
       <ul>{role.compensation.filter(c => c.includes('Project') || c.includes('Success Fee') || c.includes('Ownership')).map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
 
       <p><strong>C. Other cash-triggered pay:</strong></p>
-      <ul>{role.compensation.filter(c => c.includes('New Client Bonus') || c.includes('Quarterly')).map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
+      <ul>{role.compensation.filter(c => c.includes('New Client Origination Bonus') || c.includes('Quarterly')).map((item, i) => <li key={i} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul>
 
       <p><strong>Currency:</strong> All amounts are stated and payable in <strong>USD</strong> unless agreed otherwise in writing. Where a Kwacha equivalent is shown or requested, it uses the <strong>prevailing Bank of Zambia mid-rate on the day of payment</strong>.</p>
       <p><strong>Splitting the 15% success fee:</strong> When a success fee is earned on a project, it is shared between winning the project (origination) and delivering it (delivery), based on contribution, as agreed in writing for each project. The total is still 15%.</p>
@@ -510,13 +508,14 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
       <h4>12. How We Make Sure Pay Is Funded (No Deficit)</h4>
       <p>All pay under this offer comes from <strong>money we have actually received</strong>. It is checked as follows:</p>
       <ul>
-        <li><strong>a. Cash-trigger rule:</strong> the Monthly Incentive Pool, Project Remuneration, Monthly Execution Incentive, Project Completion Fees, New Client Bonuses, Success Fees, and Quarterly Bonuses are paid <strong>only to the extent fees have been received</strong> into the Firm’s account.</li>
+        <li><strong>a. Cash-trigger rule:</strong> the Monthly Incentive Pool, Project Remuneration, Monthly Execution Incentive, Project Completion Fees, New Client Origination Bonuses, Success Fees, and Quarterly Bonuses are paid <strong>only to the extent fees have been received</strong> into the Firm’s account.</li>
         <li><strong>b. Direct delivery costs first:</strong> government, professional, sourcing and payment-processing costs are paid before the Monthly Incentive Pool is calculated.</li>
-        <li><strong>c. Commencement reserve:</strong> the Firm keeps a <strong>commencement fee reserve</strong> from client commencement fees. Project execution incentives and New Client Bonuses are paid from this reserve.</li>
-        <li><strong>d. Project coverage test:</strong> before anyone is assigned to a project, the project’s received funds must be at least equal to the projected monthly project pay of the assigned team multiplied by the expected project duration. If this test is not met, the project is <strong>not activated for pay purposes</strong>.</li>
-        <li><strong>e. Monthly reconciliation:</strong> in any month, total payouts will not exceed money received that month plus the available commencement fee reserve. If fees are delayed, payouts are <strong>deferred in arrears</strong> until fees arrive — with no penalty to the Firm.</li>
-        <li><strong>f. Suspension:</strong> if the commencement reserve is not enough, or a project is delayed by more than <strong>30 days</strong>, the Firm may suspend or re-scope active assignments and pay, as explained in Sections 2 and 3.</li>
-        <li><strong>g. Overpayment recovery:</strong> any amount paid above received fees, or recoverable under Section 8, may be recovered or set off against future payments.</li>
+        <li><strong>c. Commencement reserve:</strong> the Firm keeps a <strong>commencement fee reserve</strong> from client commencement fees. Project execution incentives and New Client Origination Bonuses are paid from this reserve.</li>
+        <li><strong>d. New Client Origination Bonus cap:</strong> the origination bonus is <strong>10% of the commencement fee actually received</strong> for that client and is paid only from that commencement fee. No payment if the client does not pay.</li>
+        <li><strong>e. Project coverage test:</strong> before anyone is assigned to a project, the project’s received funds must be at least equal to the projected monthly project pay of the assigned team multiplied by the expected project duration. If this test is not met, the project is <strong>not activated for pay purposes</strong>.</li>
+        <li><strong>f. Monthly reconciliation:</strong> in any month, total payouts will not exceed money received that month plus the available commencement fee reserve. If fees are delayed, payouts are <strong>deferred in arrears</strong> until fees arrive — with no penalty to the Firm.</li>
+        <li><strong>g. Suspension:</strong> if the commencement reserve is not enough, or a project is delayed by more than <strong>30 days</strong>, the Firm may suspend or re-scope active assignments and pay, as explained in Sections 2 and 3.</li>
+        <li><strong>h. Overpayment recovery:</strong> any amount paid above received fees, or recoverable under Section 8, may be recovered or set off against future payments.</li>
       </ul>
 
       <h4>13. Founder Terms (where applicable)</h4>
@@ -1214,7 +1213,7 @@ function App() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+ReactDOM.render(<App />, document.getElementById('root'));
 </script>
 </body>
 </html>
