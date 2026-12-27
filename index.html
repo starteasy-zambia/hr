@@ -80,6 +80,18 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 const fmt = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
+const START_DATE_OFFSET_DAYS = 14; // Offer accepted today → engagement starts 14 days later (e.g. 27 Dec + 14 = 10 Jan)
+
+const getStartDate = (fromDate = new Date()) => {
+  const d = new Date(fromDate);
+  d.setDate(d.getDate() + START_DATE_OFFSET_DAYS);
+  return d;
+};
+
+const formatStartDate = (date) => new Date(date).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+
+const formatDateLong = (date) => new Date(date).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+
 const ORIGINATION_BONUS_RULE = '**New Client Origination Bonus:** **10% of the commencement fee actually received** for a new client introduced and signed by a contributor, paid only from that commencement fee once received. No minimum client value. No payment if the client does not pay.';
 const POOL_CATEGORY_RULE = '**Monthly Incentive Pool by category:** The pool is calculated on collected contribution margin (collected client fees minus direct delivery costs) and only when the monthly revenue target is met (0% below 70%; 10% for 70–99%; 15% for 100–119%; 20% for 120–149%; 25% for 150%+). The pool is then split by category weight: Founding & Strategic Builders 30% (shared among assigned Founder seats), Executive Lead 20%, Commercial & Client Growth 15%, Delivery & Operations 15%, Finance & Administration 10%, Digital & Technology 10%. Within each category, the share is divided among the contributors actually assigned to that month’s revenue work, by contribution and KPIs, agreed in writing.';
 
@@ -438,8 +450,9 @@ function firebaseErrorMsg(err, context = 'auth') {
   return (err && err.message) || "Something went wrong. Please try again.";
 }
 
-function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, onAccept, readonly = false }) {
+function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, onAccept, readonly = false, acceptedAt }) {
   const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+  const startDate = formatStartDate(getStartDate(acceptedAt || new Date()));
   return (
     <div className="el printable">
       <div className="eh">
@@ -451,6 +464,7 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
           <div className="dt">LETTER OF OFFER</div>
           <div className="mt">Full-Time, Project-Based, Remote Builder Engagement</div>
           <div className="mt">{today}</div>
+          <div className="mt">Start Date: {startDate}</div>
         </div>
       </div>
 
@@ -512,7 +526,7 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
       <p>Follow all applicable laws, regulations, and internal policies — including compliance, data protection, and anti-money laundering rules.</p>
 
       <h4>11. Start Date and Ending the Engagement</h4>
-      <p>This engagement starts on <strong>[Start Date]</strong>. Either party can end it with <strong>30 days’ written notice</strong>, or <strong>immediately</strong> for a serious breach. Confidentiality, conflict-of-interest, exclusivity, business development, and unpaid pay obligations continue after the engagement ends.</p>
+      <p>This engagement starts on <strong>{startDate}</strong> (14 days after the date of acceptance of this offer). Either party can end it with <strong>30 days’ written notice</strong>, or <strong>immediately</strong> for a serious breach. Confidentiality, conflict-of-interest, exclusivity, business development, and unpaid pay obligations continue after the engagement ends.</p>
 
       <h4>12. How We Make Sure Pay Is Funded (No Deficit)</h4>
       <p>All pay under this offer comes from <strong>money we have actually received</strong>. It is checked as follows:</p>
@@ -589,6 +603,7 @@ function App() {
   const [itRequest, setItRequest] = useState('');
   const [itRequestSent, setItRequestSent] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [acceptedAt, setAcceptedAt] = useState(null);
 
   const [user, setUser] = useState(null);
   const [userData, setUserData] = useState(null);
@@ -696,7 +711,7 @@ function App() {
     let cred = null;
     try {
       cred = await auth.createUserWithEmailAndPassword(form.email.trim().toLowerCase(), authPassword);
-      const profile = { name: form.name.trim(), email: form.email.trim().toLowerCase(), phone: form.phone.trim(), location: form.location.trim(), roleId: selectedRole.id, roleTitle: selectedRole.title, category: selectedRole.category || '', photoUrl: '', createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+      const profile = { name: form.name.trim(), email: form.email.trim().toLowerCase(), phone: form.phone.trim(), location: form.location.trim(), roleId: selectedRole.id, roleTitle: selectedRole.title, category: selectedRole.category || '', photoUrl: '', startDate: acceptedAt ? formatStartDate(getStartDate(acceptedAt)) : formatStartDate(getStartDate()), createdAt: firebase.firestore.FieldValue.serverTimestamp() };
       await db.collection('se_appointees').doc(cred.user.uid).set(profile);
       setUserData(profile); setView('dashboard'); window.scrollTo(0, 0);
     } catch (err) {
@@ -760,7 +775,12 @@ function App() {
     if (!form.name.trim()) return setError('Your Full Legal Name is required for the Letter of Offer.');
     if (!agreed) return setError('You must tick the acceptance box to execute the Letter of Offer.');
     setBusy(true);
-    setTimeout(() => { setBusy(false); setView('letter-signed'); window.scrollTo(0, 0); }, 900);
+    setTimeout(() => {
+      setBusy(false);
+      setAcceptedAt(new Date());
+      setView('letter-signed');
+      window.scrollTo(0, 0);
+    }, 900);
   };
 
   const resetPortal = () => {
@@ -768,7 +788,7 @@ function App() {
     setForm({name:'', email:'', phone:'', location:''}); setAgreed(false); setError(''); setCodeError('');
     setItRequest(''); setItRequestSent(false); setAuthPassword(''); setAuthConfirmPassword(''); setAuthError('');
     setLoginEmail(''); setLoginPassword(''); setResetEmail(''); setResetSent(false);
-    setIsMenuOpen(false); setMissingProfile(false); setIsDownloading(false); window.scrollTo(0, 0);
+    setIsMenuOpen(false); setMissingProfile(false); setIsDownloading(false); setAcceptedAt(null); window.scrollTo(0, 0);
   };
 
   const submitITRequest = (e) => {
@@ -1047,7 +1067,7 @@ function App() {
             <div className="no-print" style={{ maxWidth: 850, width: '100%', marginBottom: 16, textAlign: 'right' }}>
               <Btn onClick={() => { setView('brief'); window.scrollTo(0, 0); }} variant="ghost" size="sm"><i className="fas fa-arrow-left"></i> Back to Role Brief</Btn>
             </div>
-            <LetterOfOffer role={selectedRole} form={form} setForm={setForm} agreed={agreed} setAgreed={setAgreed} error={error} busy={busy} onAccept={acceptLetter} />
+            <LetterOfOffer role={selectedRole} form={form} setForm={setForm} agreed={agreed} setAgreed={setAgreed} error={error} busy={busy} onAccept={acceptLetter} acceptedAt={acceptedAt} />
           </div>
         )}
 
@@ -1068,7 +1088,7 @@ function App() {
               </div>
             </div>
             <div id="letter-to-pdf">
-              <LetterOfOffer role={selectedRole} form={form} setForm={() => {}} agreed={agreed} setAgreed={() => {}} error="" busy={false} onAccept={() => {}} readonly={true} />
+              <LetterOfOffer role={selectedRole} form={form} setForm={() => {}} agreed={agreed} setAgreed={() => {}} error="" busy={false} onAccept={() => {}} readonly={true} acceptedAt={acceptedAt} />
             </div>
           </div>
         )}
@@ -1109,6 +1129,7 @@ function App() {
               <div style={{ background: 'linear-gradient(135deg,#0A1F12,#123A1F)', padding: '40px', borderRadius: 16, textAlign: 'center', marginBottom: 32, color: '#fff' }}>
                 <h1 className="serif" style={{ fontSize: 32, margin: '0 0 12px' }}>Welcome to the Team, {userData.name.split(' ')[0]}!</h1>
                 <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.8)' }}>Role: <strong>{displayRoleTitle}</strong></p>
+                {userData.startDate && <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', marginTop: 8 }}>Engagement Start Date: <strong>{userData.startDate}</strong></p>}
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24, marginBottom: 32 }}>
@@ -1139,7 +1160,7 @@ function App() {
 
               {dashboardRole && (
                 <div id="dashboard-letter-to-pdf" style={{ marginBottom: 32 }}>
-                  <LetterOfOffer role={dashboardRole} form={{ name: userData.name || '', email: userData.email || '', phone: userData.phone || '', location: userData.location || '' }} setForm={() => {}} agreed={true} setAgreed={() => {}} error="" busy={false} onAccept={() => {}} readonly={true} />
+                  <LetterOfOffer role={dashboardRole} form={{ name: userData.name || '', email: userData.email || '', phone: userData.phone || '', location: userData.location || '' }} setForm={() => {}} agreed={true} setAgreed={() => {}} error="" busy={false} onAccept={() => {}} readonly={true} acceptedAt={acceptedAt} />
                 </div>
               )}
 
@@ -1197,6 +1218,7 @@ function App() {
                           <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Full Legal Name</th>
                           <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Email</th>
                           <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th>
+                          <th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Start Date</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1205,6 +1227,7 @@ function App() {
                             <td style={{ padding: 12, fontWeight: 700 }}>{member.name}</td>
                             <td style={{ padding: 12 }}>{member.email}</td>
                             <td style={{ padding: 12 }}>{member.roleTitle}</td>
+                            <td style={{ padding: 12 }}>{member.startDate || '—'}</td>
                           </tr>
                         ))}
                       </tbody>
