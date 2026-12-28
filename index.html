@@ -66,7 +66,6 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 .you-badge { display: inline-block; background: #1E7B3C; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
 .pdf-offscreen { position: fixed; left: -9999px; top: 0; width: 850px; opacity: 0; pointer-events: none; }
 
-/* Centered fullscreen modal overlay */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -280,6 +279,79 @@ const ROLES = {
       '**Termination:** 30 days’ written notice or immediate for serious breach.'
     ]
   },
+  ccmo: {
+    id: 'ccmo', category: 'Executive Lead', categoryWeight: '20%',
+    legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
+    title: 'Chief Digital Marketing Officer',
+    summary: 'You are the chief architect of StartEasy Zambia’s public image and customer acquisition. You own the entire digital funnel, from the first ad a prospect sees to the moment they create an account and pay. This is a full-time, remote builder engagement — not a salaried employment contract.',
+    reporting: 'You work with the CEO function and the Founder & Chief Strategic Officer.',
+    responsibilities: [
+      '**Platform management:** Oversee the design, copy, and user experience of the StartEasy Zambia website.',
+      '**Advertising execution:** Create, manage, and optimize paid ad campaigns on Meta and LinkedIn.',
+      '**Content creation:** Write or oversee all blog posts, social media updates, and email newsletters.',
+      '**Lead generation:** Design lead magnets and funnels that convert prospects into paying clients.',
+      '**Analytics & reporting:** Track traffic, drop-off, and conversion using Google Analytics and platform insights.',
+      '**Business development:** Actively contribute to revenue-generating business.'
+    ],
+    month1: 'You will audit the current website and marketing materials, create Core Brand Guidelines, map customer profiles, and write a comprehensive Go-To-Market strategy.',
+    month2: 'You will overhaul website copy, set up the LinkedIn company page with 3 high-value posts per week, create launch assets, and set up Google Analytics and Meta Pixel tracking.',
+    month3: 'You will launch paid ad campaigns, run A/B tests on creatives, analyze Customer Acquisition Cost, and adjust campaigns to ensure ROI.',
+    compensation: [
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Executive Lead**, with a **20%** pool weight. No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 600/month** plus Monthly Execution Incentive **USD 300/month** = **USD 900/month**, paid only while the project is active and only from that project’s funds actually received.',
+      '**Project Completion Fee:** **USD 650**.',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      ORIGINATION_BONUS_RULE,
+      '**Quarterly Contribution Bonus:** **USD 350**.',
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
+    ],
+    resources: 'Budget for essential tools (ad credits, design software), direct access to the Founder for approvals.',
+    environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
+    terms: [
+      '**Status:** Independent builder/contractor, not an employee.',
+      '**Confidentiality:** strict confidentiality during and after engagement.',
+      '**Intellectual Property:** All logos, website copy, or ad creatives you create belong entirely to StartEasy Zambia.',
+      '**Exclusivity & non-solicit:** 12 months post-engagement.',
+      '**Termination:** 30 days’ written notice or immediate for serious breach.'
+    ]
+  },
+  bd_partnerships_officer: {
+    id: 'bd_partnerships_officer', category: 'Executive Lead', categoryWeight: '20%',
+    legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
+    title: 'Business Development, Partnerships & Stakeholder Relations Officer',
+    summary: 'You lead strategic partnerships, stakeholder relations and new business development for StartEasy Zambia. You build and manage relationships with SMEs, business associations, corporate partners, government bodies and key stakeholders to drive sustainable growth. This is a full-time, remote builder engagement — not a salaried employment contract.',
+    reporting: 'You work with the CEO function and the Co-Founder & Chief Commercial Officer.',
+    responsibilities: [
+      '**Partnerships:** Identify, negotiate and close strategic partnerships with SMEs, associations and corporate partners.',
+      '**Stakeholder relations:** Manage relationships with government bodies, regulators and key industry stakeholders.',
+      '**Business development:** Identify new business opportunities and develop engagements with potential clients.',
+      '**Market intelligence:** Track market trends, competitor activity and partnership opportunities.',
+      '**Revenue generation:** Actively contribute to revenue origination and client acquisition.',
+      '**Team building:** Recruit, onboard and mentor productive team members.'
+    ],
+    month1: 'You will map the partnership landscape, identify top 20 strategic targets, and confirm the partnership pipeline and stakeholder engagement plan.',
+    month2: 'You will initiate and close at least 3 strategic partnerships, and build a stakeholder relationship tracker in the CRM.',
+    month3: 'You will review Q1 partnership performance, confirm the business development activation plan, and present a stakeholder engagement report.',
+    compensation: [
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Executive Lead**, with a **20%** pool weight. No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
+      '**Project Completion Fee:** **USD 600**.',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      ORIGINATION_BONUS_RULE,
+      '**Quarterly Contribution Bonus:** **USD 300**.',
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
+    ],
+    resources: 'Access to CRM, partnership tools, and company communication channels.',
+    environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
+    terms: [
+      '**Status:** Independent builder/contractor, not an employee.',
+      '**Confidentiality:** strict confidentiality during and after engagement.',
+      '**Exclusivity & non-solicit:** 12 months post-engagement.',
+      '**Termination:** 30 days’ written notice or immediate for serious breach.'
+    ]
+  },
   head_commercial: {
     id: 'head_commercial', category: 'Commercial & Client Growth', categoryWeight: '15%',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
@@ -421,6 +493,181 @@ const ROLES = {
       '**Exclusivity & non-solicit:** 12 months post-engagement.',
       '**Termination:** 30 days’ written notice or immediate for serious breach.'
     ]
+  },
+  growth_lead: {
+    id: 'growth_lead', category: 'Commercial & Client Growth', categoryWeight: '15%',
+    legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
+    title: 'Growth, Sales & Partnerships Lead',
+    summary: 'You are the captain of our revenue engine. Your job is to lead the commercial strategy, manage the Outreach and Client Success Associates, and build strategic partnerships that drive sustainable growth. You are responsible for turning StartEasy into a revenue-generating machine.',
+    reporting: 'You report directly to the Founder and CEO function.',
+    responsibilities: [
+      '**Team leadership:** Manage, train, and motivate the Growth & Outreach Associate and the Growth & Client Success Associate.',
+      '**Revenue strategy:** Test pricing models, design sales scripts, and optimize the entire sales funnel.',
+      '**Partnerships:** Build relationships with key SMEs, business associations, and corporate partners.',
+      '**Performance tracking:** Track leads, conversions, repeat purchases, and overall revenue.',
+      '**Supplier recruitment:** Recruit reliable suppliers and service partners for the StartEasy platform.'
+    ],
+    month1: 'You will onboard and train the Growth team. You will finalize the sales scripts, pricing sheets, and CRM workflows. You will set the monthly and quarterly revenue targets.',
+    month2: 'You will personally close 3-5 major strategic partnership deals. You will refine the sales funnel based on data from the Outreach Associate.',
+    month3: 'You will have a fully functioning, independent Growth team hitting their targets. You will present a comprehensive 6-month revenue forecast to the Founder.',
+    compensation: [
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Commercial & Client Growth**, with a **15%** pool weight. No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
+      '**Project Completion Fee:** **USD 600**.',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      ORIGINATION_BONUS_RULE,
+      '**Quarterly Contribution Bonus:** **USD 300**.',
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
+    ],
+    resources: 'Full access to CRM, marketing budget, and sales tools.',
+    environment: 'Remote, but you must be based in Zambia for strategic networking events in Lusaka.',
+    terms: [
+      '**Status:** Independent builder/contractor, not an employee.',
+      '**Confidentiality:** strict confidentiality during and after engagement.',
+      '**Exclusivity & non-solicit:** 12 months post-engagement.',
+      '**Termination:** 45 days’ written notice or immediate for serious breach.'
+    ]
+  },
+  ops_delivery_lead: {
+    id: 'ops_delivery_lead', category: 'Delivery & Operations', categoryWeight: '15%',
+    legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
+    title: 'Business Operations & Service Delivery Lead',
+    summary: 'You are the engine room of StartEasy Zambia. Your job is to ensure that every client request is delivered perfectly, on time, and with zero errors. You will build the SOPs, manage the service providers, and ensure the StartEasy promise of convenience is actually delivered.',
+    reporting: 'You report directly to the CEO function and Head of Operations & Talent Management.',
+    responsibilities: [
+      '**Service delivery:** Manage customer requests end-to-end, from submission to completion.',
+      '**SOP development:** Create standard operating procedures and service checklists for every service StartEasy offers.',
+      '**Quality assurance:** Ensure all work delivered by external professionals meets our quality standards.',
+      '**Professional coordination:** Recruit, vet, and coordinate qualified external professionals as required.',
+      '**Turnaround management:** Track and optimize turnaround times for all services to ensure customer satisfaction.'
+    ],
+    month1: 'You will map out the entire service delivery workflow for PACRA, ZRA, and NAPSA. You will create the first set of internal SOPs and client handover checklists.',
+    month2: 'You will build a database of vetted external professionals. You will implement a tracking system to monitor turnaround times and identify bottlenecks.',
+    month3: 'You will fully automate the internal handover process between Sales and Operations. You will present a quarterly report on service quality and operational efficiency.',
+    compensation: [
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Delivery & Operations**, with a **15%** pool weight. No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 550/month** plus Monthly Execution Incentive **USD 250/month** = **USD 800/month**, paid only while the project is active and only from that project’s funds actually received.',
+      '**Project Completion Fee:** **USD 600**.',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      ORIGINATION_BONUS_RULE,
+      '**Quarterly Contribution Bonus:** **USD 300**.',
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
+    ],
+    resources: 'Access to all government portals (PACRA, ZRA, etc.), CRM, and communication tools.',
+    environment: 'Based in Lusaka, Zambia. Physically available to go to government offices when required.',
+    terms: [
+      '**Status:** Independent builder/contractor, not an employee.',
+      '**Confidentiality:** strict confidentiality during and after engagement.',
+      '**Exclusivity & non-solicit:** 12 months post-engagement.',
+      '**Termination:** 30 days’ written notice or immediate for serious breach.'
+    ]
+  },
+  bd_market_assoc: {
+    id: 'bd_market_assoc', category: 'Commercial & Client Growth', categoryWeight: '15%',
+    legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
+    title: 'Business Development, Market Intelligence & Partnerships Associate',
+    summary: 'You support business development and market intelligence for StartEasy Zambia. You research market trends, track competitors, identify partnership opportunities, and support the Business Development Officer and Growth Lead in executing the commercial strategy.',
+    reporting: 'You report to the Business Development, Partnerships & Stakeholder Relations Officer and the Growth, Sales & Partnerships Lead.',
+    responsibilities: [
+      '**Market intelligence:** Research market trends, competitor activity, pricing and customer needs.',
+      '**Partnership support:** Identify, research and support outreach to potential partners and stakeholders.',
+      '**Lead generation:** Support prospecting and outbound outreach to potential clients.',
+      '**Reporting:** Maintain market intelligence dashboards and weekly reports.',
+      '**Business development:** Support proposal preparation and engagement documentation.'
+    ],
+    month1: 'You will build the initial market intelligence database and competitor map, and confirm the reporting cadence.',
+    month2: 'You will support the first 3 partnership discussions and deliver weekly market intelligence reports.',
+    month3: 'You will review Q1 market intelligence, confirm the business development pipeline and propose a prioritized partnership roadmap.',
+    compensation: [
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Commercial & Client Growth**, with a **15%** pool weight. No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 400/month** plus Monthly Execution Incentive **USD 200/month** = **USD 600/month**, paid only while the project is active and only from that project’s funds actually received.',
+      '**Project Completion Fee:** **USD 450**.',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      ORIGINATION_BONUS_RULE,
+      '**Quarterly Contribution Bonus:** **USD 200**.',
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
+    ],
+    resources: 'Access to CRM, research tools and company communication channels.',
+    environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
+    terms: [
+      '**Status:** Independent builder/contractor, not an employee.',
+      '**Confidentiality:** strict confidentiality during and after engagement.',
+      '**Exclusivity & non-solicit:** 12 months post-engagement.',
+      '**Termination:** 30 days’ written notice or immediate for serious breach.'
+    ]
+  },
+  people_talent_coord: {
+    id: 'people_talent_coord', category: 'Delivery & Operations', categoryWeight: '15%',
+    legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
+    title: 'People Operations & Talent Coordinator',
+    summary: 'You support the recruitment, onboarding, and people operations of StartEasy Zambia. You coordinate onboarding, maintain team records, support performance reviews, and help build a high-performance remote culture.',
+    reporting: 'You report to the Head of Operations & Talent Management and the CEO function.',
+    responsibilities: [
+      '**Recruitment:** Support sourcing, screening, and scheduling for open roles.',
+      '**Onboarding:** Coordinate onboarding for new builders, including access, setup and training schedules.',
+      '**People records:** Maintain accurate team records, contracts, and compliance documentation.',
+      '**Performance support:** Support review cycles and KPI tracking for team members.',
+      '**Culture & engagement:** Coordinate team engagement, communication and wellbeing initiatives.'
+    ],
+    month1: 'You will set up the onboarding checklist, team records system, and first recruitment pipeline.',
+    month2: 'You will onboard at least 3 new builders and confirm the performance review calendar.',
+    month3: 'You will review Q1 people operations metrics and confirm the talent activation plan.',
+    compensation: [
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Delivery & Operations**, with a **15%** pool weight. No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 400/month** plus Monthly Execution Incentive **USD 200/month** = **USD 600/month**, paid only while the project is active and only from that project’s funds actually received.',
+      '**Project Completion Fee:** **USD 450**.',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      ORIGINATION_BONUS_RULE,
+      '**Quarterly Contribution Bonus:** **USD 200**.',
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
+    ],
+    resources: 'Access to HR tools, CRM, and communication channels.',
+    environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
+    terms: [
+      '**Status:** Independent builder/contractor, not an employee.',
+      '**Confidentiality:** strict confidentiality during and after engagement.',
+      '**Exclusivity & non-solicit:** 12 months post-engagement.',
+      '**Termination:** 30 days’ written notice or immediate for serious breach.'
+    ]
+  },
+  digital_marketing_coord: {
+    id: 'digital_marketing_coord', category: 'Digital & Technology', categoryWeight: '10%',
+    legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
+    title: 'Digital Marketing Coordinator',
+    summary: 'You support digital marketing execution for StartEasy Zambia. You coordinate content creation, social media, email campaigns, and analytics under the direction of the Chief Digital Marketing Officer and Head of Digital & Technology.',
+    reporting: 'You report to the Chief Digital Marketing Officer and the Head of Digital & Technology.',
+    responsibilities: [
+      '**Content coordination:** Coordinate the production of blog posts, social media content and email newsletters.',
+      '**Social media:** Manage posting schedules and community engagement.',
+      '**Campaign support:** Support paid ad campaign setup, tracking and optimization.',
+      '**Analytics support:** Maintain campaign dashboards and weekly analytics reports.',
+      '**Website support:** Coordinate website content updates and A/B testing.'
+    ],
+    month1: 'You will confirm the content calendar, set up social media scheduling and analytics dashboards, and confirm the reporting cadence.',
+    month2: 'You will support the first paid campaign launch and deliver weekly analytics reports.',
+    month3: 'You will review Q1 digital marketing performance and confirm the digital activation plan.',
+    compensation: [
+      POOL_CATEGORY_RULE,
+      '**Your category share:** Your category is **Digital & Technology**, with a **10%** pool weight. No fixed monthly project pay on normal revenue work.',
+      '**Project-based work → Project Remuneration:** On approved projects: Project Remuneration **USD 400/month** plus Monthly Execution Incentive **USD 200/month** = **USD 600/month**, paid only while the project is active and only from that project’s funds actually received.',
+      '**Project Completion Fee:** **USD 450**.',
+      '**Success Fee:** **15%** of project fees actually received (origination/delivery split).',
+      ORIGINATION_BONUS_RULE,
+      '**Quarterly Contribution Bonus:** **USD 200**.',
+      '**No salary or retainer:** No salary, retainer or guaranteed monthly pay.'
+    ],
+    resources: 'Access to marketing tools, analytics dashboards, and company communication channels.',
+    environment: 'Full-time, remote. Occasional travel or in-person meetings as agreed.',
+    terms: [
+      '**Status:** Independent builder/contractor, not an employee.',
+      '**Confidentiality:** strict confidentiality during and after engagement.',
+      '**Exclusivity & non-solicit:** 12 months post-engagement.',
+      '**Termination:** 30 days’ written notice or immediate for serious breach.'
+    ]
   }
 };
 
@@ -429,10 +676,17 @@ const LIVE_CODES = {
   'SE-FSB-26-B4M9': 'founder_cco',
   'SE-FSB-26-C6P3': 'founder_cfo',
   'SE-EXL-26-D8R5': 'ceo_function',
+  'SE-EXL-26-CDMO1': 'ccmo',
+  'SE-EXL-26-BDPO2': 'bd_partnerships_officer',
   'SE-CCG-26-E2T7': 'head_commercial',
   'SE-DOP-26-F9V4': 'head_operations',
   'SE-FNA-26-G3W8': 'head_finance',
-  'SE-DGT-26-H5X1': 'head_digital'
+  'SE-DGT-26-H5X1': 'head_digital',
+  'SE-BEX-26-GRW3': 'growth_lead',
+  'SE-BEX-26-OPS4': 'ops_delivery_lead',
+  'SE-BEX-26-BDM5': 'bd_market_assoc',
+  'SE-BEX-26-PPL6': 'people_talent_coord',
+  'SE-BEX-26-DMC7': 'digital_marketing_coord'
 };
 
 const DEFAULT_RESOURCES = [
@@ -615,8 +869,6 @@ function App() {
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [itRequest, setItRequest] = useState('');
-  const [itRequestSent, setItRequestSent] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [acceptedAt, setAcceptedAt] = useState(null);
 
@@ -652,7 +904,6 @@ function App() {
   const [resetEmail, setResetEmail] = useState('');
   const [resetSent, setResetSent] = useState(false);
 
-  // Lock body scroll whenever a modal is open
   useEffect(() => {
     if (showPhotoEdit || editingMember) {
       document.body.classList.add('modal-open');
@@ -872,13 +1123,11 @@ function App() {
   const resetPortal = () => {
     setView('gateway'); setInviteCode(''); setSelectedRole(null);
     setForm({name:'', email:'', phone:'', location:''}); setAgreed(false); setError(''); setCodeError('');
-    setItRequest(''); setItRequestSent(false); setAuthPassword(''); setAuthConfirmPassword(''); setAuthError('');
+    setAuthPassword(''); setAuthConfirmPassword(''); setAuthError('');
     setLoginEmail(''); setLoginPassword(''); setResetEmail(''); setResetSent(false);
     setIsMenuOpen(false); setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null);
     setMissingProfile(false); setIsDownloading(false); setAcceptedAt(null); window.scrollTo(0, 0);
   };
-
-  const submitITRequest = (e) => { e.preventDefault(); if(!itRequest.trim()) return; setItRequestSent(true); setTimeout(() => { setItRequest(''); setItRequestSent(false); }, 4000); };
 
   const generatePDF = (elementId, filename) => {
     const element = document.getElementById(elementId);
@@ -1218,11 +1467,33 @@ function App() {
                   <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', marginBottom: 16, lineHeight: 1.5 }}>Need another copy of your signed Letter of Offer? Download it directly here.</p>
                   <Btn onClick={handleDownloadDashboardPDF} disabled={isDownloading} variant="dark" style={{ width: '100%' }}>{isDownloading ? <><i className="fas fa-circle-notch spin"></i> Generating...</> : <><i className="fas fa-file-pdf"></i> Download Letter of Offer</>}</Btn>
                 </div>
-                <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)' }}>
-                  <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 16 }}>Request IT Setup</h3>
-                  {itRequestSent ? (<div style={{ background: '#EAF7EE', color: '#1E7B3C', padding: 16, borderRadius: 8, textAlign: 'center', fontSize: 14, fontWeight: 600 }}>Request Sent!</div>) : (
-                    <form onSubmit={submitITRequest}><textarea value={itRequest} onChange={e => setItRequest(e.target.value)} placeholder="Need a laptop or software?" style={{ width: '100%', height: 80, padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} /><Btn type="submit" variant="ghost" style={{ width: '100%' }}>Send Request</Btn></form>
-                  )}
+              </div>
+
+              <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', boxShadow: '0 10px 30px rgba(0,0,0,0.03)', width: '100%', marginBottom: 32 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0A1F12', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <i className="fas fa-laptop-code" style={{ color: '#E8730F' }}></i> Your Remote Workspace
+                </h2>
+                <div style={{ display: 'grid', gap: 16 }}>
+                  {[
+                    { title: 'Team WhatsApp Group', desc: 'Join the internal group for instant communication.', icon: 'fa-whatsapp', color: '#25D366', link: 'https://chat.whatsapp.com/KvfbdH4Aw7f7bericuwSyx', btn: 'Join WhatsApp' },
+                    { title: 'StartEasy Slack Workspace', desc: 'Our primary tool for project channels and daily updates.', icon: 'fa-slack', color: '#4A154B', link: 'https://slack.com/mock-invite', btn: 'Open Slack' },
+                    { title: 'Company Notion Wiki', desc: 'Access all SOPs, brand guidelines, and project boards.', icon: 'fa-book', color: '#000000', link: 'https://notion.so/mock-invite', btn: 'Open Notion' },
+                  ].map((task, i) => (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 16, border: '1px solid #eee', borderRadius: 8, flexWrap: 'wrap', gap: 16 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                        <div style={{ width: 44, height: 44, borderRadius: 10, background: `${task.color}15`, color: task.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>
+                          <i className={`fab ${task.icon}`}></i>
+                        </div>
+                        <div>
+                          <h4 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{task.title}</h4>
+                          <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', margin: 0 }}>{task.desc}</p>
+                        </div>
+                      </div>
+                      <a href={task.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+                        <Btn size="md" variant="dark">{task.btn} <i className="fas fa-external-link-alt" style={{ fontSize: 12, marginLeft: 4 }}></i></Btn>
+                      </a>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -1286,7 +1557,7 @@ function App() {
                             <td style={{ padding: 12, textAlign: 'center', whiteSpace: 'nowrap' }}>
                               <Btn onClick={() => openPhotoEditor(member.id)} size="sm" variant="ghost" style={{ padding: '6px 10px', fontSize: 11, marginRight: 6 }} title="Change photo"><i className="fas fa-camera"></i></Btn>
                               <Btn onClick={() => openEditMember(member)} size="sm" variant="ghost" style={{ padding: '6px 10px', fontSize: 11, marginRight: 6 }} title="Edit name/role"><i className="fas fa-edit"></i> Edit</Btn>
-                              <Btn onClick={() => handleDeleteMember(member.id, member.name)} size="sm" variant="danger" style={{ padding: '6px 10px', fontSize: 11 }} title="Delete member"><i className="fas fa-trash"></i></Btn>
+                              <Btn onClick={() => handleDeleteMember(member.id, member.name)} size="sm" variant="danger" style={{ padding: '6px 10px', fontSize: 11 }} title="Delete member"><i className="fas fa-trash"></i></button>
                             </td>
                           </tr>
                         ))}
