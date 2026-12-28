@@ -320,14 +320,27 @@ const ROLES = {
     id: 'bd_partnerships_officer', category: 'Executive Lead', categoryWeight: '20%',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Business Development, Partnerships & Stakeholder Relations Officer',
-    summary: 'You lead strategic partnerships, stakeholder relations and new business development for StartEasy Zambia. You build and manage relationships with SMEs, business associations, corporate partners, government bodies and key stakeholders to drive sustainable growth. This is a full-time, remote builder engagement — not a salaried employment contract.',
-    reporting: 'You work with the CEO function and the Co-Founder & Chief Commercial Officer.',
+    department: 'Business Development & Partnerships',
+    summary: 'Department: Business Development & Partnerships. Reports to: Chief Executive Officer (CEO), with functional coordination with the Chief Commercial Officer (CCO), if appointed. Primary purpose: To support the company\'s commercial growth through business opportunity identification, partnership development, institutional engagement and effective stakeholder relationship management.',
+    reporting: 'You report to the Chief Executive Officer (CEO), with functional coordination with the Chief Commercial Officer (CCO), if appointed.',
+    focusAreas: [
+      'Opportunity identification',
+      'Institutional relationships',
+      'Partnerships',
+      'Stakeholder engagement'
+    ],
+    primaryPurpose: 'To support the company\'s commercial growth through business opportunity identification, partnership development, institutional engagement and effective stakeholder relationship management.',
+    helpingStartEasy: [
+      '**Business Development:** Identifying business opportunities, prospective clients and avenues for commercial growth.',
+      '**Partnerships:** Establishing and developing relationships with organisations, institutions and strategic partners.',
+      '**Stakeholder Relations:** Managing engagement and communication with clients, institutional stakeholders and other relevant parties.'
+    ],
+    helpingNote: 'The three functions complement one another: Business Development identifies opportunities. Partnerships establishes relationships that can unlock those opportunities. Stakeholder Relations maintains and strengthens those relationships.',
     responsibilities: [
-      '**Partnerships:** Identify, negotiate and close strategic partnerships with SMEs, associations and corporate partners.',
-      '**Stakeholder relations:** Manage relationships with government bodies, regulators and key industry stakeholders.',
-      '**Business development:** Identify new business opportunities and develop engagements with potential clients.',
-      '**Market intelligence:** Track market trends, competitor activity and partnership opportunities.',
-      '**Revenue generation:** Actively contribute to revenue origination and client acquisition.',
+      '**Business opportunity identification:** Identify business opportunities, prospective clients and avenues for commercial growth.',
+      '**Partnerships:** Establish and develop relationships with organisations, institutions and strategic partners.',
+      '**Stakeholder relations:** Manage engagement and communication with clients, institutional stakeholders and other relevant parties.',
+      '**Business development:** Actively originate or contribute to revenue-generating business.',
       '**Team building:** Recruit, onboard and mentor productive team members.'
     ],
     month1: 'You will map the partnership landscape, identify top 20 strategic targets, and confirm the partnership pipeline and stakeholder engagement plan.',
@@ -568,16 +581,29 @@ const ROLES = {
     id: 'bd_market_assoc', category: 'Commercial & Client Growth', categoryWeight: '15%',
     legalTitle: 'Builder (Full-Time, Remote, Independent Contractor)',
     title: 'Business Development, Market Intelligence & Partnerships Associate',
-    summary: 'You support business development and market intelligence for StartEasy Zambia. You research market trends, track competitors, identify partnership opportunities, and support the Business Development Officer and Growth Lead in executing the commercial strategy.',
-    reporting: 'You report to the Business Development, Partnerships & Stakeholder Relations Officer and the Growth, Sales & Partnerships Lead.',
-    responsibilities: [
-      '**Market intelligence:** Research market trends, competitor activity, pricing and customer needs.',
-      '**Partnership support:** Identify, research and support outreach to potential partners and stakeholders.',
-      '**Lead generation:** Support prospecting and outbound outreach to potential clients.',
-      '**Reporting:** Maintain market intelligence dashboards and weekly reports.',
-      '**Business development:** Support proposal preparation and engagement documentation.'
+    summary: 'A commercial growth & research function supporting StartEasy Zambia through partnership identification and engagement, institutional relationships, business opportunity research, stakeholder engagement, business development support, identifying business opportunities, and researching prospective customers.',
+    reporting: 'Working relationships: Chief Commercial Officer (CCO), Growth, Sales & Partnerships Lead, and the CEO of StartEasy Zambia.',
+    focusAreas: [
+      'Partnership identification and engagement',
+      'Institutional relationships',
+      'Business opportunity research',
+      'Stakeholder engagement',
+      'Business development support',
+      'Identifying business opportunities',
+      'Researching prospective customers'
     ],
-    month1: 'You will build the initial market intelligence database and competitor map, and confirm the reporting cadence.',
+    responsibilities: [
+      '**Identifying potential business partners:** Identify potential business partners.',
+      '**Institutional relationships:** Build relationships with institutions and organisations.',
+      '**Client & partner engagement:** Engage clients, institutions and partners.',
+      '**Partnership development:** Support partnership development.',
+      '**Business development initiatives:** Coordinate business development initiatives.',
+      '**Market research:** Conduct market research.',
+      '**Business opportunity identification:** Identify business opportunities.',
+      '**Prospective customer research:** Research prospective customers.',
+      '**Market & competitor reporting:** Prepare market and competitor reports.'
+    ],
+    month1: 'You will build the initial market intelligence database and competitor map, confirm the reporting cadence, and map potential partners and institutions.',
     month2: 'You will support the first 3 partnership discussions and deliver weekly market intelligence reports.',
     month3: 'You will review Q1 market intelligence, confirm the business development pipeline and propose a prioritized partnership roadmap.',
     compensation: [
@@ -780,6 +806,7 @@ function LetterOfOffer({ role, form, setForm, agreed, setAgreed, error, busy, on
       <h4>1. Your Role, Status and Reporting</h4>
       <p>This is a <strong>full-time, remote builder engagement</strong>. You are engaged as an <strong>independent builder/contractor</strong>, not an employee. Nothing in this offer creates an employment relationship. You are responsible for your own taxes and statutory registrations unless otherwise agreed in writing.</p>
       <p><strong>Reporting line:</strong> {role.reporting}</p>
+      {role.department && <p><strong>Department:</strong> {role.department}</p>}
       <p>Occasional travel or in-person meetings may be required, as agreed.</p>
       <h4>2. How You Are Paid</h4>
       <p>There is <strong>no salary, no retainer and no guaranteed monthly pay</strong>. All pay comes from money StartEasy Zambia has actually received. There are two kinds of work and two separate ways of being paid:</p>
@@ -1303,9 +1330,33 @@ function App() {
                 {selectedRole.legalTitle && (<div style={{ display: 'inline-block', background: '#FFF9E6', color: '#8A6828', padding: '4px 12px', borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 12 }}>Legal Title: {selectedRole.legalTitle}</div>)}
                 {selectedRole.category && (<div style={{ display: 'inline-block', background: '#EAF7EE', color: '#1E7B3C', padding: '4px 12px', borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 12, marginLeft: 8 }}>{selectedRole.category}</div>)}
                 <h1 className="serif" style={{ fontSize: 36, color: '#0A1F12', margin: '0 0 16px' }}>{selectedRole.title}</h1>
+                {selectedRole.department && <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', margin: '0 0 8px', fontWeight: 700 }}>Department: {selectedRole.department}</p>}
                 <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.7)', margin: 0, lineHeight: 1.7 }}>{selectedRole.summary}</p>
                 <p style={{ fontSize: 14, color: 'rgba(10,31,18,0.6)', marginTop: 12, fontWeight: 600 }}>{selectedRole.reporting}</p>
               </div>
+              {selectedRole.primaryPurpose && (
+                <div style={{ marginBottom: 24 }}>
+                  <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 12 }}><i className="fas fa-bullseye" style={{ color: '#E8730F', marginRight: 8 }}></i> Primary Purpose</h4>
+                  <p style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', lineHeight: 1.7 }}>{selectedRole.primaryPurpose}</p>
+                </div>
+              )}
+              {selectedRole.focusAreas && (
+                <div style={{ marginBottom: 24 }}>
+                  <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 12 }}><i className="fas fa-crosshairs" style={{ color: '#1B6CA8', marginRight: 8 }}></i> Key Focus Areas</h4>
+                  <ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 20, margin: 0, lineHeight: 1.7 }}>
+                    {selectedRole.focusAreas.map((item, i) => <li key={i} style={{ marginBottom: 6 }}>{item}</li>)}
+                  </ul>
+                </div>
+              )}
+              {selectedRole.helpingStartEasy && (
+                <div style={{ marginBottom: 24 }}>
+                  <h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 12 }}><i className="fas fa-handshake" style={{ color: '#1E7B3C', marginRight: 8 }}></i> What You Will Be Helping StartEasy Ventures With</h4>
+                  <ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 20, margin: 0, lineHeight: 1.7 }}>
+                    {selectedRole.helpingStartEasy.map((item, i) => <li key={i} style={{ marginBottom: 8 }} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}
+                  </ul>
+                  {selectedRole.helpingNote && <p style={{ fontSize: 13.5, color: 'rgba(10,31,18,0.7)', background: '#F9FBFA', padding: 14, borderRadius: 8, marginTop: 12, lineHeight: 1.6 }}>{selectedRole.helpingNote}</p>}
+                </div>
+              )}
               <div><h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-list-check" style={{ color: '#E8730F', marginRight: 8 }}></i> Specific Duties & Responsibilities</h4><ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 20, margin: 0, lineHeight: 1.7 }}>{selectedRole.responsibilities.map((item, i) => <li key={i} style={{ marginBottom: 10 }} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul></div>
               <div style={{ marginTop: 24 }}><h4 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-wallet" style={{ color: '#1E7B3C', marginRight: 8 }}></i> Compensation (summary — full terms are in the Letter of Offer)</h4><ul style={{ fontSize: 14.5, color: 'rgba(10,31,18,0.8)', marginBottom: 24, lineHeight: 1.7, background: '#F9FBFA', padding: '16px 16px 16px 36px', borderRadius: 8 }}>{selectedRole.compensation.map((item, i) => <li key={i} style={{ marginBottom: 10 }} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}</ul></div>
               <div style={{ borderTop: '1px solid #eee', paddingTop: 24 }}>
