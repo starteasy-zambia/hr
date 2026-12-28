@@ -64,7 +64,18 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 .team-avatar-edit { position: absolute; bottom: 0; right: 0; width: 32px; height: 32px; border-radius: 50%; background: #E8730F; color: #fff; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 8px rgba(232,115,15,0.4); }
 .team-avatar-edit:hover { background: #F5A623; transform: scale(1.1); }
 .you-badge { display: inline-block; background: #1E7B3C; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
-.pdf-offscreen { position: fixed; left: -9999px; top: 0; width: 850px; opacity: 0; pointer-events: none; }
+
+/* PDF generator staging container: offscreen visually, but fully rendered for html2canvas */
+.pdf-offscreen {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 850px;
+  background: #ffffff;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+}
 
 .modal-overlay {
   position: fixed;
@@ -1156,14 +1167,71 @@ function App() {
     setMissingProfile(false); setIsDownloading(false); setAcceptedAt(null); window.scrollTo(0, 0);
   };
 
+  /**
+   * Reliable PDF generator:
+   * Temporarily moves the #dashboard-letter-to-pdf element on-screen (behind the UI),
+   * renders it with html2canvas so fonts, colors, and content are captured,
+   * saves the PDF, then restores it offscreen.
+   */
   const generatePDF = (elementId, filename) => {
     const element = document.getElementById(elementId);
     if (!element) return;
     setIsDownloading(true);
-    setTimeout(() => {
-      const opt = { margin: 0.5, filename, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, letterRendering: true }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } };
-      html2pdf().set(opt).from(element).save().then(() => setIsDownloading(false)).catch((err) => { console.error("PDF Generation failed:", err); alert("There was an error generating the PDF. Please try again."); setIsDownloading(false); });
-    }, 100);
+
+    setTimeout(async () => {
+      try {
+        const prevStyle = {
+          position: element.style.position,
+          left: element.style.left,
+          top: element.style.top,
+          zIndex: element.style.zIndex,
+          opacity: element.style.opacity,
+          pointerEvents: element.style.pointerEvents,
+          background: element.style.background,
+          width: element.style.width
+        };
+
+        // Move on-screen temporarily so html2canvas captures content reliably
+        element.style.position = 'fixed';
+        element.style.left = '0';
+        element.style.top = '0';
+        element.style.zIndex = '2147483000';
+        element.style.opacity = '1';
+        element.style.pointerEvents = 'none';
+        element.style.background = '#ffffff';
+        element.style.width = '850px';
+
+        // Force layout reflow
+        void element.offsetHeight;
+
+        const opt = {
+          margin: [0.4, 0.4, 0.4, 0.4],
+          filename,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            letterRendering: true,
+            backgroundColor: '#ffffff',
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: 850
+          },
+          jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'] }
+        };
+
+        await html2pdf().set(opt).from(element).save();
+
+        // Restore original styles
+        Object.assign(element.style, prevStyle);
+      } catch (err) {
+        console.error("PDF Generation failed:", err);
+        alert("There was an error generating the PDF. Please try again.");
+      } finally {
+        setIsDownloading(false);
+      }
+    }, 150);
   };
 
   const handleDownloadPDF = () => generatePDF('letter-to-pdf', `StartEasy_Letter_of_Offer_${form.name.trim().replace(/\s+/g, '_') || 'Builder'}.pdf`);
