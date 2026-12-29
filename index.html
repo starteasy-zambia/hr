@@ -65,16 +65,18 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 .team-avatar-edit:hover { background: #F5A623; transform: scale(1.1); }
 .you-badge { display: inline-block; background: #1E7B3C; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
 
-/* PDF generator staging container: offscreen visually, but fully rendered for html2canvas */
+/* PDF generator staging container: MUST remain visible for html2canvas to capture content.
+   We keep it on-screen but behind the UI, with opacity 0.001 so it's invisible to the user
+   yet fully rendered for html2canvas. */
 .pdf-offscreen {
   position: fixed;
-  left: -10000px;
+  left: 0;
   top: 0;
   width: 850px;
   background: #ffffff;
   z-index: -1;
   pointer-events: none;
-  opacity: 1;
+  opacity: 0.001;
 }
 
 .modal-overlay {
@@ -1169,9 +1171,9 @@ function App() {
 
   /**
    * Reliable PDF generator:
-   * Temporarily moves the #dashboard-letter-to-pdf element on-screen (behind the UI),
-   * renders it with html2canvas so fonts, colors, and content are captured,
-   * saves the PDF, then restores it offscreen.
+   * The target element (#letter-to-pdf or #dashboard-letter-to-pdf) uses the .pdf-offscreen class
+   * which keeps it on-screen but hidden (opacity 0.001) so html2canvas can always capture its content.
+   * We temporarily raise its opacity to 1 and bring it to front just for rendering, then restore.
    */
   const generatePDF = (elementId, filename) => {
     const element = document.getElementById(elementId);
@@ -1180,25 +1182,24 @@ function App() {
 
     setTimeout(async () => {
       try {
+        // Store original inline styles
         const prevStyle = {
+          opacity: element.style.opacity,
+          zIndex: element.style.zIndex,
           position: element.style.position,
           left: element.style.left,
           top: element.style.top,
-          zIndex: element.style.zIndex,
-          opacity: element.style.opacity,
           pointerEvents: element.style.pointerEvents,
-          background: element.style.background,
           width: element.style.width
         };
 
-        // Move on-screen temporarily so html2canvas captures content reliably
+        // Bring fully into view for html2canvas (no off-screen hiding)
+        element.style.opacity = '1';
+        element.style.zIndex = '2147483000';
         element.style.position = 'fixed';
         element.style.left = '0';
         element.style.top = '0';
-        element.style.zIndex = '2147483000';
-        element.style.opacity = '1';
         element.style.pointerEvents = 'none';
-        element.style.background = '#ffffff';
         element.style.width = '850px';
 
         // Force layout reflow
@@ -1215,7 +1216,10 @@ function App() {
             backgroundColor: '#ffffff',
             scrollX: 0,
             scrollY: 0,
-            windowWidth: 850
+            windowWidth: 850,
+            // Ensure we capture full content height
+            height: element.scrollHeight,
+            width: 850
           },
           jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
           pagebreak: { mode: ['css', 'legacy'] }
@@ -1231,7 +1235,7 @@ function App() {
       } finally {
         setIsDownloading(false);
       }
-    }, 150);
+    }, 200); // slight delay so fonts/styles are fully applied
   };
 
   const handleDownloadPDF = () => generatePDF('letter-to-pdf', `StartEasy_Letter_of_Offer_${form.name.trim().replace(/\s+/g, '_') || 'Builder'}.pdf`);
@@ -1485,208 +1489,7 @@ function App() {
 
         {view === 'dashboard' && !userData && (
           <div className="fadein main-container" style={{ minHeight: '60vh', justifyContent: 'center' }}>
-            <div style={{ background: '#fff', padding: 40, borderRadius: 16, textAlign: 'center', maxWidth: 450 }}><h2 className="serif" style={{ fontSize: 24, color: '#0A1F12', marginBottom: 12 }}>Profile Not Found</h2><Btn onClick={handleLogout} variant="primary" style={{ width: '100%' }}>Log Out & Try Again</Btn></div>
-          </div>
-        )}
-
-        {view === 'dashboard' && userData && (
-          <div className="fadein main-container" style={{ minHeight: '100vh' }}>
-            <div style={{ maxWidth: 900, margin: '0 auto', width: '100%' }}>
-              <div style={{ background: 'linear-gradient(135deg,#0A1F12,#123A1F)', padding: '40px', borderRadius: 16, textAlign: 'center', marginBottom: 32, color: '#fff' }}>
-                <h1 className="serif" style={{ fontSize: 32, margin: '0 0 12px' }}>Welcome to the Team, {userData.name.split(' ')[0]}!</h1>
-                <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.8)' }}>Role: <strong>{displayRoleTitle}</strong></p>
-                {userData.startDate && <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', marginTop: 8 }}>Engagement Start Date: <strong>{userData.startDate}</strong></p>}
-                {isAdmin && <p style={{ fontSize: 13, color: '#F5A623', marginTop: 12, fontWeight: 700 }}><i className="fas fa-shield-alt"></i> Admin Mode — You can edit and remove team members and their photos.</p>}
-              </div>
-
-              <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
-                  <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>Our Team</h2>
-                  <span style={{ fontSize: 13, color: 'rgba(10,31,18,0.5)' }}>{teamMembers.length} member{teamMembers.length !== 1 ? 's' : ''}</span>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 20 }}>
-                  {teamMembers.map(member => {
-                    const isYou = member.id === user.uid;
-                    const canEditPhoto = isYou || isAdmin;
-                    return (
-                      <div key={member.id} className="team-card">
-                        <div className="team-avatar-wrap">
-                          <img className="team-avatar" src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0A1F12&color=fff&size=120`} alt={member.name} onError={(e) => handleImageError(e, member.name)} />
-                          {canEditPhoto && (<div className="team-avatar-edit" onClick={() => openPhotoEditor(member.id)} title="Change photo"><i className="fas fa-camera"></i></div>)}
-                        </div>
-                        <h4 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{member.name}{isYou && <span className="you-badge">You</span>}</h4>
-                        <p style={{ fontSize: 12.5, color: 'rgba(10,31,18,0.6)', margin: '0 0 8px', fontWeight: 600 }}>{member.roleTitle}</p>
-                        {member.category && (<p style={{ fontSize: 11, color: 'rgba(10,31,18,0.45)', margin: 0 }}>{member.category}</p>)}
-                        {isAdmin && !isYou && (
-                          <div style={{ display: 'flex', gap: 6, justifyContent: 'center', marginTop: 12 }}>
-                            <Btn onClick={() => openEditMember(member)} size="sm" variant="ghost" style={{ padding: '5px 10px', fontSize: 11 }}><i className="fas fa-edit"></i> Edit</Btn>
-                            <Btn onClick={() => handleDeleteMember(member.id, member.name)} size="sm" variant="danger" style={{ padding: '5px 10px', fontSize: 11 }}><i className="fas fa-trash"></i></Btn>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                  {teamMembers.length === 0 && (<div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 40, color: 'rgba(10,31,18,0.4)' }}><i className="fas fa-users" style={{ fontSize: 32, marginBottom: 12, display: 'block' }}></i><p>No team members yet.</p></div>)}
-                </div>
-              </div>
-
-              {showPhotoEdit && (
-                <div className="modal-overlay" onClick={(e) => { if (e.target === e.currentTarget) { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null); } }}>
-                  <div className="modal-card">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-                      <h3 className="serif" style={{ fontSize: 20, color: '#0A1F12', margin: 0 }}>Update Photo</h3>
-                      <button onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null); }} style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: 'rgba(10,31,18,0.5)', padding: 0 }}><i className="fas fa-times"></i></button>
-                    </div>
-                    <div style={{ textAlign: 'center', marginBottom: 24 }}>
-                      <img src={photoPreview || (teamMembers.find(m => m.id === photoTargetUid)?.photoUrl) || `https://ui-avatars.com/api/?name=${encodeURIComponent(teamMembers.find(m => m.id === photoTargetUid)?.name || 'User')}&background=0A1F12&color=fff&size=120`} alt="Preview" style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', border: '4px solid #fff', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} onError={(e) => handleImageError(e, teamMembers.find(m => m.id === photoTargetUid)?.name || 'User')} />
-                    </div>
-                    <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 8, color: '#0A1F12' }}>Select New Photo</label>
-                    <input type="file" accept="image/*" onChange={handlePhotoSelect} style={{ width: '100%', padding: 10, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16, fontSize: 13 }} />
-                    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                      <Btn onClick={handleUpdatePhoto} disabled={photoSaving || !photoFile} variant="primary" style={{ flex: '1 1 140px' }}>{photoSaving ? <><i className="fas fa-circle-notch spin"></i> Saving...</> : 'Save Photo'}</Btn>
-                      <Btn onClick={handleRemovePhoto} disabled={photoSaving} variant="danger" style={{ flex: '1 1 140px' }}>{photoSaving ? '...' : <><i className="fas fa-trash"></i> Remove Photo</>}</Btn>
-                    </div>
-                    <div style={{ marginTop: 12 }}><Btn onClick={() => { setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null); }} variant="ghost" style={{ width: '100%' }}>Cancel</Btn></div>
-                    {isAdmin && photoTargetUid !== user.uid && (<p style={{ fontSize: 11.5, color: 'rgba(10,31,18,0.5)', marginTop: 12, textAlign: 'center' }}><i className="fas fa-shield-alt"></i> Admin override: you are editing another member's photo.</p>)}
-                  </div>
-                </div>
-              )}
-
-              {editingMember && (
-                <div className="modal-overlay" onClick={(e) => { if (e.target === e.currentTarget) setEditingMember(null); }}>
-                  <div className="modal-card wide">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-                      <h3 className="serif" style={{ fontSize: 20, color: '#0A1F12', margin: 0 }}>Edit Member</h3>
-                      <button onClick={() => setEditingMember(null)} style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: 'rgba(10,31,18,0.5)', padding: 0 }}><i className="fas fa-times"></i></button>
-                    </div>
-                    <form onSubmit={handleEditMember}>
-                      <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Full Name</label>
-                      <input type="text" value={editName} onChange={e => setEditName(e.target.value)} required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }} />
-                      <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 6, color: '#0A1F12' }}>Role</label>
-                      <select value={editRoleId} onChange={e => setEditRoleId(e.target.value)} required style={{ width: '100%', padding: 12, border: '1px solid #ccc', borderRadius: 8, marginBottom: 16 }}>
-                        {Object.values(ROLES).map(r => (<option key={r.id} value={r.id}>{r.title}</option>))}
-                      </select>
-                      <div style={{ display: 'flex', gap: 12 }}>
-                        <Btn type="submit" disabled={editSaving} variant="primary" style={{ flex: 1 }}>{editSaving ? <><i className="fas fa-circle-notch spin"></i> Saving...</> : 'Save Changes'}</Btn>
-                        <Btn onClick={() => setEditingMember(null)} variant="ghost" style={{ flex: 1 }}>Cancel</Btn>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              )}
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24, marginBottom: 32 }}>
-                <div style={{ background: '#0A1F12', borderRadius: 16, padding: 32, color: '#fff' }}>
-                  <h3 className="serif" style={{ fontSize: 22, color: '#F5A623', marginBottom: 12 }}>Message from the Founder</h3>
-                  <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.8)', lineHeight: 1.7, marginBottom: 20 }}>"Welcome aboard. We are building something truly special here at StartEasy Zambia. Your role is critical to our success."</p>
-                  <p style={{ fontSize: 14, fontWeight: 700 }}>— Mwaba Lewis, Founder</p>
-                </div>
-                <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)' }}>
-                  <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 16 }}>My Signed Letter of Offer</h3>
-                  <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', marginBottom: 16, lineHeight: 1.5 }}>Need another copy of your signed Letter of Offer? Download it directly here.</p>
-                  <Btn onClick={handleDownloadDashboardPDF} disabled={isDownloading} variant="dark" style={{ width: '100%' }}>{isDownloading ? <><i className="fas fa-circle-notch spin"></i> Generating...</> : <><i className="fas fa-file-pdf"></i> Download Letter of Offer</>}</Btn>
-                </div>
-              </div>
-
-              <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', boxShadow: '0 10px 30px rgba(0,0,0,0.03)', width: '100%', marginBottom: 32 }}>
-                <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0A1F12', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <i className="fas fa-laptop-code" style={{ color: '#E8730F' }}></i> Your Remote Workspace
-                </h2>
-                <div style={{ display: 'grid', gap: 16 }}>
-                  {[
-                    { title: 'Team WhatsApp Group', desc: 'Join the internal group for instant communication.', icon: 'fa-whatsapp', color: '#25D366', link: 'https://chat.whatsapp.com/KvfbdH4Aw7f7bericuwSyx', btn: 'Join WhatsApp' },
-                    { title: 'StartEasy Slack Workspace', desc: 'Our primary tool for project channels and daily updates.', icon: 'fa-slack', color: '#4A154B', link: 'https://slack.com/mock-invite', btn: 'Open Slack' },
-                    { title: 'Company Notion Wiki', desc: 'Access all SOPs, brand guidelines, and project boards.', icon: 'fa-book', color: '#000000', link: 'https://notion.so/mock-invite', btn: 'Open Notion' },
-                  ].map((task, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 16, border: '1px solid #eee', borderRadius: 8, flexWrap: 'wrap', gap: 16 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                        <div style={{ width: 44, height: 44, borderRadius: 10, background: `${task.color}15`, color: task.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>
-                          <i className={`fab ${task.icon}`}></i>
-                        </div>
-                        <div>
-                          <h4 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: '#0A1F12' }}>{task.title}</h4>
-                          <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.6)', margin: 0 }}>{task.desc}</p>
-                        </div>
-                      </div>
-                      <a href={task.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                        <Btn size="md" variant="dark">{task.btn} <i className="fas fa-external-link-alt" style={{ fontSize: 12, marginLeft: 4 }}></i></Btn>
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {dashboardRole && (
-                <div id="dashboard-letter-to-pdf" className="pdf-offscreen">
-                  <LetterOfOffer
-                    role={dashboardRole}
-                    form={{ name: userData.name || '', email: userData.email || '', phone: userData.phone || '', location: userData.location || '' }}
-                    setForm={() => {}}
-                    agreed={true}
-                    setAgreed={() => {}}
-                    error=""
-                    busy={false}
-                    onAccept={() => {}}
-                    readonly={true}
-                    acceptedAt={acceptedAt}
-                  />
-                </div>
-              )}
-
-              {isAdmin && (
-                <div style={{ background: '#FFF9E6', borderRadius: 16, padding: 32, border: '1px solid #F0E0A0', marginBottom: 32 }}>
-                  <h2 style={{ fontSize: 20, fontWeight: 800, color: '#8A6828', marginBottom: 8 }}><i className="fas fa-cloud-upload-alt"></i> Admin: Upload New Resource</h2>
-                  <form onSubmit={handleUploadResource} style={{ display: 'grid', gap: 12 }}>
-                    <input type="text" placeholder="Document Title" value={resTitle} onChange={e => setResTitle(e.target.value)} required style={{ padding: 10, border: '1px solid #ccc', borderRadius: 6 }} />
-                    <input type="text" placeholder="Short Description" value={resDesc} onChange={e => setResDesc(e.target.value)} required style={{ padding: 10, border: '1px solid #ccc', borderRadius: 6 }} />
-                    <input type="file" onChange={e => setResFile(e.target.files[0])} required style={{ padding: 10, background: '#fff', border: '1px solid #ccc', borderRadius: 6 }} />
-                    <Btn type="submit" disabled={uploadingRes} variant="dark" style={{ marginTop: 8 }}>{uploadingRes ? 'Uploading...' : 'Upload Resource'}</Btn>
-                  </form>
-                </div>
-              )}
-
-              {isAdmin && (
-                <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
-                  <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 24 }}>Admin: Code Entry Logs</h2>
-                  <div style={{ overflowX: 'auto' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-                      <thead><tr style={{ background: '#F9FBFA', borderBottom: '1px solid #eee' }}><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Code</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Category</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Time</th></tr></thead>
-                      <tbody>
-                        {inviteLogs.length === 0 ? (<tr><td colSpan="4" style={{ padding: 20, textAlign: 'center', color: 'rgba(10,31,18,0.5)' }}>No code entries recorded yet.</td></tr>) : (inviteLogs.map(log => (<tr key={log.id} style={{ borderBottom: '1px solid #eee' }}><td style={{ padding: 12, fontWeight: 700 }}>{log.code}</td><td style={{ padding: 12 }}>{log.category || '—'}</td><td style={{ padding: 12 }}>{log.roleTitle}</td><td style={{ padding: 12, color: 'rgba(10,31,18,0.6)' }}>{log.timestamp ? new Date(log.timestamp.toDate()).toLocaleString() : 'Pending...'}</td></tr>)))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
-
-              {isAdmin && (
-                <div style={{ background: '#fff', borderRadius: 16, padding: 32, border: '1px solid rgba(10,31,18,0.08)', marginBottom: 32 }}>
-                  <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 24 }}>Admin: Registered Builders</h2>
-                  <div style={{ overflowX: 'auto' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-                      <thead><tr style={{ background: '#F9FBFA', borderBottom: '1px solid #eee' }}><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Full Legal Name</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Email</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Role</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Category</th><th style={{ padding: 12, textAlign: 'left', fontWeight: 700 }}>Start Date</th><th style={{ padding: 12, textAlign: 'center', fontWeight: 700 }}>Actions</th></tr></thead>
-                      <tbody>
-                        {teamMembers.map(member => (
-                          <tr key={member.id} style={{ borderBottom: '1px solid #eee' }}>
-                            <td style={{ padding: 12, fontWeight: 700 }}>{member.name}{member.id === user.uid && <span className="you-badge">You</span>}</td>
-                            <td style={{ padding: 12 }}>{member.email}</td>
-                            <td style={{ padding: 12 }}>{member.roleTitle}</td>
-                            <td style={{ padding: 12 }}>{member.category || '—'}</td>
-                            <td style={{ padding: 12 }}>{member.startDate || '—'}</td>
-                            <td style={{ padding: 12, textAlign: 'center', whiteSpace: 'nowrap' }}>
-                              <Btn onClick={() => openPhotoEditor(member.id)} size="sm" variant="ghost" style={{ padding: '6px 10px', fontSize: 11, marginRight: 6 }} title="Change photo"><i className="fas fa-camera"></i></Btn>
-                              <Btn onClick={() => openEditMember(member)} size="sm" variant="ghost" style={{ padding: '6px 10px', fontSize: 11, marginRight: 6 }} title="Edit name/role"><i className="fas fa-edit"></i> Edit</Btn>
-                              <Btn onClick={() => handleDeleteMember(member.id, member.name)} size="sm" variant="danger" style={{ padding: '6px 10px', fontSize: 11 }} title="Delete member"><i className="fas fa-trash"></i></Btn>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
-
-            </div>
+            <div style={{ background: '#fff', padding: 40, borderRadius: 16, textAlign: 'center', maxWidth: 450 }}><h2 className="serif" style={{ fontSize: 24, color: '#0A1F12' }}>Loading your dashboard...</h2><p style={{ marginTop: 12, color: 'rgba(10,31,18,.6)' }}>If this takes too long, please log out and log back in.</p></div>
           </div>
         )}
 
@@ -1695,7 +1498,7 @@ function App() {
   );
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 </script>
 </body>
 </html>
