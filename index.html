@@ -30,7 +30,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 .logo-text-sub { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 700; }
 .logo-text-main { font-size: 16px; font-weight: 700; color: #fff; }
 .menu-toggle { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; padding: 4px; }
-.nav-menu { position: absolute; top: 70px; right: 24px; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 250px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(10,31,18,0.1); }
+.nav-menu { position: absolute; top: 70px; right: 24px; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 260px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(10,31,18,0.1); z-index: 200; }
 .nav-item { padding: 14px 20px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; color: #0A1F12; text-decoration: none; border-bottom: 1px solid #eee; transition: background 0.2s; cursor: pointer; }
 .nav-item:hover { background: #F5FAF6; }
 .nav-item:last-child { border-bottom: none; color: #B8564F; }
@@ -78,6 +78,11 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
   pointer-events: none;
   opacity: 0;
 }
+
+.platform-card { background:#fff; border:1px solid #e8eee9; border-radius:16px; padding:28px; transition: all .2s; display:flex; flex-direction:column; height:100%; }
+.platform-card:hover { box-shadow: 0 12px 32px rgba(10,31,18,.08); transform: translateY(-2px); border-color: rgba(232,115,15,.35); }
+.platform-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; color:#fff; margin-bottom:16px; }
+.platform-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:12px 16px; border-radius:10px; font-weight:700; font-size:13.5px; text-decoration:none; transition:all .2s; margin-top:auto; }
 
 .modal-overlay {
   position: fixed;
@@ -735,6 +740,66 @@ const DEFAULT_RESOURCES = [
   { id: 'def4', title: 'Compliance & PACRA Checklist', desc: 'The exact steps and required documents for company registration.', size: '950 KB', type: 'PDF' },
 ];
 
+/* ===== Our Platforms configuration =====
+   Update WhatsApp / Notion / Slack links to your real invite URLs.
+   Website, CRM and Agency Portal use the requested domains. */
+const PLATFORMS = [
+  {
+    id: 'whatsapp',
+    name: 'WhatsApp Group',
+    desc: 'Join the official StartEasy Zambia team group for daily coordination, announcements and quick questions.',
+    icon: 'fab fa-whatsapp',
+    color: '#25D366',
+    url: 'https://chat.whatsapp.com/REPLACE_WITH_YOUR_INVITE_LINK',
+    action: 'Join WhatsApp Group'
+  },
+  {
+    id: 'notion',
+    name: 'Notion Workspace',
+    desc: 'Access SOPs, project trackers, meeting notes and internal documentation in our shared Notion workspace.',
+    icon: 'fas fa-book',
+    color: '#111111',
+    url: 'https://www.notion.so/REPLACE_WITH_YOUR_WORKSPACE_LINK',
+    action: 'Open Notion'
+  },
+  {
+    id: 'slack',
+    name: 'Slack Workspace',
+    desc: 'Team communication, channels by department and direct messaging in the StartEasy Slack workspace.',
+    icon: 'fab fa-slack',
+    color: '#4A154B',
+    url: 'https://join.slack.com/t/REPLACE_WITH_YOUR_WORKSPACE/shared_invite/REPLACE',
+    action: 'Join Slack'
+  },
+  {
+    id: 'website',
+    name: 'Our Website',
+    desc: 'Visit the public StartEasy Zambia website — services, pricing, client onboarding and company information.',
+    icon: 'fas fa-globe',
+    color: '#1B6CA8',
+    url: 'https://www.starteasyzambia.com',
+    action: 'Visit Website'
+  },
+  {
+    id: 'crm',
+    name: 'CRM Workflows',
+    desc: 'Open the StartEasy CRM to manage leads, clients, pipelines, tasks and workflow automations.',
+    icon: 'fas fa-diagram-project',
+    color: '#E8730F',
+    url: 'https://crm.starteasyzambia.com',
+    action: 'Open CRM'
+  },
+  {
+    id: 'agency',
+    name: 'Agency Portal',
+    desc: 'Access the referral and agency portal for partner submissions, tracking and commissions.',
+    icon: 'fas fa-handshake',
+    color: '#1E7B3C',
+    url: 'https://referral.starteasyzambia.com',
+    action: 'Open Agency Portal'
+  }
+];
+
 const Btn = ({ children, onClick, variant = 'primary', size = 'md', disabled, style, type="button" }) => {
   const base = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, border: 'none', borderRadius: 8, cursor: disabled ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontWeight: 700, transition: 'all .2s', opacity: disabled ? 0.55 : 1, whiteSpace: 'nowrap' };
   const sizes = { sm: { padding: '8px 14px', fontSize: 12 }, md: { padding: '11px 20px', fontSize: 13.5 }, lg: { padding: '14px 24px', fontSize: 14.5 } };
@@ -1169,12 +1234,6 @@ function App() {
     setMissingProfile(false); setIsDownloading(false); setAcceptedAt(null); window.scrollTo(0, 0);
   };
 
-  /**
-   * Reliable PDF generator.
-   * The staging element is rendered on-screen but invisible (opacity: 0, pointer-events: none).
-   * We temporarily set opacity to 1 and raise z-index so html2canvas paints it fully,
-   * capture the PDF, then restore the original styles.
-   */
   const generatePDF = (elementId, filename) => {
     const element = document.getElementById(elementId);
     if (!element) return;
@@ -1193,7 +1252,6 @@ function App() {
       };
 
       try {
-        // Make element fully visible and layered above everything for capture
         element.style.opacity = '1';
         element.style.zIndex = '2147483000';
         element.style.position = 'fixed';
@@ -1203,9 +1261,7 @@ function App() {
         element.style.width = '850px';
         element.style.background = '#ffffff';
 
-        // Force reflow so the browser paints it
         void element.offsetHeight;
-        // Give the browser a frame to paint
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
         const opt = {
@@ -1267,6 +1323,7 @@ function App() {
             {userData ? (
               <>
                 <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('dashboard'); window.scrollTo(0,0); }}><i className="fas fa-columns text-gray-500"></i> My Dashboard</div>
+                <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('platforms'); window.scrollTo(0,0); }}><i className="fas fa-rocket text-gray-500"></i> Our Platforms</div>
                 <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('resources'); window.scrollTo(0,0); }}><i className="fas fa-book-open text-gray-500"></i> Guidance & Resources</div>
                 <a href="mailto:hr@starteasyzambia.com" className="nav-item" style={{ color: '#0A1F12' }}><i className="fas fa-envelope text-gray-500"></i> Contact HR Support</a>
                 <div className="nav-item" onClick={handleLogout} style={{ borderTop: '1px solid #eee', color: '#B8564F' }}><i className="fas fa-sign-out-alt"></i> Log Out</div>
@@ -1274,6 +1331,7 @@ function App() {
             ) : (
               <>
                 <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('login'); setAuthError(''); window.scrollTo(0,0); }}><i className="fas fa-sign-in-alt text-gray-500"></i> Login to HR Portal</div>
+                <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('platforms'); window.scrollTo(0,0); }}><i className="fas fa-rocket text-gray-500"></i> Our Platforms</div>
                 <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('resources'); window.scrollTo(0,0); }}><i className="fas fa-book-open text-gray-500"></i> Guidance & Resources</div>
                 <a href="mailto:hr@starteasyzambia.com" className="nav-item" style={{ color: '#0A1F12' }}><i className="fas fa-envelope text-gray-500"></i> Contact HR Support</a>
               </>
@@ -1369,6 +1427,39 @@ function App() {
                   <Btn onClick={() => { setView('login'); setAuthError(''); }} variant="ghost" style={{ width: '100%' }}>Back to Login</Btn>
                 </form>
               )}
+            </div>
+          </div>
+        )}
+
+        {view === 'platforms' && (
+          <div className="fadein main-container">
+            <div style={{ maxWidth: 1000, width: '100%', margin: '0 auto' }}>
+              <div style={{ textAlign: 'center', marginBottom: 40 }}>
+                <span style={{ display: 'inline-block', background: 'rgba(232,115,15,0.12)', color: '#E8730F', padding: '6px 14px', borderRadius: 99, fontSize: 11, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 14 }}>Connected Tools</span>
+                <h1 className="serif" style={{ fontSize: 36, color: '#0A1F12', marginBottom: 12 }}>Our Platforms</h1>
+                <p style={{ fontSize: 16, color: 'rgba(10,31,18,0.6)', maxWidth: 640, margin: '0 auto', lineHeight: 1.7 }}>Quick access to the StartEasy Zambia communication channels, internal workspaces, CRM and public portals. Use the buttons below to open each platform.</p>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
+                {PLATFORMS.map((p) => (
+                  <div key={p.id} className="platform-card">
+                    <div className="platform-icon" style={{ background: p.color }}><i className={p.icon}></i></div>
+                    <h3 style={{ fontSize: 18, fontWeight: 800, color: '#0A1F12', margin: '0 0 8px' }}>{p.name}</h3>
+                    <p style={{ fontSize: 13.5, color: 'rgba(10,31,18,0.65)', lineHeight: 1.6, marginBottom: 20 }}>{p.desc}</p>
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="platform-btn"
+                      style={{ background: p.color, color: '#fff' }}
+                    >
+                      <i className={p.icon}></i> {p.action}
+                    </a>
+                  </div>
+                ))}
+              </div>
+              <div style={{ marginTop: 28, background: '#fff', border: '1px solid #e8eee9', borderRadius: 12, padding: 20, fontSize: 13, color: 'rgba(10,31,18,0.6)', lineHeight: 1.6 }}>
+                <strong style={{ color: '#0A1F12' }}>Note:</strong> The WhatsApp, Notion and Slack buttons currently use placeholder invite links. Replace the <code>REPLACE_WITH_...</code> values in the <code>PLATFORMS</code> configuration in the code with your official invite URLs.
+              </div>
             </div>
           </div>
         )}
@@ -1504,6 +1595,7 @@ function App() {
                     {userData.category && <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', marginTop: 4 }}>{userData.category}</div>}
                   </div>
                   <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                    <Btn onClick={() => { setView('platforms'); window.scrollTo(0,0); }} variant="ghost" size="md"><i className="fas fa-rocket"></i> Platforms</Btn>
                     <Btn onClick={() => { setView('resources'); window.scrollTo(0,0); }} variant="ghost" size="md"><i className="fas fa-book-open"></i> Resources</Btn>
                     <Btn onClick={handleLogout} variant="ghost" size="md"><i className="fas fa-sign-out-alt"></i> Log Out</Btn>
                   </div>
@@ -1534,6 +1626,18 @@ function App() {
                   <ul style={{ fontSize: 13.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 18, margin: 0, lineHeight: 1.7 }}>
                     {dashboardRole?.responsibilities?.slice(0, 5).map((item, i) => <li key={i} style={{ marginBottom: 8 }} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}
                   </ul>
+                </div>
+              </div>
+
+              <div style={{ background: '#fff', borderRadius: 16, padding: 28, border: '1px solid #eee', marginBottom: 32 }}>
+                <h3 style={{ fontSize: 14, fontWeight: 800, color: '#0A1F12', marginBottom: 16, textTransform: 'uppercase', letterSpacing: '0.05em' }}><i className="fas fa-rocket" style={{ color: '#E8730F', marginRight: 8 }}></i> Quick Access — Our Platforms</h3>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+                  {PLATFORMS.map((p) => (
+                    <a key={p.id} href={p.url} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 10, background: '#F9FBFA', border: '1px solid #eee', textDecoration: 'none', color: '#0A1F12', fontWeight: 700, fontSize: 13 }}>
+                      <span style={{ width: 30, height: 30, borderRadius: 8, background: p.color, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, flexShrink: 0 }}><i className={p.icon}></i></span>
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
+                    </a>
+                  ))}
                 </div>
               </div>
 
