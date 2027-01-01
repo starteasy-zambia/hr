@@ -30,7 +30,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 .logo-text-sub { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 700; }
 .logo-text-main { font-size: 16px; font-weight: 700; color: #fff; }
 .menu-toggle { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; padding: 4px; }
-.nav-menu { position: absolute; top: 70px; right: 24px; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 260px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(10,31,18,0.1); z-index: 200; }
+.nav-menu { position: absolute; top: 70px; right: 24px; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 270px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(10,31,18,0.1); z-index: 200; max-height: 80vh; overflow-y: auto; }
 .nav-item { padding: 14px 20px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; color: #0A1F12; text-decoration: none; border-bottom: 1px solid #eee; transition: background 0.2s; cursor: pointer; }
 .nav-item:hover { background: #F5FAF6; }
 .nav-item:last-child { border-bottom: none; color: #B8564F; }
@@ -83,6 +83,21 @@ input:focus, textarea:focus { outline: none; border-color: var(--orange) !import
 .platform-card:hover { box-shadow: 0 12px 32px rgba(10,31,18,.08); transform: translateY(-2px); border-color: rgba(232,115,15,.35); }
 .platform-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; color:#fff; margin-bottom:16px; }
 .platform-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:12px 16px; border-radius:10px; font-weight:700; font-size:13.5px; text-decoration:none; transition:all .2s; margin-top:auto; }
+
+/* Project categories */
+.project-card { background:#fff; border:1px solid #e8eee9; border-radius:16px; padding:24px; transition:all .2s; display:flex; flex-direction:column; height:100%; cursor:pointer; }
+.project-card:hover { box-shadow: 0 12px 32px rgba(10,31,18,.08); transform: translateY(-2px); border-color: rgba(232,115,15,.35); }
+.project-num { font-family:'Playfair Display',Georgia,serif; font-size:13px; font-weight:800; color:#E8730F; letter-spacing:0.08em; }
+.project-tag { display:inline-block; font-size:10px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:3px 9px; border-radius:99px; }
+.tag-inactive { background:#F1F1F1; color:#666; }
+.tag-waiting { background:#FFF4E0; color:#8A5A00; }
+.tag-active { background:#E4F5E9; color:#1E7B3C; }
+.tag-completed { background:#E6F0FA; color:#1B6CA8; }
+.status-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:6px; }
+
+.doc-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border:1px solid #eee; border-radius:10px; background:#F9FBFA; flex-wrap:wrap; }
+.doc-row .doc-name { font-weight:700; font-size:13.5px; color:#0A1F12; }
+.doc-row .doc-desc { font-size:12px; color:rgba(10,31,18,.6); margin-top:2px; }
 
 .modal-overlay {
   position: fixed;
@@ -437,7 +452,8 @@ const ROLES = {
       '**Resourcing:** Recruit, onboard and mentor productive team members.',
       '**SOPs:** Build standard operating procedures and checklists.',
       '**Professional coordination:** Coordinate qualified external professionals as required.',
-      '**Business development:** Actively contribute to revenue-generating business.'
+      '**Business development:** Actively contribute to revenue-generating business.',
+      '**Project team assignment:** Assign contributors to activated projects based on individual capability, skills and capacity, and confirm project coverage before pay is triggered.'
     ],
     month1: 'You will map the delivery workflow for the first month and confirm the SOPs and QA checklist.',
     month2: 'You will assign the builder team to the active work and confirm the direct delivery cost and category-based Monthly Incentive Pool process with the CFO.',
@@ -748,9 +764,7 @@ const DEFAULT_RESOURCES = [
   { id: 'def4', title: 'Compliance & PACRA Checklist', desc: 'The exact steps and required documents for company registration.', size: '950 KB', type: 'PDF' },
 ];
 
-/* ===== Our Platforms configuration =====
-   Update WhatsApp / Notion / Slack links to your real invite URLs.
-   Website, CRM and Agency Portal use the requested domains. */
+/* ===== Our Platforms configuration ===== */
 const PLATFORMS = [
   {
     id: 'whatsapp',
@@ -758,7 +772,7 @@ const PLATFORMS = [
     desc: 'Join the official StartEasy Zambia team group for daily coordination, announcements and quick questions.',
     icon: 'fab fa-whatsapp',
     color: '#25D366',
-    url: 'https://chat.whatsapp.com/https://chat.whatsapp.com/KvfbdH4Aw7f7bericuwSyx?s=cl&p=a&iam=2',
+    url: 'https://chat.whatsapp.com/REPLACE_WITH_YOUR_INVITE_LINK',
     action: 'Join WhatsApp Group'
   },
   {
@@ -807,6 +821,325 @@ const PLATFORMS = [
     action: 'Open Agency Portal'
   }
 ];
+
+/* ===== Basiwel Venture Development & Capital Mobilisation Programme =====
+   12 project categories. Each opens independently. Status defaults to 'inactive' or 'waiting'
+   unless an opportunity is confirmed and the project coverage test is met.
+   Pay is ONLY triggered on formally activated projects whose funds have actually been received. */
+const PROJECT_CATEGORIES = [
+  {
+    id: 'grant',
+    no: 1,
+    name: 'Grant-Funded Development Projects',
+    icon: 'fas fa-award',
+    color: '#1E7B3C',
+    fundingPurpose: 'Business development, mentorship, technical assistance and capacity building (typically equity-free).',
+    status: 'waiting',
+    statusLabel: 'Awaiting Opportunities',
+    target: 'US$5,000+ per eligible grant opportunity',
+    example: 'US$5,000 business development grant from The Tony Elumelu Foundation.',
+    potentialProjects: [
+      'Business mentorship and coaching',
+      'Startup acceleration programmes',
+      'Technology adoption and digital transformation',
+      'Business model development',
+      'Financial management capacity building',
+      'Investment readiness programmes',
+      'Market research and feasibility studies',
+      'Entrepreneurial and management development'
+    ],
+    activation: 'Activate only when a grant opportunity is identified, eligibility is confirmed, application is submitted and awarded, and funds are received into the Firm’s account. Grant awards are restricted to the approved budget and must not be treated as unrestricted capital for other projects.'
+  },
+  {
+    id: 'preseed',
+    no: 2,
+    name: 'Pre-Seed Capital Mobilisation Project',
+    icon: 'fas fa-seedling',
+    color: '#E8730F',
+    fundingPurpose: 'Early-stage venture capital to develop the venture and prepare it for commercial establishment.',
+    status: 'waiting',
+    statusLabel: 'Awaiting Opportunities',
+    target: 'K380,000',
+    example: 'StartEasy Zambia Pre-Seed Venture Development (K380,000).',
+    potentialProjects: [
+      'Initial operational establishment',
+      'Technology and systems development',
+      'Initial management and staffing capacity',
+      'Business development and customer acquisition',
+      'Legal and corporate preparation',
+      'Working capital',
+      'Corporate spin-off preparation'
+    ],
+    activation: 'Activate only after investor commitments are confirmed and funds are received into the Firm’s account, the corporate and legal structure is approved, and the Head of Operations & Talent Management has assigned a capable team. Project pay is paid only from project funds actually received and only while the project is active.',
+    investorPack: true,
+    investorDocs: [
+      { name: 'Investor Teaser', desc: 'One-page summary of the opportunity, target, use of funds and contact.', url: '#' },
+      { name: 'Confidentiality / NDA', desc: 'Mutual non-disclosure agreement to be signed before deeper access.', url: '#' },
+      { name: 'Pitch Deck', desc: 'Problem, solution, market, traction, team, roadmap and ask.', url: '#' },
+      { name: 'Business Model', desc: 'Revenue model, unit economics, cost structure and growth drivers.', url: '#' },
+      { name: 'Financial Model', desc: 'Assumptions, revenue ramp, costs, cash flow and use of funds.', url: '#' },
+      { name: 'Use of Funds', desc: 'Breakdown of the K380,000 across establishment, technology, staffing and working capital.', url: '#' },
+      { name: 'Valuation Summary', desc: 'Indicative valuation approach and proposed instrument (equity / convertible).', url: '#' },
+      { name: 'Data Room Index', desc: 'Index of corporate, legal, financial and commercial documents available after NDA.', url: '#' }
+    ]
+  },
+  {
+    id: 'seed',
+    no: 3,
+    name: 'Seed Capital Mobilisation Project',
+    icon: 'fas fa-tree',
+    color: '#123A1F',
+    fundingPurpose: 'Business establishment capital for a more developed business with the infrastructure and resources required for operations and expansion.',
+    status: 'waiting',
+    statusLabel: 'Awaiting Opportunities',
+    target: 'K2,650,000',
+    example: 'StartEasy Zambia Seed Venture Establishment & Expansion (K2,650,000).',
+    potentialProjects: [
+      'Physical office leasing and establishment',
+      'Office furniture and equipment',
+      'Expanded staffing and management capacity',
+      'Technology infrastructure',
+      'Operational working capital',
+      'Business expansion',
+      'Service delivery infrastructure'
+    ],
+    activation: 'Activate only after seed investor commitments are confirmed and funds are received, the corporate and legal structure is approved, and the Head of Operations & Talent Management has assigned a capable team. Project pay is paid only from project funds actually received and only while the project is active.',
+    investorPack: true,
+    investorDocs: [
+      { name: 'Investor Teaser', desc: 'Concise summary of the seed opportunity, target and expansion plan.', url: '#' },
+      { name: 'Confidentiality / NDA', desc: 'Mutual non-disclosure agreement before detailed financial access.', url: '#' },
+      { name: 'Pitch Deck', desc: 'Expansion story, market size, traction, team, roadmap and ask.', url: '#' },
+      { name: 'Business Model', desc: 'Scaled revenue model, unit economics and margin expansion plan.', url: '#' },
+      { name: 'Financial Model', desc: 'Multi-year projections, cash flow, use of K2,650,000 and returns.', url: '#' },
+      { name: 'Use of Funds', desc: 'Office, staffing, technology, working capital and expansion allocation.', url: '#' },
+      { name: 'Valuation Summary', desc: 'Seed valuation approach and proposed instrument.', url: '#' },
+      { name: 'Data Room Index', desc: 'Corporate, legal, financial and commercial document index after NDA.', url: '#' }
+    ]
+  },
+  {
+    id: 'feasibility',
+    no: 4,
+    name: 'Feasibility & Business Validation Projects',
+    icon: 'fas fa-magnifying-glass-chart',
+    color: '#1B6CA8',
+    fundingPurpose: 'Establish whether the StartEasy opportunity is commercially viable before committing substantial capital.',
+    status: 'inactive',
+    statusLabel: 'Not Yet Activated',
+    target: 'K50,000 (example validation project)',
+    example: 'A K50,000 feasibility and market validation project for StartEasy Zambia.',
+    potentialProjects: [
+      'Market research and customer studies',
+      'Industry and competitor analysis',
+      'Business feasibility assessments',
+      'Financial viability studies',
+      'Pilot programmes and proof-of-concept activities',
+      'Product or service testing'
+    ],
+    activation: 'Activate only when a specific feasibility/validation funding source is confirmed and the Head of Operations & Talent Management has assigned researchers. Otherwise keep on hold to avoid unpaid project work.'
+  },
+  {
+    id: 'tech',
+    no: 5,
+    name: 'Product & Technology Development Projects',
+    icon: 'fas fa-microchip',
+    color: '#4A154B',
+    fundingPurpose: 'Developing products, services, digital platforms and technology infrastructure.',
+    status: 'inactive',
+    statusLabel: 'Not Yet Activated',
+    target: 'To be confirmed per project',
+    example: 'A technology development project to build StartEasy’s digital business administration platform.',
+    potentialProjects: [
+      'Software development',
+      'Website and digital platform development',
+      'Enterprise systems implementation',
+      'Product development and testing',
+      'Digital automation',
+      'Technology integration',
+      'Research and innovation'
+    ],
+    activation: 'Activate only when a technology project has a confirmed funding source (grant, pre-seed, seed or corporate co-funding) and the Head of Operations & Talent Management has assigned developers. Project pay is triggered only from received project funds.'
+  },
+  {
+    id: 'market',
+    no: 6,
+    name: 'Market Access & Commercialisation Projects',
+    icon: 'fas fa-bullhorn',
+    color: '#E8730F',
+    fundingPurpose: 'Helping the venture enter markets, attract customers and commercialise its products or services.',
+    status: 'inactive',
+    statusLabel: 'Not Yet Activated',
+    target: 'K75,000 (example commercialisation project)',
+    example: 'A K75,000 market entry and commercialisation project for StartEasy Zambia.',
+    potentialProjects: [
+      'Market entry programmes',
+      'Customer acquisition initiatives',
+      'Commercialisation strategies',
+      'Brand development and market positioning',
+      'Distribution network development',
+      'Strategic marketing initiatives',
+      'Business-to-business partnership development'
+    ],
+    activation: 'Activate only when commercialisation funding is confirmed and the Head of Operations & Talent Management has assigned commercial/marketing contributors.'
+  },
+  {
+    id: 'infra',
+    no: 7,
+    name: 'Infrastructure & Equipment Development Projects',
+    icon: 'fas fa-building',
+    color: '#8A6828',
+    fundingPurpose: 'Acquiring or establishing the physical and technological resources required to operate a business.',
+    status: 'inactive',
+    statusLabel: 'Not Yet Activated',
+    target: 'To be confirmed per project',
+    example: 'A project to establish StartEasy’s first physical office and operational workspace.',
+    potentialProjects: [
+      'Office establishment',
+      'Equipment acquisition',
+      'Technology infrastructure',
+      'Workspace development',
+      'Operational facilities',
+      'Business equipment and machinery',
+      'Digital infrastructure'
+    ],
+    activation: 'Activate only when infrastructure funding is confirmed and procurement is approved. No project pay is triggered until funds are received.'
+  },
+  {
+    id: 'human',
+    no: 8,
+    name: 'Human Capital & Organisational Development Projects',
+    icon: 'fas fa-users-gear',
+    color: '#1E7B3C',
+    fundingPurpose: 'Developing the people, management capacity and organisational systems needed to operate a business.',
+    status: 'inactive',
+    statusLabel: 'Not Yet Activated',
+    target: 'To be confirmed per project',
+    example: 'A business leadership and organisational development programme for StartEasy.',
+    potentialProjects: [
+      'Management development',
+      'Executive mentorship',
+      'Professional training',
+      'Recruitment and talent development',
+      'Organisational restructuring',
+      'Corporate governance development',
+      'Leadership capacity building'
+    ],
+    activation: 'Activate only when funding or a sponsor is confirmed and the Head of Operations & Talent Management has assigned participants. Training funded by a grant must follow the grant budget.'
+  },
+  {
+    id: 'legal',
+    no: 9,
+    name: 'Regulatory, Legal & Corporate Development Projects',
+    icon: 'fas fa-scale-balanced',
+    color: '#0A1F12',
+    fundingPurpose: 'Establishing the legal, regulatory and corporate foundations of a business.',
+    status: 'inactive',
+    statusLabel: 'Not Yet Activated',
+    target: 'To be confirmed per project',
+    example: 'StartEasy Zambia Corporate Spin-Off and Incorporation Project.',
+    potentialProjects: [
+      'Company incorporation',
+      'Corporate restructuring',
+      'Legal documentation',
+      'Regulatory compliance systems',
+      'Intellectual property registration',
+      'Governance frameworks',
+      'Licensing and statutory requirements'
+    ],
+    activation: 'Activate only when funding for legal/corporate work is confirmed and the Board has approved the corporate structure. For equity or convertible instruments, the legal and regulatory structure must be established first.'
+  },
+  {
+    id: 'partnership',
+    no: 10,
+    name: 'Strategic Partnership & Co-Development Projects',
+    icon: 'fas fa-handshake',
+    color: '#1B6CA8',
+    fundingPurpose: 'Mobilising financial or non-financial resources through collaboration with institutions, corporations, investors and other organisations.',
+    status: 'inactive',
+    statusLabel: 'Not Yet Activated',
+    target: 'Defined per partnership agreement',
+    example: 'A corporate partnership to jointly develop and commercialise a business technology solution.',
+    potentialProjects: [
+      'Joint venture development',
+      'Institutional business development partnerships',
+      'Corporate-sponsored venture development',
+      'Joint technology development',
+      'Industry collaboration programmes',
+      'Co-funded business establishment',
+      'Strategic market expansion partnerships'
+    ],
+    activation: 'Activate only when a written partnership/co-development agreement is signed, contributions are confirmed, and the Head of Operations & Talent Management has assigned contributors.'
+  },
+  {
+    id: 'expansion',
+    no: 11,
+    name: 'Business Expansion & Growth Projects',
+    icon: 'fas fa-chart-line',
+    color: '#E8730F',
+    fundingPurpose: 'Supporting an established venture to increase its capacity, geographical reach, products, services and market presence.',
+    status: 'inactive',
+    statusLabel: 'Not Yet Activated',
+    target: 'To be confirmed per project',
+    example: 'A project to expand StartEasy’s services into additional Zambian provinces.',
+    potentialProjects: [
+      'Geographical expansion',
+      'New branch establishment',
+      'New product or service development',
+      'Operational capacity expansion',
+      'Business acquisition',
+      'New market entry',
+      'Scaling technology infrastructure'
+    ],
+    activation: 'Activate only after the base venture is operating, expansion funding is confirmed, and the Head of Operations & Talent Management has assigned a capable team.'
+  },
+  {
+    id: 'impact',
+    no: 12,
+    name: 'Impact & Enterprise Development Projects',
+    icon: 'fas fa-seedling',
+    color: '#1E7B3C',
+    fundingPurpose: 'Supporting business initiatives that contribute to economic development, entrepreneurship, employment and improved access to business opportunities.',
+    status: 'inactive',
+    statusLabel: 'Not Yet Activated',
+    target: 'To be confirmed per programme',
+    example: 'A business formalisation and digital administration support programme for small businesses.',
+    potentialProjects: [
+      'MSME development programmes',
+      'Youth entrepreneurship initiatives',
+      'Women-led enterprise development programmes',
+      'Small-business formalisation initiatives',
+      'Digital inclusion programmes',
+      'Entrepreneurial capacity-building initiatives',
+      'Local enterprise support programmes'
+    ],
+    activation: 'Activate only when programme funding is confirmed, beneficiary criteria are approved, and the Head of Operations & Talent Management has assigned the delivery team.'
+  }
+];
+
+const FUNDING_INSTRUMENTS = [
+  { name: 'Grants', desc: 'Funding that generally does not require repayment or equity, subject to grant conditions.' },
+  { name: 'Equity investment', desc: 'Investors provide capital in exchange for company ownership.' },
+  { name: 'Debt financing', desc: 'Borrowed money that must be repaid under agreed terms.' },
+  { name: 'Institutional funding', desc: 'Financial support from development institutions and funding organisations.' },
+  { name: 'Strategic sponsorship', desc: 'An organisation finances an agreed project or activity.' },
+  { name: 'Corporate co-funding', desc: 'Two or more organisations contribute towards a shared project.' },
+  { name: 'In-kind support', desc: 'Partners provide equipment, professional services, facilities or other resources instead of cash.' },
+  { name: 'Recoverable grants', desc: 'Funding structured to be repaid under specified conditions.' },
+  { name: 'Blended finance', desc: 'Combining different funding sources, such as grants, equity and loans.' }
+];
+
+const CAPITAL_SUMMARY = [
+  { project: 'Enterprise Development & Business Acceleration', target: 'US$5,000+ per eligible grant opportunity' },
+  { project: 'Pre-Seed Venture Development', target: 'K380,000' },
+  { project: 'Seed Venture Establishment & Expansion', target: 'K2,650,000' },
+  { project: 'Combined capital requirement', target: 'K3,030,000' }
+];
+
+const STATUS_META = {
+  inactive: { label: 'Not Yet Activated', cls: 'tag-inactive', dot: '#999' },
+  waiting: { label: 'Awaiting Opportunities', cls: 'tag-waiting', dot: '#E8A317' },
+  active: { label: 'Active', cls: 'tag-active', dot: '#1E7B3C' },
+  completed: { label: 'Completed', cls: 'tag-completed', dot: '#1B6CA8' }
+};
 
 const Btn = ({ children, onClick, variant = 'primary', size = 'md', disabled, style, type="button" }) => {
   const base = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, border: 'none', borderRadius: 8, cursor: disabled ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontWeight: 700, transition: 'all .2s', opacity: disabled ? 0.55 : 1, whiteSpace: 'nowrap' };
@@ -978,6 +1311,8 @@ function App() {
   const [codeError, setCodeError] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+
   const [form, setForm] = useState({ name: '', email: '', phone: '', location: '' });
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -1017,7 +1352,6 @@ function App() {
   const [resetEmail, setResetEmail] = useState('');
   const [resetSent, setResetSent] = useState(false);
 
-  /* Live time-of-day greeting state */
   const [greeting, setGreeting] = useState(getGreeting());
 
   useEffect(() => {
@@ -1249,7 +1583,14 @@ function App() {
     setAuthPassword(''); setAuthConfirmPassword(''); setAuthError('');
     setLoginEmail(''); setLoginPassword(''); setResetEmail(''); setResetSent(false);
     setIsMenuOpen(false); setShowPhotoEdit(false); setPhotoFile(null); setPhotoPreview(''); setPhotoTargetUid(null);
-    setMissingProfile(false); setIsDownloading(false); setAcceptedAt(null); window.scrollTo(0, 0);
+    setMissingProfile(false); setIsDownloading(false); setAcceptedAt(null); setSelectedProjectId(null); window.scrollTo(0, 0);
+  };
+
+  const openProject = (id) => {
+    setSelectedProjectId(id);
+    setView('project-detail');
+    setIsMenuOpen(false);
+    window.scrollTo(0, 0);
   };
 
   const generatePDF = (elementId, filename) => {
@@ -1324,6 +1665,8 @@ function App() {
   const displayRoleTitle = userData?.email === 'lewismwaba@gmail.com' ? 'Founder & Chief Strategic Officer' : userData?.roleTitle;
   const dashboardRole = userData ? (ROLES[userData.roleId] || ROLES.ceo_function) : null;
 
+  const selectedProject = selectedProjectId ? PROJECT_CATEGORIES.find(p => p.id === selectedProjectId) : null;
+
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', width: '100%' }}>
       <header className="site-header no-print">
@@ -1341,6 +1684,7 @@ function App() {
             {userData ? (
               <>
                 <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('dashboard'); window.scrollTo(0,0); }}><i className="fas fa-columns text-gray-500"></i> My Dashboard</div>
+                <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('projects'); window.scrollTo(0,0); }}><i className="fas fa-folder-tree text-gray-500"></i> Project Categories</div>
                 <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('platforms'); window.scrollTo(0,0); }}><i className="fas fa-rocket text-gray-500"></i> Our Platforms</div>
                 <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('resources'); window.scrollTo(0,0); }}><i className="fas fa-book-open text-gray-500"></i> Guidance & Resources</div>
                 <a href="mailto:hr@starteasyzambia.com" className="nav-item" style={{ color: '#0A1F12' }}><i className="fas fa-envelope text-gray-500"></i> Contact HR Support</a>
@@ -1349,6 +1693,7 @@ function App() {
             ) : (
               <>
                 <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('login'); setAuthError(''); window.scrollTo(0,0); }}><i className="fas fa-sign-in-alt text-gray-500"></i> Login to HR Portal</div>
+                <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('projects'); window.scrollTo(0,0); }}><i className="fas fa-folder-tree text-gray-500"></i> Project Categories</div>
                 <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('platforms'); window.scrollTo(0,0); }}><i className="fas fa-rocket text-gray-500"></i> Our Platforms</div>
                 <div className="nav-item" onClick={() => { setIsMenuOpen(false); setView('resources'); window.scrollTo(0,0); }}><i className="fas fa-book-open text-gray-500"></i> Guidance & Resources</div>
                 <a href="mailto:hr@starteasyzambia.com" className="nav-item" style={{ color: '#0A1F12' }}><i className="fas fa-envelope text-gray-500"></i> Contact HR Support</a>
@@ -1445,6 +1790,172 @@ function App() {
                   <Btn onClick={() => { setView('login'); setAuthError(''); }} variant="ghost" style={{ width: '100%' }}>Back to Login</Btn>
                 </form>
               )}
+            </div>
+          </div>
+        )}
+
+        {/* ===== PROJECT CATEGORIES LIST ===== */}
+        {view === 'projects' && (
+          <div className="fadein main-container">
+            <div style={{ maxWidth: 1100, width: '100%', margin: '0 auto' }}>
+              <div style={{ textAlign: 'center', marginBottom: 32 }}>
+                <span style={{ display: 'inline-block', background: 'rgba(232,115,15,0.12)', color: '#E8730F', padding: '6px 14px', borderRadius: 99, fontSize: 11, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 14 }}>Basiwel Venture Development & Capital Mobilisation Programme</span>
+                <h1 className="serif" style={{ fontSize: 36, color: '#0A1F12', marginBottom: 12 }}>Project Categories</h1>
+                <p style={{ fontSize: 15.5, color: 'rgba(10,31,18,0.65)', maxWidth: 760, margin: '0 auto', lineHeight: 1.7 }}>A structured framework for developing StartEasy Zambia, mobilising financial and non-financial resources, establishing business and supporting long-term growth. Each category opens independently and shows whether it is activated or awaiting proper opportunities.</p>
+              </div>
+
+              <div style={{ background: '#FFF9E6', border: '1px solid rgba(232,115,15,.25)', borderRadius: 14, padding: 20, marginBottom: 28, fontSize: 13.5, lineHeight: 1.7, color: 'rgba(10,31,18,.8)' }}>
+                <strong style={{ color: '#0A1F12' }}><i className="fas fa-shield-halved" style={{ color: '#E8730F', marginRight: 8 }}></i>Important — Activation & Pay Rule</strong>
+                <p style={{ margin: '8px 0 0' }}>Project categories are <strong>not automatically active</strong>. A project is activated only when funding or an opportunity is confirmed, the project coverage test is met, and the <strong>Head of Operations & Talent Management</strong> assigns contributors based on capability and skill. <strong>No project pay is triggered</strong> until funds are actually received. Team members must not self-assign or expect project pay from an inactive or waiting category.</p>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 18 }}>
+                {PROJECT_CATEGORIES.map((p) => {
+                  const meta = STATUS_META[p.status] || STATUS_META.inactive;
+                  return (
+                    <div key={p.id} className="project-card" onClick={() => openProject(p.id)}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
+                        <span className="project-num">PROJECT {String(p.no).padStart(2, '0')}</span>
+                        <span className={`project-tag ${meta.cls}`}><span className="status-dot" style={{ background: meta.dot }}></span>{meta.label}</span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+                        <div className="platform-icon" style={{ background: p.color, width: 42, height: 42, fontSize: 17, marginBottom: 0 }}><i className={p.icon}></i></div>
+                        <h3 style={{ fontSize: 16.5, fontWeight: 800, color: '#0A1F12', margin: 0, lineHeight: 1.3 }}>{p.name}</h3>
+                      </div>
+                      <p style={{ fontSize: 13, color: 'rgba(10,31,18,0.65)', lineHeight: 1.6, marginBottom: 12 }}>{p.fundingPurpose}</p>
+                      <div style={{ fontSize: 12.5, color: '#0A1F12', fontWeight: 700, marginBottom: 14 }}>Target: {p.target}</div>
+                      <span style={{ marginTop: 'auto', fontSize: 12.5, fontWeight: 700, color: '#E8730F' }}>Open project <i className="fas fa-arrow-right" style={{ marginLeft: 4 }}></i></span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div style={{ marginTop: 36, background: '#fff', border: '1px solid #e8eee9', borderRadius: 16, padding: 28 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-coins" style={{ color: '#E8730F', marginRight: 8 }}></i>Capital Requirement Summary</h3>
+                <div style={{ display: 'grid', gap: 10 }}>
+                  {CAPITAL_SUMMARY.map((c, i) => (
+                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '12px 14px', border: '1px solid #eee', borderRadius: 10, background: '#F9FBFA', flexWrap: 'wrap' }}>
+                      <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0A1F12' }}>{c.project}</span>
+                      <span style={{ fontSize: 13.5, fontWeight: 800, color: '#E8730F' }}>{c.target}</span>
+                    </div>
+                  ))}
+                </div>
+                <p style={{ fontSize: 12.5, color: 'rgba(10,31,18,.6)', marginTop: 14, lineHeight: 1.6 }}>Grant-funded development projects can run alongside the pre-seed and seed mobilisation projects. Each project must have its own approved budget, funding conditions and accounting records. Grant awards should not automatically be treated as unrestricted capital for other projects.</p>
+              </div>
+
+              <div style={{ marginTop: 24, background: '#fff', border: '1px solid #e8eee9', borderRadius: 16, padding: 28 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 800, color: '#0A1F12', marginBottom: 16 }}><i className="fas fa-layer-group" style={{ color: '#1B6CA8', marginRight: 8 }}></i>Funding Instruments Basiwel Should Consider</h3>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
+                  {FUNDING_INSTRUMENTS.map((f, i) => (
+                    <div key={i} style={{ border: '1px solid #eee', borderRadius: 10, padding: 14, background: '#F9FBFA' }}>
+                      <div style={{ fontSize: 13, fontWeight: 800, color: '#0A1F12', marginBottom: 4 }}>{f.name}</div>
+                      <div style={{ fontSize: 12.5, color: 'rgba(10,31,18,.65)', lineHeight: 1.5 }}>{f.desc}</div>
+                    </div>
+                  ))}
+                </div>
+                <p style={{ fontSize: 12.5, color: 'rgba(10,31,18,.6)', marginTop: 14, lineHeight: 1.6 }}>For investment instruments, particularly equity and convertible arrangements, Basiwel must establish the appropriate legal and regulatory structure before offering them.</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ===== PROJECT DETAIL ===== */}
+        {view === 'project-detail' && selectedProject && (
+          <div className="fadein main-container">
+            <div style={{ maxWidth: 900, width: '100%', margin: '0 auto' }}>
+              <div style={{ marginBottom: 16 }}>
+                <Btn onClick={() => { setView('projects'); setSelectedProjectId(null); window.scrollTo(0,0); }} variant="ghost" size="sm"><i className="fas fa-arrow-left"></i> All Project Categories</Btn>
+              </div>
+
+              <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #e8eee9', padding: 32, marginBottom: 20 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12, marginBottom: 14 }}>
+                  <span className="project-num">PROJECT {String(selectedProject.no).padStart(2, '0')}</span>
+                  <span className={`project-tag ${(STATUS_META[selectedProject.status] || STATUS_META.inactive).cls}`}><span className="status-dot" style={{ background: (STATUS_META[selectedProject.status] || STATUS_META.inactive).dot }}></span>{(STATUS_META[selectedProject.status] || STATUS_META.inactive).label}</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12 }}>
+                  <div className="platform-icon" style={{ background: selectedProject.color, marginBottom: 0 }}><i className={selectedProject.icon}></i></div>
+                  <h1 className="serif" style={{ fontSize: 28, color: '#0A1F12', margin: 0, lineHeight: 1.2 }}>{selectedProject.name}</h1>
+                </div>
+                <p style={{ fontSize: 14.5, color: 'rgba(10,31,18,.75)', lineHeight: 1.7, marginBottom: 16 }}><strong>Funding purpose:</strong> {selectedProject.fundingPurpose}</p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+                  <div style={{ background: '#F9FBFA', border: '1px solid #eee', borderRadius: 10, padding: 14 }}>
+                    <div style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'rgba(10,31,18,.5)', marginBottom: 4 }}>Funding Target</div>
+                    <div style={{ fontSize: 15, fontWeight: 800, color: '#E8730F' }}>{selectedProject.target}</div>
+                  </div>
+                  <div style={{ background: '#F9FBFA', border: '1px solid #eee', borderRadius: 10, padding: 14 }}>
+                    <div style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'rgba(10,31,18,.5)', marginBottom: 4 }}>Example</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: '#0A1F12', lineHeight: 1.5 }}>{selectedProject.example}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ background: '#FFF9E6', border: '1px solid rgba(232,115,15,.25)', borderRadius: 14, padding: 20, marginBottom: 20, fontSize: 13.5, lineHeight: 1.7, color: 'rgba(10,31,18,.8)' }}>
+                <strong style={{ color: '#0A1F12' }}><i className="fas fa-circle-info" style={{ color: '#E8730F', marginRight: 8 }}></i>Activation Rule for This Project</strong>
+                <p style={{ margin: '8px 0 0' }}>{selectedProject.activation}</p>
+              </div>
+
+              <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #e8eee9', padding: 28, marginBottom: 20 }}>
+                <h3 style={{ fontSize: 15, fontWeight: 800, color: '#0A1F12', marginBottom: 14 }}><i className="fas fa-list-check" style={{ color: '#E8730F', marginRight: 8 }}></i>Potential Projects / Activities</h3>
+                <ul style={{ margin: 0, paddingLeft: 20, fontSize: 13.5, color: 'rgba(10,31,18,.8)', lineHeight: 1.8 }}>
+                  {selectedProject.potentialProjects.map((item, i) => <li key={i} style={{ marginBottom: 6 }}>{item}</li>)}
+                </ul>
+              </div>
+
+              {/* Investor Pack for Pre-Seed and Seed */}
+              {selectedProject.investorPack && (
+                <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #e8eee9', padding: 28, marginBottom: 20 }}>
+                  <h3 style={{ fontSize: 15, fontWeight: 800, color: '#0A1F12', marginBottom: 6 }}><i className="fas fa-briefcase" style={{ color: '#1B6CA8', marginRight: 8 }}></i>Investor Pack & Document Room</h3>
+                  <p style={{ fontSize: 13, color: 'rgba(10,31,18,.65)', lineHeight: 1.6, marginBottom: 16 }}>These provisions make it easy for potential investors to review the opportunity. Share the teaser publicly; require a signed NDA before releasing the full data room.</p>
+                  <div style={{ display: 'grid', gap: 10 }}>
+                    {selectedProject.investorDocs.map((doc, i) => (
+                      <div key={i} className="doc-row">
+                        <div>
+                          <div className="doc-name"><i className="fas fa-file-lines" style={{ color: '#1B6CA8', marginRight: 8 }}></i>{doc.name}</div>
+                          <div className="doc-desc">{doc.desc}</div>
+                        </div>
+                        <a href={doc.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+                          <Btn size="sm" variant="ghost" onClick={(e) => { if (doc.url === '#') { e.preventDefault(); alert(doc.name + ' — link not yet configured. Add the document URL in the project configuration.'); } }}><i className="fas fa-arrow-up-right-from-square"></i> Open</Btn>
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ marginTop: 14, fontSize: 12.5, color: 'rgba(10,31,18,.55)', lineHeight: 1.6 }}>
+                    <strong>Note:</strong> Replace the <code>#</code> placeholders with the actual document URLs (Cloudinary, Notion, Google Drive or your data room) before sharing with investors.
+                  </div>
+                </div>
+              )}
+
+              {/* Team assignment panel */}
+              <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #e8eee9', padding: 28, marginBottom: 20 }}>
+                <h3 style={{ fontSize: 15, fontWeight: 800, color: '#0A1F12', marginBottom: 6 }}><i className="fas fa-user-gear" style={{ color: '#1E7B3C', marginRight: 8 }}></i>Team Assignment — Head of Operations & Talent Management</h3>
+                <p style={{ fontSize: 13, color: 'rgba(10,31,18,.65)', lineHeight: 1.6, marginBottom: 14 }}>
+                  Contributors are assigned by the <strong>Head of Operations & Talent Management</strong> according to individual capability, skills and capacity, and only after the project is activated. Team members should not self-assign or assume project pay from this page.
+                </p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+                  <div style={{ border: '1px solid #eee', borderRadius: 10, padding: 14, background: '#F9FBFA' }}>
+                    <div style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'rgba(10,31,18,.5)', marginBottom: 4 }}>Assignment Status</div>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, color: selectedProject.status === 'active' ? '#1E7B3C' : '#8A5A00' }}>{selectedProject.status === 'active' ? 'Open for assignment' : 'Not open — project not activated'}</div>
+                  </div>
+                  <div style={{ border: '1px solid #eee', borderRadius: 10, padding: 14, background: '#F9FBFA' }}>
+                    <div style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'rgba(10,31,18,.5)', marginBottom: 4 }}>Assigned By</div>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, color: '#0A1F12' }}>Head of Operations & Talent Management</div>
+                  </div>
+                  <div style={{ border: '1px solid #eee', borderRadius: 10, padding: 14, background: '#F9FBFA' }}>
+                    <div style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'rgba(10,31,18,.5)', marginBottom: 4 }}>Pay Trigger</div>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, color: '#0A1F12' }}>Only from project funds actually received</div>
+                  </div>
+                </div>
+                {isAdmin && (
+                  <div style={{ marginTop: 14, fontSize: 12.5, color: 'rgba(10,31,18,.6)', lineHeight: 1.6 }}>
+                    <strong>Admin note:</strong> Changing a project’s status to Active must be done only after the funding/opportunity is confirmed and the project coverage test is met. Update the status in the <code>PROJECT_CATEGORIES</code> configuration.
+                  </div>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 30 }}>
+                <Btn onClick={() => { setView('projects'); setSelectedProjectId(null); window.scrollTo(0,0); }} variant="ghost" size="md"><i className="fas fa-arrow-left"></i> Back to Project Categories</Btn>
+                {userData && <Btn onClick={() => { setView('dashboard'); window.scrollTo(0,0); }} variant="dark" size="md"><i className="fas fa-columns"></i> Go to Dashboard</Btn>}
+              </div>
             </div>
           </div>
         )}
@@ -1613,6 +2124,7 @@ function App() {
                     {userData.category && <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', marginTop: 4 }}>{userData.category}</div>}
                   </div>
                   <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                    <Btn onClick={() => { setView('projects'); window.scrollTo(0,0); }} variant="ghost" size="md"><i className="fas fa-folder-tree"></i> Projects</Btn>
                     <Btn onClick={() => { setView('platforms'); window.scrollTo(0,0); }} variant="ghost" size="md"><i className="fas fa-rocket"></i> Platforms</Btn>
                     <Btn onClick={() => { setView('resources'); window.scrollTo(0,0); }} variant="ghost" size="md"><i className="fas fa-book-open"></i> Resources</Btn>
                     <Btn onClick={handleLogout} variant="ghost" size="md"><i className="fas fa-sign-out-alt"></i> Log Out</Btn>
@@ -1644,6 +2156,25 @@ function App() {
                   <ul style={{ fontSize: 13.5, color: 'rgba(10,31,18,0.8)', paddingLeft: 18, margin: 0, lineHeight: 1.7 }}>
                     {dashboardRole?.responsibilities?.slice(0, 5).map((item, i) => <li key={i} style={{ marginBottom: 8 }} dangerouslySetInnerHTML={{__html: fmt(item)}} />)}
                   </ul>
+                </div>
+              </div>
+
+              <div style={{ background: '#fff', borderRadius: 16, padding: 28, border: '1px solid #eee', marginBottom: 32 }}>
+                <h3 style={{ fontSize: 14, fontWeight: 800, color: '#0A1F12', marginBottom: 16, textTransform: 'uppercase', letterSpacing: '0.05em' }}><i className="fas fa-folder-tree" style={{ color: '#E8730F', marginRight: 8 }}></i> Project Categories — Quick Overview</h3>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
+                  {PROJECT_CATEGORIES.slice(0, 6).map((p) => {
+                    const meta = STATUS_META[p.status] || STATUS_META.inactive;
+                    return (
+                      <div key={p.id} onClick={() => openProject(p.id)} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 10, background: '#F9FBFA', border: '1px solid #eee', cursor: 'pointer' }}>
+                        <span style={{ width: 30, height: 30, borderRadius: 8, background: p.color, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, flexShrink: 0 }}><i className={p.icon}></i></span>
+                        <span style={{ fontSize: 12.5, fontWeight: 700, color: '#0A1F12', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
+                        <span style={{ marginLeft: 'auto', width: 8, height: 8, borderRadius: '50%', background: meta.dot, flexShrink: 0 }} title={meta.label}></span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div style={{ marginTop: 14 }}>
+                  <Btn onClick={() => { setView('projects'); window.scrollTo(0,0); }} variant="ghost" size="sm"><i className="fas fa-arrow-right"></i> View all 12 Project Categories</Btn>
                 </div>
               </div>
 
